@@ -55,6 +55,7 @@ public static class AdminOperationsExtensions
         services.AddScoped<CastleSiegeOperations>();
         services.AddScoped<LogOperations>();
         services.AddScoped<AuditReadOperations>();
+        services.AddScoped<AdminUserOperations>();
         services.AddScoped<CashShopCoinService>();
         services.AddScoped<CastleSiegeManagementService>();
         return services;

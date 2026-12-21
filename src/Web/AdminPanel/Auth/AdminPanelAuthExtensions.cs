@@ -64,6 +64,8 @@ public static class AdminPanelAuthExtensions
 
         services.AddSingleton<ApiKeyRegistry>();
         services.AddScoped<ApiKeyManagementService>();
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<ApiTwoFactorChallengeStore>();
 
         services.AddSingleton(ConfigureDataProtection(services, configuration));
 

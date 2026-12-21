@@ -49,6 +49,27 @@ public class AccountController : ControllerBase
         return result["status"]?.GetValue<string>() == "created" ? this.StatusCode(StatusCodes.Status201Created) : this.Conflict();
     }
 
+    /// <summary>Searches accounts by login, e-mail, character name and optional state.</summary>
+    /// <param name="text">The case-insensitive search text.</param>
+    /// <param name="state">The optional account state.</param>
+    /// <param name="offset">The number of matching rows to skip.</param>
+    /// <param name="limit">The maximum number of matching rows.</param>
+    /// <param name="operations">The shared read operations.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>A bounded page of safe account summaries.</returns>
+    [HttpGet]
+    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Roles = nameof(AdminRole.Viewer))]
+    public async ValueTask<IActionResult> SearchAsync(
+        [FromServices] AccountReadOperations operations,
+        CancellationToken cancellationToken,
+        [FromQuery] string? text = null,
+        [FromQuery] MUnique.OpenMU.DataModel.Entities.AccountState? state = null,
+        [FromQuery] int offset = 0,
+        [FromQuery] int limit = 25)
+    {
+        return this.Ok(await operations.SearchAsync(text ?? string.Empty, state, offset, limit, cancellationToken).ConfigureAwait(false));
+    }
+
     /// <summary>Reads the saved account snapshot without credentials.</summary>
     /// <param name="loginName">The exact account login name.</param>
     /// <param name="operations">The shared read operations.</param>
@@ -74,7 +95,7 @@ public class AccountController : ControllerBase
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The applied state.</returns>
     [HttpPut("{loginName}/state")]
-    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.AuthenticationScheme, Policy = AdminPolicies.AuthenticatedOperator)]
+    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Policy = AdminPolicies.AuthenticatedOperator)]
     public ValueTask<JsonObject> SetStateAsync(string loginName, [FromBody] AccountStateChange change, CancellationToken cancellationToken)
         => this._operations.SetStateAsync(loginName, change.State ?? throw new AdminOperationException("An account state is required.", AdminOperationErrorKind.InvalidInput), change.Reason, cancellationToken);
 
@@ -84,7 +105,7 @@ public class AccountController : ControllerBase
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The safe password-reset status.</returns>
     [HttpPut("{loginName}/password")]
-    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.AuthenticationScheme, Policy = AdminPolicies.AuthenticatedOperator)]
+    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Policy = AdminPolicies.AuthenticatedOperator)]
     public ValueTask<JsonObject> ResetPasswordAsync(string loginName, [FromBody] AccountPasswordChange change, CancellationToken cancellationToken)
         => this._operations.ResetPasswordAsync(loginName, change.Password, change.Reason, cancellationToken);
 }

@@ -16,7 +16,9 @@ public static class GameMasterItemFactory
     /// <returns>Whether every requested option can be represented by the definition.</returns>
     public static bool IsValid(ItemDefinition definition, ItemSpecification item)
     {
-        if (item.Level > definition.MaximumItemLevel || (item.Skill && definition.Skill is null))
+        if (item.Level > definition.MaximumItemLevel
+            || (item.Skill && definition.Skill is null)
+            || (item.SocketCount is { } socketCount && (socketCount > definition.MaximumSockets || definition.MaximumSockets < 0)))
         {
             return false;
         }
@@ -59,7 +61,7 @@ public static class GameMasterItemFactory
             : itemDefinition.Durability;
         item.HasSkill = item.Definition.Skill != null && arguments.Skill;
         item.Level = arguments.Level;
-        item.SocketCount = item.Definition.MaximumSockets;
+        item.SocketCount = arguments.SocketCount ?? item.Definition.MaximumSockets;
 
         AddOption(item, arguments);
         AddLuckOption(item, arguments);

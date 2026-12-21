@@ -14,6 +14,7 @@ using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.Administration;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence;
@@ -40,16 +41,16 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
         ["leadership"] = Stats.BaseLeadership,
     };
 
-    /// <summary>Updates level, stats, money or position of an offline character after preview.</summary>
+    /// <summary>Updates level, stats, money, class or position of an offline character after preview.</summary>
     /// <param name="characterName">The exact character name.</param>
-    /// <param name="patch">JSON object: level, masterLevel, resets, strength, agility, vitality, energy, leadership, money, mapNumber, x, y.</param>
+    /// <param name="patch">JSON object: level, masterLevel, resets, strength, agility, vitality, energy, leadership, money, characterClassNumber, mapNumber, x, y.</param>
     /// <param name="apply">Whether to apply the confirmed preview.</param>
     /// <param name="confirmationToken">The preview token.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The preview or applied result.</returns>
     [AdminOperation(AdminRole.Operator, ReadOnly = false)]
     public ValueTask<JsonObject> UpdateAsync(string characterName, string patch, bool apply, string? confirmationToken, CancellationToken cancellationToken)
-        => this.ChangeAsync(characterName, patch, null, 0, false, apply, confirmationToken, cancellationToken);
+        => this.ChangeAsync(characterName, patch, null, null, false, apply, confirmationToken, cancellationToken);
 
     /// <summary>Adds one plain item to an offline character's bag or vault, respecting item dimensions.</summary>
     /// <param name="characterName">The exact character name.</param>
@@ -62,7 +63,20 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
     /// <returns>The proposed slot and item, or applied result.</returns>
     [AdminOperation(AdminRole.Operator, ReadOnly = false)]
     public ValueTask<JsonObject> AddItemAsync(string characterName, Guid itemId, byte level, bool vault, bool apply, string? confirmationToken, CancellationToken cancellationToken)
-        => this.ChangeAsync(characterName, "{}", itemId, level, vault, apply, confirmationToken, cancellationToken);
+        => this.ChangeAsync(characterName, "{}", itemId, null, vault, apply, confirmationToken, cancellationToken);
+
+    /// <summary>Adds one fully specified item with options, luck, skill, excellent options and sockets to an offline character's bag or vault.</summary>
+    /// <param name="characterName">The exact character name.</param>
+    /// <param name="item">The item specification.</param>
+    /// <param name="vault">Whether to use the account vault instead of the bag.</param>
+    /// <param name="apply">Whether to apply the preview.</param>
+    /// <param name="confirmationToken">The preview token.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The proposed slot and item, or applied result.</returns>
+    [AdminOperation(AdminRole.Operator, ReadOnly = false)]
+    [NotExposedToAgents("GM tool REST API offline item creation; agents use players_give_item for live characters.")]
+    public ValueTask<JsonObject> AddSpecifiedItemAsync(string characterName, ItemSpecification item, bool vault, bool apply, string? confirmationToken, CancellationToken cancellationToken)
+        => this.ChangeAsync(characterName, "{}", null, item, vault, apply, confirmationToken, cancellationToken);
 
     private static JsonObject Snapshot(Character character) => new()
     {
@@ -70,6 +84,7 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
         ["stats"] = JsonSerializer.SerializeToNode(character.Attributes.OrderBy(a => a.Definition.Id).Select(a => new { id = a.Definition.Id, a.Value })),
         ["money"] = character.Inventory?.Money,
         ["mapId"] = character.CurrentMap?.GetId().ToString(),
+        ["characterClassNumber"] = character.CharacterClass?.Number,
         ["x"] = character.PositionX,
         ["y"] = character.PositionY,
     };
@@ -88,6 +103,14 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
                     throw new AdminOperationException("A stat is missing or outside its configured range. Use characters_get to inspect it.", AdminOperationErrorKind.InvalidInput);
                 }
             }
+            else if (field == "characterClassNumber")
+            {
+                if (value is not JsonValue scalar || !scalar.TryGetValue<int>(out var number) || number < 0 || number > byte.MaxValue
+                    || config.CharacterClasses.All(c => c.Number != number))
+                {
+                    throw new AdminOperationException("The character class number is unknown. Use the catalog classes to select it.", AdminOperationErrorKind.InvalidInput);
+                }
+            }
             else if (field is "money" or "mapNumber" or "x" or "y")
             {
                 if (value is not JsonValue scalar || !scalar.TryGetValue<int>(out var number) || number < 0
@@ -99,12 +122,12 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
             }
             else
             {
-                throw new AdminOperationException($"Unknown {nameof(character)} field. Allowed fields: level, masterLevel, resets, strength, agility, vitality, energy, leadership, money, mapNumber, x, y.", AdminOperationErrorKind.InvalidInput);
+                throw new AdminOperationException($"Unknown {nameof(character)} field. Allowed fields: level, masterLevel, resets, strength, agility, vitality, energy, leadership, money, characterClassNumber, mapNumber, x, y.", AdminOperationErrorKind.InvalidInput);
             }
         }
     }
 
-    private async ValueTask<JsonObject> ChangeAsync(string characterName, string patch, Guid? itemId, byte level, bool vault, bool apply, string? token, CancellationToken cancellationToken)
+    private async ValueTask<JsonObject> ChangeAsync(string characterName, string patch, Guid? itemId, ItemSpecification? specification, bool vault, bool apply, string? token, CancellationToken cancellationToken)
     {
         var actor = await AdminChangeExecution.RequireAsync(executor, settings, AdminRoles.Operator, cancellationToken).ConfigureAwait(false);
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -151,13 +174,28 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
             ItemStorage? storage = null;
             DataModel.Configuration.Items.ItemDefinition? definition = null;
             byte? slot = null;
-            if (itemId is { } definitionId)
+            TemporaryItem? temporaryItem = null;
+            var requestedLevel = specification?.Level ?? 0;
+            if (specification is not null)
             {
-                definition = config.Items.SingleOrDefault(d => d.GetId() == definitionId)
+                definition = config.Items.FirstOrDefault(d => d.Group == specification.Group && d.Number == specification.Number)
                     ?? throw new AdminOperationException("Item definition not found.", AdminOperationErrorKind.InvalidInput);
-                if (level > definition.MaximumItemLevel)
+                if (!GameMasterItemFactory.IsValid(definition, specification))
                 {
-                    throw new AdminOperationException("The requested item level exceeds its definition's maximum.", AdminOperationErrorKind.InvalidInput);
+                    throw new AdminOperationException("The item or its options are outside the configured definition.", AdminOperationErrorKind.InvalidInput);
+                }
+            }
+
+            if (specification is not null || itemId is { } definitionId)
+            {
+                if (definition is null)
+                {
+                    definition = config.Items.SingleOrDefault(d => d.GetId() == definitionId)
+                        ?? throw new AdminOperationException("Item definition not found.", AdminOperationErrorKind.InvalidInput);
+                    if (requestedLevel > definition.MaximumItemLevel)
+                    {
+                        throw new AdminOperationException("The requested item level exceeds its definition's maximum.", AdminOperationErrorKind.InvalidInput);
+                    }
                 }
 
                 storage = vault ? account.Vault : character.Inventory;
@@ -179,28 +217,50 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
                         0,
                         new ItemStorageAdapter(detached, 0, InventoryConstants.GetInventorySize(0)),
                         ignoreItemWithoutPlace);
-                slot = grid.CheckInvSpace(new Item { Definition = definition, Level = level });
+                slot = grid.CheckInvSpace(new Item { Definition = definition, Level = requestedLevel });
                 if (slot is null)
                 {
                     throw new AdminOperationException("The base bag or vault has no free rectangle for this item. Free space first.");
                 }
 
+                if (specification is not null)
+                {
+                    temporaryItem = GameMasterItemFactory.CreateItem(definition, specification);
+                }
+
                 before["storage"] = JsonSerializer.SerializeToNode(storage.Items.OrderBy(i => i.ItemSlot).Select(i => new { id = i.GetId(), i.ItemSlot, definitionId = i.Definition?.GetId(), i.Level, i.Durability }));
-                after["addItem"] = JsonSerializer.SerializeToNode(new { itemId, level, vault, slot });
+                after["addItem"] = JsonSerializer.SerializeToNode(specification is null
+                    ? (object)new { itemId = definition.GetId(), level = requestedLevel, vault, slot }
+                    : new
+                    {
+                        itemId = definition.GetId(),
+                        level = requestedLevel,
+                        vault,
+                        slot,
+                        skill = temporaryItem!.HasSkill,
+                        socketCount = temporaryItem.SocketCount,
+                        options = temporaryItem.ItemOptions.Select(o => new
+                        {
+                            optionType = o.ItemOption?.OptionType?.Name.ValueInNeutralLanguage,
+                            o.Level,
+                            o.Index,
+                            name = o.ItemOption?.PowerUpDefinition?.TargetAttribute?.Designation,
+                        }),
+                    });
             }
             else
             {
                 after["requestedValues"] = changes.DeepClone();
             }
 
-            var operation = itemId is null ? "characters_update" : "characters_add_item";
+            var operation = specification is not null ? "characters_add_spec_item" : itemId is null ? "characters_update" : "characters_add_item";
             result = await AdminChangeExecution.RunAsync(
                 executor,
                 confirmations,
                 actor,
                 AdminRoles.Operator,
                 operation,
-                new { characterName, patch, itemId, level, vault },
+                new { characterName, patch, itemId, level = requestedLevel, vault, specification },
                 new JsonObject { ["before"] = before, ["after"] = after },
                 apply,
                 token,
@@ -219,6 +279,10 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
                             {
                                 case "money":
                                     (character.Inventory ?? throw new AdminOperationException("Inventory is missing.")).Money = number;
+                                    break;
+                                case "characterClassNumber":
+                                    character.CharacterClass = config.CharacterClasses.FirstOrDefault(c => c.Number == number)
+                                        ?? throw new AdminOperationException("Unknown character class number.", AdminOperationErrorKind.InvalidInput);
                                     break;
                                 case "mapNumber":
                                     character.CurrentMap = config.Maps.Single(m => m.Number == number);
@@ -239,9 +303,28 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
                     {
                         var item = edit.CreateNew<Item>();
                         item.Definition = definition;
-                        item.Level = level;
-                        item.Durability = definition.Durability;
+                        item.Level = temporaryItem?.Level ?? requestedLevel;
+                        item.Durability = temporaryItem?.Durability ?? definition.Durability;
                         item.ItemSlot = freeSlot;
+                        if (temporaryItem is not null)
+                        {
+                            item.HasSkill = temporaryItem.HasSkill;
+                            item.SocketCount = temporaryItem.SocketCount;
+                            foreach (var option in temporaryItem.ItemOptions)
+                            {
+                                var optionLink = edit.CreateNew<ItemOptionLink>();
+                                optionLink.ItemOption = option.ItemOption;
+                                optionLink.Level = option.Level;
+                                optionLink.Index = option.Index;
+                                item.ItemOptions.Add(optionLink);
+                            }
+
+                            foreach (var setGroup in temporaryItem.ItemSetGroups)
+                            {
+                                item.ItemSetGroups.Add(setGroup);
+                            }
+                        }
+
                         storage.Items.Add(item);
                     }
 

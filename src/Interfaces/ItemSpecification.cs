@@ -14,4 +14,5 @@ namespace MUnique.OpenMU.Interfaces;
 /// <param name="ExcellentOptions">The excellent option bit mask.</param>
 /// <param name="AncientSet">The ancient set discriminator, or zero.</param>
 /// <param name="AncientBonusLevel">The ancient bonus level.</param>
-public sealed record ItemSpecification(byte Group, short Number, byte Level = 0, bool Skill = false, bool Luck = false, byte OptionLevel = 0, byte ExcellentOptions = 0, byte AncientSet = 0, byte AncientBonusLevel = 1);
+/// <param name="SocketCount">The number of sockets, or <c>null</c> to use the definition's maximum.</param>
+public sealed record ItemSpecification(byte Group, short Number, byte Level = 0, bool Skill = false, bool Luck = false, byte OptionLevel = 0, byte ExcellentOptions = 0, byte AncientSet = 0, byte AncientBonusLevel = 1, byte? SocketCount = null);

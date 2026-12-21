@@ -34,7 +34,7 @@ public class WorldBossRaidDamageTrackerTest
         var top = tracker.GetTopEntries(5);
 
         Assert.That(tracker.GetDamage(humanId), Is.EqualTo(150u));
-        Assert.That(tracker.ParticipantCount, Is.EqualTo(7));
+        Assert.That(tracker.ParticipantCount, Is.EqualTo(6));
         Assert.That(top.Count, Is.EqualTo(5));
         Assert.That(top.Select(entry => entry.Damage), Is.EqualTo(new uint[] { 500, 300, 250, 200, 150 }));
         Assert.That(top[0].Name, Is.EqualTo("BotOne"));

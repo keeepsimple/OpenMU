@@ -225,6 +225,7 @@ public class BotWorldBossRaidCoordinatorTest
 
         var bossDefinition = new BasicMonsterDefinition
         {
+            Id = Guid.NewGuid(),
             Number = (short)bossMonsterNumber,
             ObjectKind = NpcObjectKind.Monster,
             IsActive = true,

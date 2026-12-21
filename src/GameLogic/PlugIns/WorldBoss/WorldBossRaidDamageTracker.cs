@@ -215,7 +215,7 @@ public sealed class WorldBossRaidDamageTracker
     /// <param name="baseExperience">The base experience reward.</param>
     /// <param name="topRankBonusMultipliers">The rank bonus multipliers, starting with rank 1.</param>
     /// <returns>The computed reward.</returns>
-    public static WorldBossRaidReward ComputeReward(int rank, uint baseZen, uint baseExperience, IReadOnlyList<float>? topRankBonusMultipliers)
+    public static WorldBossRaidReward ComputeReward(int rank, uint baseZen, uint baseExperience, IList<float>? topRankBonusMultipliers)
     {
         if (rank <= 0)
         {

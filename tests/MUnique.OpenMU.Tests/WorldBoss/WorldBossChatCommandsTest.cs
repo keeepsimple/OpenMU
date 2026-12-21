@@ -89,6 +89,7 @@ public class WorldBossChatCommandsTest
         {
             var bossDefinition = new BasicMonsterDefinition
             {
+                Id = Guid.NewGuid(),
                 Number = 49,
                 ObjectKind = NpcObjectKind.Monster,
                 IsActive = true,
@@ -163,7 +164,7 @@ public class WorldBossChatCommandsTest
                 IsActive = true,
                 TerrainData = new byte[ushort.MaxValue + 3],
             };
-            raidMap.ExitGates.Add(new ExitGate
+            raidMap.ExitGates.Add(new MUnique.OpenMU.Persistence.BasicModel.ExitGate
             {
                 Map = raidMap,
                 IsSpawnGate = true,
@@ -176,6 +177,7 @@ public class WorldBossChatCommandsTest
 
             var bossDefinition = new BasicMonsterDefinition
             {
+                Id = Guid.NewGuid(),
                 Number = 59,
                 ObjectKind = NpcObjectKind.Monster,
                 IsActive = true,

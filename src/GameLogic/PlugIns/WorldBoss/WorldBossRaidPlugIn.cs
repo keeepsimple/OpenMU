@@ -393,7 +393,9 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
                          ?? (state.CurrentBoss is { } currentBoss
                              ? state.Context.Configuration.Monsters.FirstOrDefault(monster => monster.Number == currentBoss.BossMonsterNumber)
                              : null);
-        return definition?.Designation?.ValueInNeutralLanguage ?? state.CurrentBoss?.BossName ?? string.Empty;
+        return (definition is { } monsterDefinition ? monsterDefinition.Designation.ValueInNeutralLanguage : null)
+               ?? state.CurrentBoss?.BossName
+               ?? string.Empty;
     }
 
     private Point GetSpawnPoint(GameMap gameMap, WorldBossDefinition boss)

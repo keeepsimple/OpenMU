@@ -382,6 +382,7 @@ public class WorldBossRaidPlugInTest
     {
         var definition = new BasicMonsterDefinition
         {
+            Id = Guid.NewGuid(),
             Number = monsterNumber,
             ObjectKind = NpcObjectKind.Monster,
             IsActive = true,
@@ -430,6 +431,7 @@ public class WorldBossRaidPlugInTest
         if (mapDefinition is not null)
         {
             player.SelectedCharacter.CurrentMap = mapDefinition;
+            player.SetCurrentMapSilently(await gameContext.GetMapAsync((ushort)mapDefinition.Number).ConfigureAwait(false));
         }
 
         player.Account!.IsBot = isBot;

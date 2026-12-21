@@ -75,6 +75,39 @@ public sealed class AuthAndAdminUsersApiTests
         Assert.That(afterLogout.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
     }
 
+    /// <summary>The current identity exposes implied roles for administrators and cash-shop GMs.</summary>
+    [Test]
+    public async Task MeReturnsEffectiveRolesForAdminAndCashShopGmAsync()
+    {
+        await this.CreateUserAsync("roledisplayadmin", "Administrator").ConfigureAwait(false);
+        await this.CreateUserAsync("roledisplaycashgm", "Operator,CashShop").ConfigureAwait(false);
+
+        using var adminClient = this.CreateCookieClient();
+        await this.LoginAsync(adminClient, "roledisplayadmin").ConfigureAwait(false);
+        using (var adminMe = await adminClient.GetAsync("/api/auth/me").ConfigureAwait(false))
+        {
+            Assert.That(adminMe.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var body = await adminMe.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+            Assert.That(body.GetProperty("displayRole").GetString(), Is.EqualTo("Admin"));
+            Assert.That(body.GetProperty("roles").EnumerateArray().Select(e => e.GetString()), Does.Contain(AdminRoles.Administrator));
+            Assert.That(
+                body.GetProperty("effectiveRoles").EnumerateArray().Select(e => e.GetString()),
+                Is.SupersetOf(new[] { AdminRoles.Viewer, AdminRoles.Operator, AdminRoles.Administrator, AdminRoles.CashShop }));
+        }
+
+        using var gmClient = this.CreateCookieClient();
+        await this.LoginAsync(gmClient, "roledisplaycashgm").ConfigureAwait(false);
+        using (var gmMe = await gmClient.GetAsync("/api/auth/me").ConfigureAwait(false))
+        {
+            Assert.That(gmMe.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var body = await gmMe.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+            Assert.That(body.GetProperty("displayRole").GetString(), Is.EqualTo("GM"));
+            var effectiveRoles = body.GetProperty("effectiveRoles").EnumerateArray().Select(e => e.GetString()).ToArray();
+            Assert.That(effectiveRoles, Does.Contain(AdminRoles.Viewer).And.Contain(AdminRoles.Operator).And.Contain(AdminRoles.CashShop));
+            Assert.That(effectiveRoles, Does.Not.Contain(AdminRoles.Administrator));
+        }
+    }
+
     /// <summary>Anonymous me is refused and repeated wrong passwords lock the user out.</summary>
     [Test]
     public async Task AnonymousAndLockoutAsync()
@@ -265,6 +298,35 @@ public sealed class AuthAndAdminUsersApiTests
 
         using var demoteDisabled = await client.PutAsJsonAsync($"/api/admin-users/{disabledAdmin.Id}/role", new { role = "Viewer", allowCashShop = false }).ConfigureAwait(false);
         Assert.That(demoteDisabled.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+    }
+
+    /// <summary>A disabled administrator does not count as an active administrator for the deletion guard.</summary>
+    [Test]
+    public async Task DisabledAdministratorDoesNotCountAsActiveForDeletionAsync()
+    {
+        var activeAdmin = await this.CreateUserAsync("activedeleteadmin", "Administrator").ConfigureAwait(false);
+        var disabledAdmin = await this.CreateUserAsync("disableddeleteadmin", "Administrator").ConfigureAwait(false);
+        await this.SetDisabledAsync("disableddeleteadmin", true).ConfigureAwait(false);
+
+        using var apiKeyAdmin = new HttpClient(new HttpClientHandler { UseProxy = false }) { BaseAddress = new Uri(this._host.App.Urls.Single()) };
+        apiKeyAdmin.DefaultRequestHeaders.Add("X-Api-Key", "omu_mcp-admin-test");
+
+        using (var deleteActive = await apiKeyAdmin.DeleteAsync($"/api/admin-users/{activeAdmin.Id}").ConfigureAwait(false))
+        {
+            Assert.That(deleteActive.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var remaining = await apiKeyAdmin.GetAsync("/api/admin-users").ConfigureAwait(false))
+        {
+            Assert.That(remaining.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var users = (await remaining.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("items").EnumerateArray().ToArray();
+            Assert.That(users.Select(u => u.GetProperty("loginName").GetString()), Does.Contain("activedeleteadmin"));
+        }
+
+        using (var deleteDisabled = await apiKeyAdmin.DeleteAsync($"/api/admin-users/{disabledAdmin.Id}").ConfigureAwait(false))
+        {
+            Assert.That(deleteDisabled.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
     }
 
     /// <summary>Administrators manage admin users; GMs are refused.</summary>

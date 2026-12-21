@@ -178,9 +178,10 @@ public sealed class AdminUserOperations(
                 if (IsAdministrator(user))
                 {
                     var users = await repository.GetAllAsync(cancellationToken).ConfigureAwait(false);
-                    if (users.Count(IsAdministrator) <= 1)
+                    if (users.Count(IsAdministrator) <= 1
+                        || (!user.IsDisabled && users.Count(u => IsAdministrator(u) && !u.IsDisabled) <= 1))
                     {
-                        throw new AdminOperationException("The last administrator can't be deleted.", AdminOperationErrorKind.InvalidInput);
+                        throw new AdminOperationException("The last active administrator can't be deleted.", AdminOperationErrorKind.InvalidInput);
                     }
                 }
 

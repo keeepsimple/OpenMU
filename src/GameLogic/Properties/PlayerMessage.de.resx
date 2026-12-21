@@ -1087,4 +1087,46 @@ Inventarerweiterungen: {18}</value>
   <data name="LordsMixLimitReached" xml:space="preserve">
     <value>Das Limit des Lord's Mix ist erreicht; er kann im nächsten Zeitraum wieder verwendet werden.</value>
   </data>
+  <data name="WorldBossRaidUnavailable" xml:space="preserve">
+    <value>World Boss Raid ist auf diesem Server nicht verfügbar.</value>
+  </data>
+  <data name="WorldBossRaidNotActive" xml:space="preserve">
+    <value>Derzeit läuft kein World-Boss-Raid.</value>
+  </data>
+  <data name="WorldBossRaidStatusMessage" xml:space="preserve">
+    <value>Weltboss {0} auf {1} ({2},{3}) – HP {4}/{5} ({6}%) – {7} Sekunde(n) verbleibend – {8} Teilnehmer.</value>
+  </data>
+  <data name="WorldBossRaidNextScheduleMessage" xml:space="preserve">
+    <value>Der nächste World-Boss-Raid beginnt um {0}.</value>
+  </data>
+  <data name="WorldBossRaidNoScheduleMessage" xml:space="preserve">
+    <value>Kein World-Boss-Raid geplant.</value>
+  </data>
+  <data name="WorldBossRaidLevelRequired" xml:space="preserve">
+    <value>Du benötigst mindestens Stufe {0}, um am World-Boss-Raid teilzunehmen.</value>
+  </data>
+  <data name="WorldBossRaidWarpUnavailable" xml:space="preserve">
+    <value>Die Karte des World-Boss-Raids ist derzeit nicht verfügbar.</value>
+  </data>
+  <data name="WorldBossRaidRewardMessage" xml:space="preserve">
+    <value>Belohnung des World-Boss-Raids: {0} Zen und {1} Erfahrung.</value>
+  </data>
+  <data name="WorldBossRaidCountdownNotice" xml:space="preserve">
+    <value>Weltboss {0} erscheint in {1} in {2} Sekunde(n)! Verwende /worldboss go, um dich dem Kampf anzuschließen.</value>
+  </data>
+  <data name="WorldBossRaidStartedNotice" xml:space="preserve">
+    <value>Weltboss {0} ist auf {1} ({2},{3}) erschienen! Schließe dich jetzt dem Raid an!</value>
+  </data>
+  <data name="WorldBossRaidDefeatedNotice" xml:space="preserve">
+    <value>Weltboss {0} wurde besiegt! Letzter Treffer: {1}.</value>
+  </data>
+  <data name="WorldBossRaidEscapedNotice" xml:space="preserve">
+    <value>Weltboss {0} ist entkommen, bevor er besiegt werden konnte.</value>
+  </data>
+  <data name="WorldBossRaidForceStartInitiated" xml:space="preserve">
+    <value>Erzwungener Start des World-Boss-Raids eingeleitet.</value>
+  </data>
+  <data name="WorldBossRaidForceStartUnavailable" xml:space="preserve">
+    <value>World Boss Raid ist auf diesem Spielserver nicht aktiviert.</value>
+  </data>
 </root>

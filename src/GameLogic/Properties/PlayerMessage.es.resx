@@ -1240,4 +1240,46 @@ Extensiones de inventario: {18}</value>
   <data name="MobilityTalismanReturnPending" xml:space="preserve">
     <value>Otro Talismán de Movilidad aún tiene pendiente el regreso a la ubicación guardada. Úsalo primero.</value>
   </data>
+  <data name="WorldBossRaidUnavailable" xml:space="preserve">
+    <value>El World Boss Raid no está disponible en este servidor.</value>
+  </data>
+  <data name="WorldBossRaidNotActive" xml:space="preserve">
+    <value>No hay ninguna raid de jefe mundial en curso en este momento.</value>
+  </data>
+  <data name="WorldBossRaidStatusMessage" xml:space="preserve">
+    <value>Jefe mundial {0} en {1} ({2},{3}) - HP {4}/{5} ({6}%) - {7} segundo(s) restante(s) - {8} participante(s).</value>
+  </data>
+  <data name="WorldBossRaidNextScheduleMessage" xml:space="preserve">
+    <value>La próxima raid de jefe mundial comienza a las {0}.</value>
+  </data>
+  <data name="WorldBossRaidNoScheduleMessage" xml:space="preserve">
+    <value>No hay ninguna raid de jefe mundial programada.</value>
+  </data>
+  <data name="WorldBossRaidLevelRequired" xml:space="preserve">
+    <value>Necesitas al menos nivel {0} para unirte a la raid de jefe mundial.</value>
+  </data>
+  <data name="WorldBossRaidWarpUnavailable" xml:space="preserve">
+    <value>El mapa de la raid de jefe mundial no está disponible en este momento.</value>
+  </data>
+  <data name="WorldBossRaidRewardMessage" xml:space="preserve">
+    <value>Recompensa de la raid de jefe mundial: {0} zen y {1} de experiencia.</value>
+  </data>
+  <data name="WorldBossRaidCountdownNotice" xml:space="preserve">
+    <value>¡El Jefe Mundial {0} llega a {1} en {2} segundo(s)! Usa /worldboss go para unirte a la lucha.</value>
+  </data>
+  <data name="WorldBossRaidStartedNotice" xml:space="preserve">
+    <value>¡El Jefe Mundial {0} ha aparecido en {1} ({2},{3})! ¡Únete a la raid ahora!</value>
+  </data>
+  <data name="WorldBossRaidDefeatedNotice" xml:space="preserve">
+    <value>¡El Jefe Mundial {0} fue derrotado! Golpe final: {1}.</value>
+  </data>
+  <data name="WorldBossRaidEscapedNotice" xml:space="preserve">
+    <value>El Jefe Mundial {0} escapó antes de poder ser derrotado.</value>
+  </data>
+  <data name="WorldBossRaidForceStartInitiated" xml:space="preserve">
+    <value>Inicio forzado de la raid de jefe mundial iniciado.</value>
+  </data>
+  <data name="WorldBossRaidForceStartUnavailable" xml:space="preserve">
+    <value>La raid de jefe mundial no está habilitada en este servidor de juego.</value>
+  </data>
 </root>

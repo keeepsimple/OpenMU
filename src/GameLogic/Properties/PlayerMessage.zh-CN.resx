@@ -54,4 +54,46 @@
   <data name="LordsMixLimitReached" xml:space="preserve">
     <value>领主合成的次数已达上限，下一个周期可再次使用。</value>
   </data>
+  <data name="WorldBossRaidUnavailable" xml:space="preserve">
+    <value>本服务器未开放世界首领团队战。</value>
+  </data>
+  <data name="WorldBossRaidNotActive" xml:space="preserve">
+    <value>当前没有正在进行的首领团队战。</value>
+  </data>
+  <data name="WorldBossRaidStatusMessage" xml:space="preserve">
+    <value>世界首领 {0} 位于 {1} ({2},{3}) - 生命值 {4}/{5} ({6}%) - 剩余 {7} 秒 - {8} 名参与者。</value>
+  </data>
+  <data name="WorldBossRaidNextScheduleMessage" xml:space="preserve">
+    <value>下一场首领团队战将于 {0} 开始。</value>
+  </data>
+  <data name="WorldBossRaidNoScheduleMessage" xml:space="preserve">
+    <value>没有已安排的首领团队战。</value>
+  </data>
+  <data name="WorldBossRaidLevelRequired" xml:space="preserve">
+    <value>你需要至少达到 {0} 级才能参加首领团队战。</value>
+  </data>
+  <data name="WorldBossRaidWarpUnavailable" xml:space="preserve">
+    <value>首领团队战地图当前不可用。</value>
+  </data>
+  <data name="WorldBossRaidRewardMessage" xml:space="preserve">
+    <value>首领团队战奖励：{0} 金币和 {1} 经验。</value>
+  </data>
+  <data name="WorldBossRaidCountdownNotice" xml:space="preserve">
+    <value>世界首领 {0} 将在 {2} 秒后抵达 {1}！使用 /worldboss go 加入战斗。</value>
+  </data>
+  <data name="WorldBossRaidStartedNotice" xml:space="preserve">
+    <value>世界首领 {0} 已出现在 {1} ({2},{3})！立即加入团队战！</value>
+  </data>
+  <data name="WorldBossRaidDefeatedNotice" xml:space="preserve">
+    <value>世界首领 {0} 已被击败！最后一击：{1}。</value>
+  </data>
+  <data name="WorldBossRaidEscapedNotice" xml:space="preserve">
+    <value>世界首领 {0} 在被击败前逃走了。</value>
+  </data>
+  <data name="WorldBossRaidForceStartInitiated" xml:space="preserve">
+    <value>已发起强制开始首领团队战。</value>
+  </data>
+  <data name="WorldBossRaidForceStartUnavailable" xml:space="preserve">
+    <value>本游戏服务器未启用首领团队战。</value>
+  </data>
 </root>

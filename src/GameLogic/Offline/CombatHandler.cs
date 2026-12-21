@@ -678,6 +678,16 @@ public sealed class CombatHandler
             return true;
         }
 
+        if (this._player is BotPlayer bot
+            && bot.WorldBossRaidObjective is { } objective
+            && objective.MapNumber == monster.CurrentMap?.Definition.Number
+            && (ushort)monster.Definition.Number == objective.BossMonsterNumber)
+        {
+            // The world boss is the objective of the raid, so the bot fights it even though it
+            // is far stronger than the monsters the bot would safely hunt on its own.
+            return true;
+        }
+
         return IsSafeTarget(this._player, monster.Definition);
     }
 

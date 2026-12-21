@@ -28,6 +28,8 @@ public sealed class BotPlayer : OfflinePlayer
 
     private int _consecutiveTickFailures;
 
+    private volatile BotWorldBossRaidObjective? _worldBossRaidObjective;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="BotPlayer"/> class.
     /// </summary>
@@ -43,6 +45,17 @@ public sealed class BotPlayer : OfflinePlayer
 
     /// <inheritdoc />
     public override bool RespawnAndContinue => true;
+
+    /// <summary>
+    /// Gets or sets the current world boss raid objective of this bot, or <c>null</c> when it does not
+    /// participate in a world boss raid. The reference is immutable and replaced as a whole, so the
+    /// coordinator and the bot's own navigator loop can safely exchange it.
+    /// </summary>
+    public BotWorldBossRaidObjective? WorldBossRaidObjective
+    {
+        get => this._worldBossRaidObjective;
+        set => this._worldBossRaidObjective = value;
+    }
 
     /// <summary>
     /// Gets or sets a value indicating whether this bot evolved into its master class and still needs

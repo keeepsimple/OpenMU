@@ -257,6 +257,8 @@
   * [C1 BF 14 - DoppelgangerMonsterGoal (by server)](C1-BF-14-DoppelgangerMonsterGoal_by-server.md)
   * [C1 BF 20 - InventoryItemEquipResult (by server)](C1-BF-20-InventoryItemEquipResult_by-server.md)
   * [C1 BF 51 - MuHelperStatusUpdate (by server)](C1-BF-51-MuHelperStatusUpdate_by-server.md)
+  * [C1 BF 60 - WorldBossRaidState (by server)](C1-BF-60-WorldBossRaidState_by-server.md)
+  * [C1 BF 61 - WorldBossRaidResult (by server)](C1-BF-61-WorldBossRaidResult_by-server.md)
   * [C2 C0 - MessengerInitialization (by server)](C2-C0-MessengerInitialization_by-server.md)
   * [C1 C1 01 - FriendAdded (by server)](C1-C1-01-FriendAdded_by-server.md)
   * [C1 C2 - FriendRequest (by server)](C1-C2-FriendRequest_by-server.md)

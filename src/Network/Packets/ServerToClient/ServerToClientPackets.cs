@@ -467,6 +467,56 @@ public readonly struct QuestRewardExtended
 
 
 /// <summary>
+/// One entry of the World Boss Raid damage leaderboard..
+/// </summary>
+public readonly struct WorldBossRaidLeaderboardEntry
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WorldBossRaidLeaderboardEntry"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public WorldBossRaidLeaderboardEntry(Memory<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 15;
+
+    /// <summary>
+    /// Gets or sets the name of the participant, encoded as UTF-8 and null-padded.
+    /// </summary>
+    public string Name
+    {
+        get => this._data.Span.ExtractString(0, 10, System.Text.Encoding.UTF8);
+        set => this._data.Slice(0, 10).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Gets or sets the total damage dealt to the world boss.
+    /// </summary>
+    public uint Damage
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[10..]);
+        set => WriteUInt32LittleEndian(this._data.Span[10..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets bit 0 is set for a bot, bit 1 for the receiving player itself.
+    /// </summary>
+    public byte Flags
+    {
+        get => this._data.Span[14];
+        set => this._data.Span[14] = value;
+    }
+}
+
+
+/// <summary>
 /// Is sent by the server when: After a game client has connected to the game.
 /// Causes reaction on client side: It shows the login dialog.
 /// </summary>
@@ -48006,6 +48056,381 @@ public readonly struct ActiveQuestListReady
     /// <param name="packet">The packet as struct.</param>
     /// <returns>The packet as byte span.</returns>
     public static implicit operator Memory<byte>(ActiveQuestListReady packet) => packet._data; 
+}
+
+
+/// <summary>
+/// Is sent by the server when: A world boss raid is active and its state is broadcast periodically, on phase changes or when a player enters the event map.
+/// Causes reaction on client side: The custom client shows or updates the world boss HUD with the shared health bar, countdown and damage leaderboard.
+/// </summary>
+public readonly struct WorldBossRaidState
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WorldBossRaidState"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public WorldBossRaidState(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WorldBossRaidState"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private WorldBossRaidState(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xBF;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x60;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets 0 = inactive, 1 = countdown, 2 = active.
+    /// </summary>
+    public byte Phase
+    {
+        get => this._data.Span[4];
+        set => this._data.Span[4] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the boss monster number.
+    /// </summary>
+    public ushort BossMonsterNumber
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[5..]);
+        set => WriteUInt16LittleEndian(this._data.Span[5..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the map number.
+    /// </summary>
+    public ushort MapNumber
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[7..]);
+        set => WriteUInt16LittleEndian(this._data.Span[7..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the pos x.
+    /// </summary>
+    public byte PosX
+    {
+        get => this._data.Span[9];
+        set => this._data.Span[9] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the pos y.
+    /// </summary>
+    public byte PosY
+    {
+        get => this._data.Span[10];
+        set => this._data.Span[10] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the current health.
+    /// </summary>
+    public uint CurrentHealth
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[11..]);
+        set => WriteUInt32LittleEndian(this._data.Span[11..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the max health.
+    /// </summary>
+    public uint MaxHealth
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[15..]);
+        set => WriteUInt32LittleEndian(this._data.Span[15..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the remaining seconds.
+    /// </summary>
+    public ushort RemainingSeconds
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[19..]);
+        set => WriteUInt16LittleEndian(this._data.Span[19..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the participant count.
+    /// </summary>
+    public ushort ParticipantCount
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[21..]);
+        set => WriteUInt16LittleEndian(this._data.Span[21..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets 0 when the receiving player did not deal any damage yet.
+    /// </summary>
+    public ushort OwnRank
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[23..]);
+        set => WriteUInt16LittleEndian(this._data.Span[23..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the own damage.
+    /// </summary>
+    public uint OwnDamage
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[25..]);
+        set => WriteUInt32LittleEndian(this._data.Span[25..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the name of the boss, encoded as UTF-8 and null-padded.
+    /// </summary>
+    public string BossName
+    {
+        get => this._data.Span.ExtractString(29, 24, System.Text.Encoding.UTF8);
+        set => this._data.Slice(29, 24).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Gets or sets the top count.
+    /// </summary>
+    public byte TopCount
+    {
+        get => this._data.Span[53];
+        set => this._data.Span[53] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="WorldBossRaidLeaderboardEntry"/> of the specified index.
+    /// </summary>
+        public WorldBossRaidLeaderboardEntry this[int index] => new (this._data.Slice(54 + index * WorldBossRaidLeaderboardEntry.Length));
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="WorldBossRaidState"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator WorldBossRaidState(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="WorldBossRaidState"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(WorldBossRaidState packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="WorldBossRaidLeaderboardEntry"/>.
+    /// </summary>
+    /// <param name="entriesCount">The count of <see cref="WorldBossRaidLeaderboardEntry"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int entriesCount) => entriesCount * WorldBossRaidLeaderboardEntry.Length + 54;
+}
+
+
+/// <summary>
+/// Is sent by the server when: A world boss raid ended because the boss was defeated or the time ran out.
+/// Causes reaction on client side: The custom client shows the raid summary with the own rank, damage, rewards and the top damage leaderboard.
+/// </summary>
+public readonly struct WorldBossRaidResult
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WorldBossRaidResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public WorldBossRaidResult(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="WorldBossRaidResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private WorldBossRaidResult(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xBF;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x61;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets 0 = defeated, 1 = escaped.
+    /// </summary>
+    public byte Outcome
+    {
+        get => this._data.Span[4];
+        set => this._data.Span[4] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the map number.
+    /// </summary>
+    public ushort MapNumber
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[5..]);
+        set => WriteUInt16LittleEndian(this._data.Span[5..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the duration seconds.
+    /// </summary>
+    public ushort DurationSeconds
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[7..]);
+        set => WriteUInt16LittleEndian(this._data.Span[7..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the own rank.
+    /// </summary>
+    public ushort OwnRank
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[9..]);
+        set => WriteUInt16LittleEndian(this._data.Span[9..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the own damage.
+    /// </summary>
+    public uint OwnDamage
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[11..]);
+        set => WriteUInt32LittleEndian(this._data.Span[11..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the reward zen.
+    /// </summary>
+    public uint RewardZen
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[15..]);
+        set => WriteUInt32LittleEndian(this._data.Span[15..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the reward experience.
+    /// </summary>
+    public uint RewardExperience
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[19..]);
+        set => WriteUInt32LittleEndian(this._data.Span[19..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the name of the boss, encoded as UTF-8 and null-padded.
+    /// </summary>
+    public string BossName
+    {
+        get => this._data.Span.ExtractString(23, 24, System.Text.Encoding.UTF8);
+        set => this._data.Slice(23, 24).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Gets or sets the name of the player who dealt the killing blow, encoded as UTF-8 and null-padded.
+    /// </summary>
+    public string KillerName
+    {
+        get => this._data.Span.ExtractString(47, 10, System.Text.Encoding.UTF8);
+        set => this._data.Slice(47, 10).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Gets or sets the top count.
+    /// </summary>
+    public byte TopCount
+    {
+        get => this._data.Span[57];
+        set => this._data.Span[57] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="WorldBossRaidLeaderboardEntry"/> of the specified index.
+    /// </summary>
+        public WorldBossRaidLeaderboardEntry this[int index] => new (this._data.Slice(58 + index * WorldBossRaidLeaderboardEntry.Length));
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="WorldBossRaidResult"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator WorldBossRaidResult(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="WorldBossRaidResult"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(WorldBossRaidResult packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="WorldBossRaidLeaderboardEntry"/>.
+    /// </summary>
+    /// <param name="entriesCount">The count of <see cref="WorldBossRaidLeaderboardEntry"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int entriesCount) => entriesCount * WorldBossRaidLeaderboardEntry.Length + 58;
 }
     /// <summary>
     /// Describes the gens type.

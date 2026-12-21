@@ -2849,4 +2849,10 @@
   <data name="InventoryItemUseChangedPlugIn_Description" xml:space="preserve">
     <value>The default implementation of the IInventoryItemUseChangedPlugIn which is forwarding everything to the game client with specific data packets.</value>
   </data>
+  <data name="WorldBossRaidViewPlugIn_Name" xml:space="preserve">
+    <value>World Boss Raid HUD</value>
+  </data>
+  <data name="WorldBossRaidViewPlugIn_Description" xml:space="preserve">
+    <value>Sends the world boss raid state and result packets to the game client so it can display the raid HUD and summary.</value>
+  </data>
 </root>

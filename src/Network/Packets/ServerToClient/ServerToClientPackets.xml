@@ -227,6 +227,32 @@
         </Field>
       </Fields>
     </Structure>
+    <Structure>
+      <Name>WorldBossRaidLeaderboardEntry</Name>
+      <Description>One entry of the World Boss Raid damage leaderboard.</Description>
+      <Length>15</Length>
+      <Fields>
+        <Field>
+          <Index>0</Index>
+          <Type>String</Type>
+          <Name>Name</Name>
+          <Description>The name of the participant, encoded as UTF-8 and null-padded.</Description>
+          <Length>10</Length>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Damage</Name>
+          <Description>The total damage dealt to the world boss.</Description>
+        </Field>
+        <Field>
+          <Index>14</Index>
+          <Type>Byte</Type>
+          <Name>Flags</Name>
+          <Description>Bit 0 is set for a bot, bit 1 for the receiving player itself.</Description>
+        </Field>
+      </Fields>
+    </Structure>
   </Structures>
   <Packets>
     <Packet>
@@ -16927,6 +16953,166 @@
       <SentWhen>Before the active quest list.</SentWhen>
       <CausedReaction>The 1.04d client does not read any payload of this packet.</CausedReaction>
       <Fields />
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>BF</Code>
+      <SubCode>60</SubCode>
+      <Name>WorldBossRaidState</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>A world boss raid is active and its state is broadcast periodically, on phase changes or when a player enters the event map.</SentWhen>
+      <CausedReaction>The custom client shows or updates the world boss HUD with the shared health bar, countdown and damage leaderboard.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Phase</Name>
+          <Description>0 = inactive, 1 = countdown, 2 = active.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>BossMonsterNumber</Name>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>MapNumber</Name>
+        </Field>
+        <Field>
+          <Index>9</Index>
+          <Type>Byte</Type>
+          <Name>PosX</Name>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>Byte</Type>
+          <Name>PosY</Name>
+        </Field>
+        <Field>
+          <Index>11</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>CurrentHealth</Name>
+        </Field>
+        <Field>
+          <Index>15</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>MaxHealth</Name>
+        </Field>
+        <Field>
+          <Index>19</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>RemainingSeconds</Name>
+        </Field>
+        <Field>
+          <Index>21</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>ParticipantCount</Name>
+        </Field>
+        <Field>
+          <Index>23</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>OwnRank</Name>
+          <Description>0 when the receiving player did not deal any damage yet.</Description>
+        </Field>
+        <Field>
+          <Index>25</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>OwnDamage</Name>
+        </Field>
+        <Field>
+          <Index>29</Index>
+          <Type>String</Type>
+          <Name>BossName</Name>
+          <Description>The name of the boss, encoded as UTF-8 and null-padded.</Description>
+          <Length>24</Length>
+        </Field>
+        <Field>
+          <Index>53</Index>
+          <Type>Byte</Type>
+          <Name>TopCount</Name>
+        </Field>
+        <Field>
+          <Index>54</Index>
+          <Type>Structure[]</Type>
+          <TypeName>WorldBossRaidLeaderboardEntry</TypeName>
+          <Name>Entries</Name>
+          <ItemCountField>TopCount</ItemCountField>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>BF</Code>
+      <SubCode>61</SubCode>
+      <Name>WorldBossRaidResult</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>A world boss raid ended because the boss was defeated or the time ran out.</SentWhen>
+      <CausedReaction>The custom client shows the raid summary with the own rank, damage, rewards and the top damage leaderboard.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Outcome</Name>
+          <Description>0 = defeated, 1 = escaped.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>MapNumber</Name>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>DurationSeconds</Name>
+        </Field>
+        <Field>
+          <Index>9</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>OwnRank</Name>
+        </Field>
+        <Field>
+          <Index>11</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>OwnDamage</Name>
+        </Field>
+        <Field>
+          <Index>15</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>RewardZen</Name>
+        </Field>
+        <Field>
+          <Index>19</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>RewardExperience</Name>
+        </Field>
+        <Field>
+          <Index>23</Index>
+          <Type>String</Type>
+          <Name>BossName</Name>
+          <Description>The name of the boss, encoded as UTF-8 and null-padded.</Description>
+          <Length>24</Length>
+        </Field>
+        <Field>
+          <Index>47</Index>
+          <Type>String</Type>
+          <Name>KillerName</Name>
+          <Description>The name of the player who dealt the killing blow, encoded as UTF-8 and null-padded.</Description>
+          <Length>10</Length>
+        </Field>
+        <Field>
+          <Index>57</Index>
+          <Type>Byte</Type>
+          <Name>TopCount</Name>
+        </Field>
+        <Field>
+          <Index>58</Index>
+          <Type>Structure[]</Type>
+          <TypeName>WorldBossRaidLeaderboardEntry</TypeName>
+          <Name>Entries</Name>
+          <ItemCountField>TopCount</ItemCountField>
+        </Field>
+      </Fields>
     </Packet>
   </Packets>
   <Enums>

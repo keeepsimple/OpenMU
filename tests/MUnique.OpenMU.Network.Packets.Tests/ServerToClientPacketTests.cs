@@ -233,6 +233,32 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the structure size calculation for WorldBossRaidLeaderboardEntry.
+    /// </summary>
+    [Test]
+    public void WorldBossRaidLeaderboardEntry_SizeValidation()
+    {
+        // Fixed-length structure validation
+        const int expectedLength = 15;
+        var actualLength = WorldBossRaidLeaderboardEntry.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Structure length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Name' boundary
+        Assert.That(0 + 10, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Name' exceeds structure boundary");
+        
+        // Validate field 'Damage' boundary
+        Assert.That(10 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Damage' exceeds structure boundary");
+        
+        // Validate field 'Flags' boundary
+        Assert.That(14 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Flags' exceeds structure boundary");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for GameServerEntered.
     /// </summary>
     [Test]
@@ -9994,5 +10020,117 @@ public class PacketStructureTests
         
         Assert.That(actualLength, Is.EqualTo(expectedLength), 
             "Packet length mismatch: declared length does not match calculated size");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for WorldBossRaidState.
+    /// </summary>
+    [Test]
+    public void WorldBossRaidState_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'Phase' starts at index 4 with size 1
+        Assert.That(4, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Phase' has invalid negative index");
+        
+        // Field 'BossMonsterNumber' starts at index 5 with size 2
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'BossMonsterNumber' has invalid negative index");
+        
+        // Field 'MapNumber' starts at index 7 with size 2
+        Assert.That(7, Is.GreaterThanOrEqualTo(0), 
+            "Field 'MapNumber' has invalid negative index");
+        
+        // Field 'PosX' starts at index 9 with size 1
+        Assert.That(9, Is.GreaterThanOrEqualTo(0), 
+            "Field 'PosX' has invalid negative index");
+        
+        // Field 'PosY' starts at index 10 with size 1
+        Assert.That(10, Is.GreaterThanOrEqualTo(0), 
+            "Field 'PosY' has invalid negative index");
+        
+        // Field 'CurrentHealth' starts at index 11 with size 4
+        Assert.That(11, Is.GreaterThanOrEqualTo(0), 
+            "Field 'CurrentHealth' has invalid negative index");
+        
+        // Field 'MaxHealth' starts at index 15 with size 4
+        Assert.That(15, Is.GreaterThanOrEqualTo(0), 
+            "Field 'MaxHealth' has invalid negative index");
+        
+        // Field 'RemainingSeconds' starts at index 19 with size 2
+        Assert.That(19, Is.GreaterThanOrEqualTo(0), 
+            "Field 'RemainingSeconds' has invalid negative index");
+        
+        // Field 'ParticipantCount' starts at index 21 with size 2
+        Assert.That(21, Is.GreaterThanOrEqualTo(0), 
+            "Field 'ParticipantCount' has invalid negative index");
+        
+        // Field 'OwnRank' starts at index 23 with size 2
+        Assert.That(23, Is.GreaterThanOrEqualTo(0), 
+            "Field 'OwnRank' has invalid negative index");
+        
+        // Field 'OwnDamage' starts at index 25 with size 4
+        Assert.That(25, Is.GreaterThanOrEqualTo(0), 
+            "Field 'OwnDamage' has invalid negative index");
+        
+        // Field 'BossName' starts at index 29 with size 24
+        Assert.That(29, Is.GreaterThanOrEqualTo(0), 
+            "Field 'BossName' has invalid negative index");
+        
+        // Field 'TopCount' starts at index 53 with size 1
+        Assert.That(53, Is.GreaterThanOrEqualTo(0), 
+            "Field 'TopCount' has invalid negative index");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for WorldBossRaidResult.
+    /// </summary>
+    [Test]
+    public void WorldBossRaidResult_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'Outcome' starts at index 4 with size 1
+        Assert.That(4, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Outcome' has invalid negative index");
+        
+        // Field 'MapNumber' starts at index 5 with size 2
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'MapNumber' has invalid negative index");
+        
+        // Field 'DurationSeconds' starts at index 7 with size 2
+        Assert.That(7, Is.GreaterThanOrEqualTo(0), 
+            "Field 'DurationSeconds' has invalid negative index");
+        
+        // Field 'OwnRank' starts at index 9 with size 2
+        Assert.That(9, Is.GreaterThanOrEqualTo(0), 
+            "Field 'OwnRank' has invalid negative index");
+        
+        // Field 'OwnDamage' starts at index 11 with size 4
+        Assert.That(11, Is.GreaterThanOrEqualTo(0), 
+            "Field 'OwnDamage' has invalid negative index");
+        
+        // Field 'RewardZen' starts at index 15 with size 4
+        Assert.That(15, Is.GreaterThanOrEqualTo(0), 
+            "Field 'RewardZen' has invalid negative index");
+        
+        // Field 'RewardExperience' starts at index 19 with size 4
+        Assert.That(19, Is.GreaterThanOrEqualTo(0), 
+            "Field 'RewardExperience' has invalid negative index");
+        
+        // Field 'BossName' starts at index 23 with size 24
+        Assert.That(23, Is.GreaterThanOrEqualTo(0), 
+            "Field 'BossName' has invalid negative index");
+        
+        // Field 'KillerName' starts at index 47 with size 10
+        Assert.That(47, Is.GreaterThanOrEqualTo(0), 
+            "Field 'KillerName' has invalid negative index");
+        
+        // Field 'TopCount' starts at index 57 with size 1
+        Assert.That(57, Is.GreaterThanOrEqualTo(0), 
+            "Field 'TopCount' has invalid negative index");
     }
 }

@@ -8267,5 +8267,11 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("WhisperedChatMessageHandlerPlugIn_Name", resourceCulture);
             }
         }
+
+        /// <summary>Gets the localized WorldBossRaidViewPlugIn_Description text.</summary>
+        public static string WorldBossRaidViewPlugIn_Description => ResourceManager.GetString("WorldBossRaidViewPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidViewPlugIn_Name text.</summary>
+        public static string WorldBossRaidViewPlugIn_Name => ResourceManager.GetString("WorldBossRaidViewPlugIn_Name", resourceCulture)!;
     }
 }

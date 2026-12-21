@@ -5,14 +5,20 @@
 namespace MUnique.OpenMU.Tests;
 
 using System.Runtime.CompilerServices;
+using System.Threading;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Bots;
 using MUnique.OpenMU.GameLogic.MiniGames;
+using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
 using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.PlugIns;
+using BasicGameMapDefinition = MUnique.OpenMU.Persistence.BasicModel.GameMapDefinition;
+using BasicMonsterAttribute = MUnique.OpenMU.Persistence.BasicModel.MonsterAttribute;
+using BasicMonsterDefinition = MUnique.OpenMU.Persistence.BasicModel.MonsterDefinition;
 
 /// <summary>
 /// Tests the bot selection and objective cleanup of <see cref="BotWorldBossRaidCoordinator"/>.
@@ -115,6 +121,168 @@ public class BotWorldBossRaidCoordinatorTest
 
         Assert.That(assigned, Is.Empty);
         Assert.That(bot.WorldBossRaidObjective, Is.Null);
+    }
+
+    /// <summary>
+    /// The raid objective expires inclusively at its expiration timestamp, and eligibility checks reject
+    /// missing arguments as well as bots on an active market shift.
+    /// </summary>
+    [Test]
+    public async ValueTask ObjectiveExpirationAndMarketShiftEligibilityChecksWorkAsync()
+    {
+        var assignedAt = new DateTime(2026, 12, 21, 5, 0, 0, DateTimeKind.Utc);
+        var expiresAt = assignedAt.AddMinutes(5);
+        var objective = new BotWorldBossRaidObjective(0, 44, new Point(100, 110), "Red Dragon", assignedAt, expiresAt);
+
+        Assert.That(objective.IsExpired(expiresAt.AddTicks(-1)), Is.False);
+        Assert.That(objective.IsExpired(expiresAt), Is.True);
+        Assert.That(objective.IsExpired(expiresAt.AddSeconds(1)), Is.True);
+
+        var gameContext = GameContextTestHelper.CreateGameContext();
+        var boss = CreateBoss(mapNumber: 0, minimumLevel: 1);
+        var bot = await CreateBotAsync(gameContext, "MarketBot", 100).ConfigureAwait(false);
+        bot.MarketShift = new BotMarketShift(
+            gameContext.Configuration.Maps.First(),
+            new Point(10, 10),
+            "Bot Store",
+            assignedAt,
+            expiresAt);
+
+        Assert.That(BotWorldBossRaidCoordinator.IsEligible(null, boss, out _), Is.False);
+        Assert.That(BotWorldBossRaidCoordinator.IsEligible(bot, null, out _), Is.False);
+        Assert.That(BotWorldBossRaidCoordinator.IsEligible(bot, boss, out var reason), Is.False);
+        Assert.That(reason, Does.Contain("store"));
+    }
+
+    /// <summary>
+    /// The bot navigator clears expired or unreachable raid objectives and warps eligible bots to the boss
+    /// map before setting their hunting origin to the boss coordinates.
+    /// </summary>
+    [Test]
+    public async ValueTask NavigatorHandlesObjectiveLifecycleAndWarpsToBossMapAsync()
+    {
+        var gameContext = GameContextTestHelper.CreateGameContext();
+        ((GameContext)gameContext).StopPeriodicTasks();
+        var raidMapDefinition = new BasicGameMapDefinition
+        {
+            Number = 7,
+            IsActive = true,
+            TerrainData = new byte[ushort.MaxValue + 3],
+        };
+        gameContext.Configuration.Maps.Add(raidMapDefinition);
+
+        var bot = await CreateBotAsync(gameContext, "RaiderBot", 150).ConfigureAwait(false);
+        await bot.ClientReadyAfterMapChangeAsync().ConfigureAwait(false);
+        var startMap = bot.CurrentMap!;
+        var navigator = new BotNavigator(bot);
+        try
+        {
+            // No objective -> navigator does not consume the tick.
+            Assert.That(await navigator.TryWorldBossRaidAsync(startMap, CancellationToken.None).ConfigureAwait(false), Is.False);
+
+            // Expired objective -> cleared and does not consume the tick.
+            var now = DateTime.UtcNow;
+            bot.WorldBossRaidObjective = new BotWorldBossRaidObjective(7, 49, new Point(40, 50), "Hydra", now.AddMinutes(-10), now.AddSeconds(-1));
+            Assert.That(await navigator.TryWorldBossRaidAsync(startMap, CancellationToken.None).ConfigureAwait(false), Is.False);
+            Assert.That(bot.WorldBossRaidObjective, Is.Null);
+
+            // Non-existent map -> cleared and does not consume the tick.
+            bot.WorldBossRaidObjective = new BotWorldBossRaidObjective(999, 49, new Point(40, 50), "Hydra", now, now.AddMinutes(5));
+            Assert.That(await navigator.TryWorldBossRaidAsync(startMap, CancellationToken.None).ConfigureAwait(false), Is.False);
+            Assert.That(bot.WorldBossRaidObjective, Is.Null);
+
+            // Active objective on map 7 -> first tick warps the bot to map 7; second tick aligns HuntingOrigin with the boss position.
+            var bossPoint = new Point(40, 50);
+            bot.WorldBossRaidObjective = new BotWorldBossRaidObjective(7, 49, bossPoint, "Hydra", now, now.AddMinutes(5));
+            Assert.That(await navigator.TryWorldBossRaidAsync(startMap, CancellationToken.None).ConfigureAwait(false), Is.True);
+            Assert.That(bot.CurrentMap?.Definition.Number, Is.EqualTo(7));
+
+            Assert.That(await navigator.TryWorldBossRaidAsync(bot.CurrentMap!, CancellationToken.None).ConfigureAwait(false), Is.True);
+            Assert.That(bot.HuntingOrigin, Is.EqualTo(bossPoint));
+        }
+        finally
+        {
+            await navigator.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// The offline combat handler ignores overwhelming monsters under <see cref="BotMuHelperSettings.OnlyHuntSafeMonsters"/>
+    /// unless the monster matches the bot's active <see cref="BotWorldBossRaidObjective"/>.
+    /// </summary>
+    [Test]
+    public async ValueTask CombatHandlerTargetsOverwhelmingBossOnlyWithMatchingRaidObjectiveAsync()
+    {
+        const ushort bossMonsterNumber = 4499;
+        var gameContext = GameContextTestHelper.CreateGameContext();
+        ((GameContext)gameContext).StopPeriodicTasks();
+        var bot = await CreateBotAsync(gameContext, "CombatBot", 50).ConfigureAwait(false);
+        await bot.ClientReadyAfterMapChangeAsync().ConfigureAwait(false);
+        var map = bot.CurrentMap!;
+        bot.Position = new Point(100, 100);
+        bot.HuntingOrigin = new Point(100, 100);
+        bot.Rotation = Direction.North;
+
+        var bossDefinition = new BasicMonsterDefinition
+        {
+            Number = (short)bossMonsterNumber,
+            ObjectKind = NpcObjectKind.Monster,
+            IsActive = true,
+        };
+        bossDefinition.Attributes.Add(new BasicMonsterAttribute { AttributeDefinition = Stats.Level, Value = 400 });
+        bossDefinition.Attributes.Add(new BasicMonsterAttribute { AttributeDefinition = Stats.MaximumHealth, Value = 500_000 });
+        bossDefinition.Attributes.Add(new BasicMonsterAttribute { AttributeDefinition = Stats.MinimumPhysBaseDmg, Value = 20_000 });
+        bossDefinition.Attributes.Add(new BasicMonsterAttribute { AttributeDefinition = Stats.MaximumPhysBaseDmg, Value = 25_000 });
+        bossDefinition.Attributes.Add(new BasicMonsterAttribute { AttributeDefinition = Stats.DefenseBase, Value = 5_000 });
+        bossDefinition.Attributes.Add(new BasicMonsterAttribute { AttributeDefinition = Stats.AttackRatePvm, Value = 10_000 });
+
+        var bossSpawnArea = new MonsterSpawnArea
+        {
+            GameMap = map.Definition,
+            MonsterDefinition = bossDefinition,
+            SpawnTrigger = SpawnTrigger.OnceAtEventStart,
+            Quantity = 1,
+            X1 = 100,
+            X2 = 100,
+            Y1 = 103,
+            Y2 = 103,
+        };
+        var bossMonster = new Monster(
+            bossSpawnArea,
+            bossDefinition,
+            map,
+            gameContext.DropGenerator,
+            new BasicMonsterIntelligence(),
+            gameContext.PlugInManager,
+            gameContext.PathFinderPool);
+        try
+        {
+            bossMonster.Initialize();
+            await map.AddAsync(bossMonster).ConfigureAwait(false);
+            bossMonster.OnSpawn();
+
+            var settings = new BotMuHelperSettings();
+            var combatHandler = new CombatHandler(bot, settings, new MovementHandler(bot, settings));
+
+            // Without an objective (or with an objective for a different boss), the bot refuses the unsafe target.
+            await combatHandler.PerformAttackAsync().ConfigureAwait(false);
+            Assert.That(bot.Rotation, Is.EqualTo(Direction.North));
+
+            bot.WorldBossRaidObjective = new BotWorldBossRaidObjective(0, bossMonsterNumber + 1, bossMonster.Position, "Other Boss", DateTime.UtcNow, DateTime.UtcNow.AddMinutes(5));
+            await combatHandler.PerformAttackAsync().ConfigureAwait(false);
+            Assert.That(bot.Rotation, Is.EqualTo(Direction.North));
+
+            // With a matching world boss objective, the bot acquires the boss as target and turns to engage it.
+            var expectedDirection = bot.GetDirectionTo(bossMonster);
+            Assert.That(expectedDirection, Is.Not.EqualTo(Direction.North));
+            bot.WorldBossRaidObjective = new BotWorldBossRaidObjective(0, bossMonsterNumber, bossMonster.Position, "Raid Boss", DateTime.UtcNow, DateTime.UtcNow.AddMinutes(5));
+            await combatHandler.PerformAttackAsync().ConfigureAwait(false);
+            Assert.That(bot.Rotation, Is.EqualTo(expectedDirection));
+        }
+        finally
+        {
+            await bossMonster.DisposeAsync().ConfigureAwait(false);
+        }
     }
 
     private static WorldBossDefinition CreateBoss(ushort mapNumber, int minimumLevel)

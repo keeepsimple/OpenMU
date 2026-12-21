@@ -1,0 +1,461 @@
+// <copyright file="WorldBossRaidPlugInTest.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.Tests;
+
+using Moq;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
+using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
+using MUnique.OpenMU.GameLogic.Views.World;
+using MUnique.OpenMU.PlugIns;
+using BasicGameMapDefinition = MUnique.OpenMU.Persistence.BasicModel.GameMapDefinition;
+using BasicMonsterAttribute = MUnique.OpenMU.Persistence.BasicModel.MonsterAttribute;
+using BasicMonsterDefinition = MUnique.OpenMU.Persistence.BasicModel.MonsterDefinition;
+
+/// <summary>
+/// Integration and unit tests for <see cref="WorldBossRaidPlugIn"/>, <see cref="WorldBossRaidConfiguration"/>
+/// and <see cref="WorldBossRaidGameServerState"/>.
+/// </summary>
+[TestFixture]
+public class WorldBossRaidPlugInTest
+{
+    /// <summary>
+    /// Verifies default configuration creation, duration aliasing and clamping of invalid numeric settings.
+    /// </summary>
+    [Test]
+    public void ConfigurationClampsInvalidValuesAndCreatesExpectedDefaults()
+    {
+        var defaults = WorldBossRaidConfiguration.CreateDefault();
+
+        Assert.That(defaults.Bosses.Count, Is.EqualTo(5));
+        Assert.That(defaults.PreStartMessageDelay, Is.EqualTo(TimeSpan.FromSeconds(10)));
+        Assert.That(defaults.RaidDuration, Is.EqualTo(TimeSpan.FromMinutes(5)));
+        Assert.That(defaults.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(5)));
+        Assert.That(defaults.Timetable.Count, Is.EqualTo(6));
+        Assert.That(defaults.BroadcastRaidHudPackets, Is.True);
+
+        defaults.RaidDuration = TimeSpan.FromMinutes(8);
+        defaults.BroadcastIntervalSeconds = 0;
+        defaults.MaxParticipatingBots = -4;
+
+        Assert.That(defaults.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(8)));
+        Assert.That(defaults.GetEffectiveBroadcastIntervalSeconds(), Is.EqualTo(1));
+        Assert.That(defaults.GetEffectiveMaxParticipatingBots(), Is.Zero);
+    }
+
+    /// <summary>
+    /// Verifies the full raid victory lifecycle: countdown preparation, scaled boss spawn, hit tracking
+    /// (including player surrogates and bots), immediate completion on boss death, human-only rank rewards
+    /// and HUD/result view notifications.
+    /// </summary>
+    [Test]
+    public async ValueTask DefeatedBossLifecycleTracksDamageRewardsHumansAndSendsViewsAsync()
+    {
+        var (gameContext, plugIn) = CreateRaidContext();
+        try
+        {
+            var map2 = new BasicGameMapDefinition
+            {
+                Number = 2,
+                IsActive = true,
+                TerrainData = new byte[ushort.MaxValue + 3],
+            };
+            gameContext.Configuration.Maps.Add(map2);
+            AddBossMonsterDefinition(gameContext, monsterNumber: 44, baseMaxHealth: 1000);
+
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.FromSeconds(15),
+                RaidDuration = TimeSpan.FromMinutes(5),
+                BaseRewardZen = 1000,
+                BaseRewardExperience = 400,
+                TopRankBonusMultipliers = [2.0f, 1.5f],
+                MaxParticipatingBots = 0,
+                Timetable = [],
+                Bosses =
+                [
+                    new WorldBossDefinition
+                    {
+                        BossMonsterNumber = 44,
+                        BossName = "Red Dragon",
+                        MapNumber = 0,
+                        PosX = 135,
+                        PosY = 125,
+                        HealthMultiplier = 5.0f,
+                        MinimumLevel = 1,
+                    },
+                ],
+            };
+
+            var hero = await CreateEnteredPlayerAsync(gameContext, "Hero", level: 10, isBot: false).ConfigureAwait(false);
+            var secondHuman = await CreateEnteredPlayerAsync(gameContext, "Ally", level: 10, isBot: false).ConfigureAwait(false);
+            var bystander = await CreateEnteredPlayerAsync(gameContext, "Bystander", level: 10, isBot: false).ConfigureAwait(false);
+            var offMapPlayer = await CreateEnteredPlayerAsync(gameContext, "OffMap", level: 10, isBot: false, mapDefinition: map2).ConfigureAwait(false);
+            var botFighter = await CreateEnteredPlayerAsync(gameContext, "BotAlpha", level: 10, isBot: true).ConfigureAwait(false);
+
+            var heroStates = CaptureStates(hero);
+            var heroResults = CaptureResults(hero);
+            var secondResults = CaptureResults(secondHuman);
+            var bystanderResults = CaptureResults(bystander);
+            var offMapResults = CaptureResults(offMapPlayer);
+            var botResults = CaptureResults(botFighter);
+
+            // 1. Force start -> transitions to Prepared (Countdown phase).
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            var state = plugIn.GetState(gameContext);
+            Assert.That(state.State, Is.EqualTo(PeriodicTaskState.Prepared));
+            Assert.That(heroStates.Last().Phase, Is.EqualTo(WorldBossRaidPhase.Countdown));
+            Assert.That(heroStates.Last().MaxHealth, Is.EqualTo(5000u));
+            Assert.That(heroStates.Last().CurrentHealth, Is.EqualTo(5000u));
+
+            // 2. Countdown elapses -> spawns boss with 5x scaled health and broadcasts Active phase.
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            Assert.That(state.State, Is.EqualTo(PeriodicTaskState.Started));
+            Assert.That(state.BossMonster, Is.Not.Null);
+            Assert.That(state.BossMonster!.Health, Is.EqualTo(5000));
+            Assert.That(heroStates.Last().Phase, Is.EqualTo(WorldBossRaidPhase.Active));
+
+            // 3. Record damage from a bot, a player surrogate (e.g. summon), a second human and the killing blow.
+            var bossMonster = state.BossMonster;
+            plugIn.AttackableGotHit(bossMonster, botFighter, new HitInfo(8000, 0, DamageAttributes.Undefined));
+            plugIn.AttackableGotHit(bossMonster, secondHuman, new HitInfo(1000, 0, DamageAttributes.Undefined));
+
+            var summon = new Mock<IAttacker>();
+            summon.As<IPlayerSurrogate>().SetupGet(s => s.Owner).Returns(hero);
+            plugIn.AttackableGotHit(bossMonster, summon.Object, new HitInfo(400, 100, DamageAttributes.Undefined));
+
+            // Hits on unrelated monsters must be ignored.
+            var otherMonster = CreateStandaloneMonster(gameContext, bossMonster.CurrentMap, monsterNumber: 44);
+            try
+            {
+                plugIn.AttackableGotHit(otherMonster, bystander, new HitInfo(999, 0, DamageAttributes.Undefined));
+                Assert.That(state.DamageTracker.GetDamage(bystander), Is.Zero);
+            }
+            finally
+            {
+                await otherMonster.DisposeAsync().ConfigureAwait(false);
+            }
+
+            // Hero deals the lethal hit (5000 damage), triggering bossMonster.Died -> BossDefeated = true.
+            await bossMonster.ApplyDamageAsync(hero, 5000).ConfigureAwait(false);
+            Assert.That(state.BossDefeated, Is.True);
+            Assert.That(state.KillerName, Is.EqualTo("Hero"));
+
+            // 4. Next periodic tick finishes immediately, hides HUD, rewards human players by human-only rank and sends results.
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            Assert.That(state.State, Is.EqualTo(PeriodicTaskState.NotStarted));
+            Assert.That(state.BossMonster, Is.Null);
+            Assert.That(heroStates.Last().Phase, Is.EqualTo(WorldBossRaidPhase.Inactive));
+
+            Assert.That(hero.Money, Is.EqualTo(2000));
+            Assert.That(hero.SelectedCharacter!.Experience, Is.EqualTo(800));
+            Assert.That(secondHuman.Money, Is.EqualTo(1500));
+            Assert.That(secondHuman.SelectedCharacter!.Experience, Is.EqualTo(600));
+            Assert.That(bystander.Money, Is.Zero);
+            Assert.That(bystander.SelectedCharacter!.Experience, Is.Zero);
+            Assert.That(botFighter.Money, Is.Zero);
+            Assert.That(botFighter.SelectedCharacter!.Experience, Is.Zero);
+
+            Assert.That(heroResults.Count, Is.EqualTo(1));
+            var heroResult = heroResults.Single();
+            Assert.That(heroResult.Outcome, Is.EqualTo(WorldBossRaidOutcome.Defeated));
+            Assert.That(heroResult.KillerName, Is.EqualTo("Hero"));
+            Assert.That(heroResult.OwnRank, Is.EqualTo(1));
+            Assert.That(heroResult.OwnDamage, Is.EqualTo(5500u));
+            Assert.That(heroResult.RewardZen, Is.EqualTo(2000u));
+            Assert.That(heroResult.RewardExperience, Is.EqualTo(800u));
+            Assert.That(heroResult.TopEntries.Select(e => e.Name), Is.EqualTo(new[] { "BotAlpha", "Hero", "Ally" }));
+            Assert.That(heroResult.TopEntries[0].IsBot, Is.True);
+            Assert.That(heroResult.TopEntries[1].IsSelf, Is.True);
+
+            Assert.That(secondResults.Single().OwnRank, Is.EqualTo(2));
+            Assert.That(bystanderResults.Single().OwnRank, Is.Zero);
+            Assert.That(bystanderResults.Single().RewardZen, Is.Zero);
+            Assert.That(offMapResults, Is.Empty);
+            Assert.That(botResults, Is.Empty);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Verifies that an unbeaten boss escapes when the raid duration elapses, its monster instance is disposed,
+    /// and the next raid rotates to the next configured boss definition.
+    /// </summary>
+    [Test]
+    public async ValueTask TimeoutMarksBossEscapedDisposesMonsterAndRotatesBossListAsync()
+    {
+        var (gameContext, plugIn) = CreateRaidContext();
+        try
+        {
+            AddBossMonsterDefinition(gameContext, monsterNumber: 44, baseMaxHealth: 1000);
+            AddBossMonsterDefinition(gameContext, monsterNumber: 49, baseMaxHealth: 2000);
+
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.Zero,
+                RaidDuration = TimeSpan.FromMinutes(3),
+                MaxParticipatingBots = 0,
+                Timetable = [],
+                Bosses =
+                [
+                    new WorldBossDefinition { BossMonsterNumber = 44, BossName = "Red Dragon", MapNumber = 0, PosX = 120, PosY = 120, HealthMultiplier = 2.0f },
+                    new WorldBossDefinition { BossMonsterNumber = 49, BossName = "Hydra", MapNumber = 0, PosX = 130, PosY = 130, HealthMultiplier = 3.0f },
+                ],
+            };
+
+            var player = await CreateEnteredPlayerAsync(gameContext, "Watcher", level: 50, isBot: false).ConfigureAwait(false);
+            var results = CaptureResults(player);
+
+            // First raid: Red Dragon -> Prepared -> Started -> Escaped on timeout.
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            var state = plugIn.GetState(gameContext);
+            Assert.That(state.CurrentBoss?.BossName, Is.EqualTo("Red Dragon"));
+
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            var spawnedMonster = state.BossMonster!;
+            Assert.That(spawnedMonster.IsAlive, Is.True);
+
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            Assert.That(state.State, Is.EqualTo(PeriodicTaskState.NotStarted));
+            Assert.That(spawnedMonster.IsDisposed, Is.True);
+            Assert.That(results.Single().Outcome, Is.EqualTo(WorldBossRaidOutcome.Escaped));
+            Assert.That(results.Single().KillerName, Is.Empty);
+
+            // Second raid rotates to Hydra.
+            state.LastRunUtc = DateTime.MinValue;
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(state.CurrentBoss?.BossName, Is.EqualTo("Hydra"));
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Verifies that a missing monster definition sets <see cref="WorldBossRaidGameServerState.SpawnFailed"/>
+    /// and ends the raid cleanly without sending a misleading result window.
+    /// </summary>
+    [Test]
+    public async ValueTask MissingMonsterDefinitionFailsGracefullyWithoutSendingResultAsync()
+    {
+        var (gameContext, plugIn) = CreateRaidContext();
+        try
+        {
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.Zero,
+                RaidDuration = TimeSpan.FromMinutes(3),
+                MaxParticipatingBots = 0,
+                Timetable = [],
+                Bosses =
+                [
+                    new WorldBossDefinition { BossMonsterNumber = 9999, BossName = "Missing Boss", MapNumber = 0, PosX = 100, PosY = 100 },
+                ],
+            };
+
+            var player = await CreateEnteredPlayerAsync(gameContext, "Observer", level: 20, isBot: false).ConfigureAwait(false);
+            var states = CaptureStates(player);
+            var results = CaptureResults(player);
+
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            var state = plugIn.GetState(gameContext);
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(state.SpawnFailed, Is.True);
+
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(state.State, Is.EqualTo(PeriodicTaskState.NotStarted));
+            Assert.That(states.Last().Phase, Is.EqualTo(WorldBossRaidPhase.Inactive));
+            Assert.That(results, Is.Empty);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Verifies that human players entering the raid map or logging into the world mid-raid receive the live
+    /// HUD state update immediately, whereas bots and players entering unrelated maps do not.
+    /// </summary>
+    [Test]
+    public async ValueTask MapEntrantsAndLateLoginsReceiveLiveStateWhileBotsDoNotAsync()
+    {
+        var (gameContext, plugIn) = CreateRaidContext();
+        try
+        {
+            var otherMapDef = new BasicGameMapDefinition
+            {
+                Number = 3,
+                IsActive = true,
+                TerrainData = new byte[ushort.MaxValue + 3],
+            };
+            gameContext.Configuration.Maps.Add(otherMapDef);
+            AddBossMonsterDefinition(gameContext, monsterNumber: 44, baseMaxHealth: 1000);
+
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.Zero,
+                RaidDuration = TimeSpan.FromMinutes(5),
+                MaxParticipatingBots = 0,
+                Timetable = [],
+                Bosses =
+                [
+                    new WorldBossDefinition { BossMonsterNumber = 44, BossName = "Red Dragon", MapNumber = 0, PosX = 110, PosY = 115, HealthMultiplier = 2.0f },
+                ],
+            };
+
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            var state = plugIn.GetState(gameContext);
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            var bossMap = (await gameContext.GetMapAsync(0).ConfigureAwait(false))!;
+            var otherMap = (await gameContext.GetMapAsync(3).ConfigureAwait(false))!;
+
+            var lateHuman = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
+            lateHuman.Account!.IsBot = false;
+            var lateHumanStates = CaptureStates(lateHuman);
+
+            var bot = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
+            bot.Account!.IsBot = true;
+            var botStates = CaptureStates(bot);
+
+            // Entering another map does not send the boss map nudge, entering the boss map does.
+            await plugIn.ObjectAddedToMapAsync(otherMap, lateHuman).ConfigureAwait(false);
+            Assert.That(lateHumanStates, Is.Empty);
+
+            await plugIn.ObjectAddedToMapAsync(bossMap, lateHuman).ConfigureAwait(false);
+            Assert.That(lateHumanStates.Count, Is.EqualTo(1));
+            Assert.That(lateHumanStates[0].Phase, Is.EqualTo(WorldBossRaidPhase.Active));
+
+            // CharacterSelection -> EnteredWorld sends the raid state, unrelated transitions and bots do not.
+            await plugIn.PlayerStateChangedAsync(lateHuman, PlayerState.EnteredWorld, PlayerState.ChangingMap).ConfigureAwait(false);
+            Assert.That(lateHumanStates.Count, Is.EqualTo(1));
+
+            await plugIn.PlayerStateChangedAsync(lateHuman, PlayerState.CharacterSelection, PlayerState.EnteredWorld).ConfigureAwait(false);
+            Assert.That(lateHumanStates.Count, Is.EqualTo(2));
+
+            await plugIn.ObjectAddedToMapAsync(bossMap, bot).ConfigureAwait(false);
+            await plugIn.PlayerStateChangedAsync(bot, PlayerState.CharacterSelection, PlayerState.EnteredWorld).ConfigureAwait(false);
+            Assert.That(botStates, Is.Empty);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    private static (GameContext GameContext, WorldBossRaidPlugIn PlugIn) CreateRaidContext()
+    {
+        var gameContext = (GameContext)GameContextTestHelper.CreateGameContext(
+            [new PlugInConfiguration { TypeId = typeof(WorldBossRaidPlugIn).GUID, IsActive = true }],
+            maximumLevel: 400);
+        gameContext.StopPeriodicTasks();
+        var plugIn = WorldBossRaidPlugIn.GetActivePlugIn(gameContext)!;
+        return (gameContext, plugIn);
+    }
+
+    private static void AddBossMonsterDefinition(IGameContext gameContext, short monsterNumber, float baseMaxHealth)
+    {
+        var definition = new BasicMonsterDefinition
+        {
+            Number = monsterNumber,
+            ObjectKind = NpcObjectKind.Monster,
+            IsActive = true,
+        };
+        definition.Attributes.Add(new BasicMonsterAttribute { AttributeDefinition = Stats.Level, Value = 80 });
+        definition.Attributes.Add(new BasicMonsterAttribute { AttributeDefinition = Stats.MaximumHealth, Value = baseMaxHealth });
+        gameContext.Configuration.Monsters.Add(definition);
+    }
+
+    private static Monster CreateStandaloneMonster(IGameContext gameContext, GameMap map, short monsterNumber)
+    {
+        var definition = gameContext.Configuration.Monsters.First(m => m.Number == monsterNumber);
+        var area = new MonsterSpawnArea
+        {
+            GameMap = map.Definition,
+            MonsterDefinition = definition,
+            SpawnTrigger = SpawnTrigger.OnceAtEventStart,
+            Quantity = 1,
+            X1 = 50,
+            X2 = 50,
+            Y1 = 50,
+            Y2 = 50,
+        };
+        var monster = new Monster(
+            area,
+            definition,
+            map,
+            gameContext.DropGenerator,
+            new BasicMonsterIntelligence(),
+            gameContext.PlugInManager,
+            gameContext.PathFinderPool);
+        monster.Initialize();
+        return monster;
+    }
+
+    private static async ValueTask<Player> CreateEnteredPlayerAsync(
+        GameContext gameContext,
+        string name,
+        int level,
+        bool isBot,
+        GameMapDefinition? mapDefinition = null)
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
+        player.SelectedCharacter!.Id = Guid.NewGuid();
+        player.SelectedCharacter.Name = name;
+        if (mapDefinition is not null)
+        {
+            player.SelectedCharacter.CurrentMap = mapDefinition;
+        }
+
+        player.Account!.IsBot = isBot;
+        await player.ClientReadyAfterMapChangeAsync().ConfigureAwait(false);
+        player.Attributes![Stats.Level] = level;
+        await gameContext.AddPlayerAsync(player).ConfigureAwait(false);
+        return player;
+    }
+
+    private static List<WorldBossRaidStateUpdate> CaptureStates(Player player)
+    {
+        var captured = new List<WorldBossRaidStateUpdate>();
+        var mock = Mock.Get(player.ViewPlugIns.GetPlugIn<IWorldBossRaidViewPlugIn>()!);
+        mock.Setup(v => v.UpdateRaidStateAsync(It.IsAny<WorldBossRaidStateUpdate>()))
+            .Callback((WorldBossRaidStateUpdate update) => captured.Add(update))
+            .Returns(ValueTask.CompletedTask);
+        return captured;
+    }
+
+    private static List<WorldBossRaidResultInfo> CaptureResults(Player player)
+    {
+        var captured = new List<WorldBossRaidResultInfo>();
+        var mock = Mock.Get(player.ViewPlugIns.GetPlugIn<IWorldBossRaidViewPlugIn>()!);
+        mock.Setup(v => v.ShowRaidResultAsync(It.IsAny<WorldBossRaidResultInfo>()))
+            .Callback((WorldBossRaidResultInfo info) => captured.Add(info))
+            .Returns(ValueTask.CompletedTask);
+        return captured;
+    }
+}

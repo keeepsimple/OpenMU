@@ -139,4 +139,75 @@ public class WorldBossRaidDamageTrackerTest
         Assert.That(tracker.ParticipantCount, Is.Zero);
         Assert.That(tracker.GetTopEntries(5), Is.Empty);
     }
+
+    /// <summary>
+    /// Zero damage, non-positive leaderboard counts, missing configurations and bot reward ranks are handled safely.
+    /// </summary>
+    [Test]
+    public async ValueTask ZeroDamageAndBoundaryInputsAreHandledSafelyAsync()
+    {
+        var tracker = new WorldBossRaidDamageTracker();
+        var id = Guid.NewGuid();
+        var bot = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        bot.SelectedCharacter!.Id = Guid.NewGuid();
+        bot.SelectedCharacter.Name = "BotParticipant";
+        bot.Account!.IsBot = true;
+
+        tracker.AddDamage(id, "ZeroHit", false, 0);
+        tracker.AddDamage(bot, 0);
+        Assert.That(tracker.ParticipantCount, Is.Zero);
+        Assert.That(tracker.GetRank(id), Is.Zero);
+        Assert.That(tracker.GetDamage(id), Is.Zero);
+
+        tracker.AddDamage(bot, 250);
+        Assert.That(tracker.GetHumanOnlyRank(bot), Is.Zero);
+        Assert.That(tracker.CalculateReward(bot, new WorldBossRaidConfiguration()), Is.EqualTo(default(WorldBossRaidReward)));
+        Assert.That(tracker.GetTopEntries(0), Is.Empty);
+        Assert.That(tracker.GetTopEntries(-1), Is.Empty);
+    }
+
+    /// <summary>
+    /// Equal damage entries break ties deterministically by name (case-insensitive) and reward calculation
+    /// clamps negative multipliers to zero and saturates on overflow.
+    /// </summary>
+    [Test]
+    public void TiesBreakByNameAndRewardMultipliersClampSafely()
+    {
+        var tracker = new WorldBossRaidDamageTracker();
+        tracker.AddDamage(Guid.NewGuid(), "zeta", false, 500);
+        tracker.AddDamage(Guid.NewGuid(), "Alpha", false, 500);
+        tracker.AddDamage(Guid.NewGuid(), "beta", false, 500);
+
+        var top = tracker.GetTopEntries(5);
+
+        Assert.That(top.Select(entry => entry.Name), Is.EqualTo(new[] { "Alpha", "beta", "zeta" }));
+        Assert.That(WorldBossRaidDamageTracker.ComputeReward(1, 1000, 500, [-2.0f]), Is.EqualTo(default(WorldBossRaidReward)));
+        Assert.That(
+            WorldBossRaidDamageTracker.ComputeReward(1, uint.MaxValue, uint.MaxValue, [2.5f]),
+            Is.EqualTo(new WorldBossRaidReward(uint.MaxValue, uint.MaxValue)));
+    }
+
+    /// <summary>
+    /// A player whose character has an empty identifier still accumulates damage consistently across multiple hits.
+    /// </summary>
+    [Test]
+    public async ValueTask PlayerWithEmptyCharacterIdAccumulatesConsistentlyAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.SelectedCharacter!.Id = Guid.Empty;
+        player.SelectedCharacter.Name = "TransientHero";
+        player.Account!.IsBot = false;
+
+        var tracker = new WorldBossRaidDamageTracker();
+        tracker.AddDamage(player, 120);
+        tracker.AddDamage(player, 80);
+
+        var top = tracker.GetTopEntries(5, player);
+
+        Assert.That(tracker.ParticipantCount, Is.EqualTo(1));
+        Assert.That(tracker.GetDamage(player), Is.EqualTo(200u));
+        Assert.That(tracker.GetRank(player), Is.EqualTo(1));
+        Assert.That(tracker.GetHumanOnlyRank(player), Is.EqualTo(1));
+        Assert.That(top.Single().IsSelf, Is.True);
+    }
 }

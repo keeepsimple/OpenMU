@@ -11,7 +11,9 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
+using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.World;
+using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.PlugIns;
 using BasicGameMapDefinition = MUnique.OpenMU.Persistence.BasicModel.GameMapDefinition;
 using BasicMonsterAttribute = MUnique.OpenMU.Persistence.BasicModel.MonsterAttribute;
@@ -361,6 +363,59 @@ public class WorldBossRaidPlugInTest
             await plugIn.ObjectAddedToMapAsync(bossMap, bot).ConfigureAwait(false);
             await plugIn.PlayerStateChangedAsync(bot, PlayerState.CharacterSelection, PlayerState.EnteredWorld).ConfigureAwait(false);
             Assert.That(botStates, Is.Empty);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Verifies that standard golden system notices for countdown, start and victory as well as the blue
+    /// reward message are still sent when the custom HUD packets are disabled.
+    /// </summary>
+    [Test]
+    public async ValueTask StandardLocalizedMessagesAreSentWhenHudPacketsAreDisabledAsync()
+    {
+        var (gameContext, plugIn) = CreateRaidContext();
+        try
+        {
+            AddBossMonsterDefinition(gameContext, monsterNumber: 44, baseMaxHealth: 1000);
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.FromSeconds(10),
+                RaidDuration = TimeSpan.FromMinutes(5),
+                BroadcastRaidHudPackets = false,
+                BaseRewardZen = 100,
+                BaseRewardExperience = 200,
+                MaxParticipatingBots = 0,
+                Timetable = [],
+                Bosses =
+                [
+                    new WorldBossDefinition { BossMonsterNumber = 44, BossName = "Red Dragon", MapNumber = 0, PosX = 135, PosY = 125, HealthMultiplier = 5.0f },
+                ],
+            };
+            var player = await CreateEnteredPlayerAsync(gameContext, "Hero", level: 10, isBot: false).ConfigureAwait(false);
+            var messages = new List<(string Text, MessageType Type)>();
+            var messageView = Mock.Get(player.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!);
+            messageView.Setup(v => v.ShowMessageAsync(It.IsAny<string>(), It.IsAny<MessageType>()))
+                .Callback((string text, MessageType type) => messages.Add((text, type)))
+                .Returns(ValueTask.CompletedTask);
+
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(messages.Any(m => m.Type == MessageType.GoldenCenter && m.Text.Contains("Red Dragon")), Is.True);
+
+            var state = plugIn.GetState(gameContext);
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(messages.Any(m => m.Type == MessageType.GoldenCenter && m.Text.Contains("has appeared")), Is.True);
+
+            await state.BossMonster!.ApplyDamageAsync(player, 5000).ConfigureAwait(false);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            Assert.That(messages.Any(m => m.Type == MessageType.GoldenCenter && m.Text.Contains("was defeated")), Is.True);
+            Assert.That(messages.Any(m => m.Type == MessageType.BlueNormal && m.Text.Contains("World Boss Raid reward")), Is.True);
         }
         finally
         {

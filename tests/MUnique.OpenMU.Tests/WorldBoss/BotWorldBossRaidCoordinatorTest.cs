@@ -80,6 +80,32 @@ public class BotWorldBossRaidCoordinatorTest
     }
 
     /// <summary>
+    /// A forbidden map reference which only exists in the bot configuration (not in the game
+    /// configuration map list) is still matched by its map number and keeps bots away.
+    /// </summary>
+    [Test]
+    public async ValueTask RejectsBotsForForbiddenMapReferenceMissingFromGameConfigurationAsync()
+    {
+        var gameContext = GameContextTestHelper.CreateGameContext(
+            [new PlugInConfiguration { TypeId = typeof(BotFeaturePlugIn).GUID, IsActive = true }]);
+        var botFeaturePlugIn = gameContext.FeaturePlugIns.GetPlugIn<BotFeaturePlugIn>()!;
+        botFeaturePlugIn.Configuration = new BotConfiguration
+        {
+            MapsForbiddenForBots = new List<GameMapDefinition>
+            {
+                new BasicGameMapDefinition { Number = 42 },
+            },
+        };
+        var bot = await CreateBotAsync(gameContext, "Bot", 100).ConfigureAwait(false);
+        var boss = CreateBoss(mapNumber: 42, minimumLevel: 1);
+
+        var eligible = BotWorldBossRaidCoordinator.IsEligible(bot, boss, out var reason);
+
+        Assert.That(eligible, Is.False);
+        Assert.That(reason, Does.Contain("forbidden"));
+    }
+
+    /// <summary>
     /// Assigning the objective stores an immutable record on each selected bot, and clearing the raid
     /// removes the objective again.
     /// </summary>
@@ -190,6 +216,18 @@ public class BotWorldBossRaidCoordinatorTest
             bot.WorldBossRaidObjective = new BotWorldBossRaidObjective(999, 49, new Point(40, 50), "Hydra", now, now.AddMinutes(5));
             Assert.That(await navigator.TryWorldBossRaidAsync(startMap, CancellationToken.None).ConfigureAwait(false), Is.False);
             Assert.That(bot.WorldBossRaidObjective, Is.Null);
+
+            // Active objective on map 7 but forbidden in the bot configuration -> objective is cleared without warping.
+            var botFeaturePlugIn = gameContext.FeaturePlugIns.GetPlugIn<BotFeaturePlugIn>()!;
+            botFeaturePlugIn.Configuration = new BotConfiguration
+            {
+                MapsForbiddenForBots = new List<GameMapDefinition> { raidMapDefinition },
+            };
+            bot.WorldBossRaidObjective = new BotWorldBossRaidObjective(7, 49, new Point(40, 50), "Hydra", now, now.AddMinutes(5));
+            Assert.That(await navigator.TryWorldBossRaidAsync(startMap, CancellationToken.None).ConfigureAwait(false), Is.False);
+            Assert.That(bot.WorldBossRaidObjective, Is.Null);
+            Assert.That(bot.CurrentMap?.Definition.Number, Is.EqualTo(startMap.Definition.Number));
+            botFeaturePlugIn.Configuration = new BotConfiguration();
 
             // Active objective on map 7 -> first tick warps the bot to map 7; second tick aligns HuntingOrigin with the boss position.
             var bossPoint = new Point(40, 50);

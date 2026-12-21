@@ -244,6 +244,60 @@ public class WorldBossChatCommandsTest
         }
     }
 
+    /// <summary>
+    /// Verifies that <c>/worldboss go</c> reports an unavailable warp destination when the configured
+    /// boss map does not exist or is inactive, without invoking a map change.
+    /// </summary>
+    [Test]
+    public async ValueTask WorldBossGoReportsMissingBossMapAsync()
+    {
+        var gameContext = (GameContext)GameContextTestHelper.CreateGameContext(
+            [new PlugInConfiguration { TypeId = typeof(WorldBossRaidPlugIn).GUID, IsActive = true }]);
+        gameContext.StopPeriodicTasks();
+        try
+        {
+            var plugIn = WorldBossRaidPlugIn.GetActivePlugIn(gameContext)!;
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.Zero,
+                RaidDuration = TimeSpan.FromMinutes(5),
+                MaxParticipatingBots = 0,
+                Timetable = [],
+                Bosses =
+                [
+                    new WorldBossDefinition
+                    {
+                        BossMonsterNumber = 59,
+                        BossName = "Zaikan",
+                        MapNumber = 77,
+                        PosX = 50,
+                        PosY = 50,
+                        MinimumLevel = 1,
+                    },
+                ],
+            };
+
+            var player = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
+            await player.ClientReadyAfterMapChangeAsync().ConfigureAwait(false);
+            player.Attributes![Stats.Level] = 100;
+            var messages = CaptureBlueMessages(player);
+            var mapChangeView = Mock.Get(player.ViewPlugIns.GetPlugIn<IMapChangePlugIn>()!);
+            var command = new WorldBossChatCommandPlugIn();
+
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            await command.HandleCommandAsync(player, "/worldboss go").ConfigureAwait(false);
+
+            Assert.That(messages.Last(), Does.Contain("not available right now"));
+            mapChangeView.Verify(v => v.MapChangeAsync(), Times.Never);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
     private static List<string> CaptureBlueMessages(Player player)
     {
         var messages = new List<string>();

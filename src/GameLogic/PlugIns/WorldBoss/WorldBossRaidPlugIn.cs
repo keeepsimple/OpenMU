@@ -29,9 +29,6 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
     IPlayerStateChangedPlugIn,
     IDisabledByDefault
 {
-    /// <inheritdoc />
-    public object CreateDefaultConfig() => WorldBossRaidConfiguration.CreateDefault();
-
     /// <summary>
     /// Gets the active world boss raid plugin of the specified game context.
     /// </summary>
@@ -47,6 +44,9 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
     /// <returns>The configuration, or <c>null</c> when the plugin is not active or not configured.</returns>
     public static WorldBossRaidConfiguration? GetConfiguration(IGameContext gameContext)
         => GetActivePlugIn(gameContext)?.Configuration;
+
+    /// <inheritdoc />
+    public object CreateDefaultConfig() => WorldBossRaidConfiguration.CreateDefault();
 
     /// <summary>
     /// Gets the raid state of the specified game context.

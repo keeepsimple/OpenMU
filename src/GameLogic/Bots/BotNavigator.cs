@@ -1348,6 +1348,70 @@ internal sealed class BotNavigator : AsyncDisposable
                ?? 0;
     }
 
+    /// <summary>
+    /// Drives a world boss raid objective: the bot warps to the boss map, walks towards the boss position
+    /// and keeps the combat centre on the boss so the MU Helper combat AI attacks it. When the objective
+    /// expired or its target map is unavailable, the objective is cleared and the normal routine resumes.
+    /// </summary>
+    /// <param name="map">The current map.</param>
+    /// <param name="cancellationToken">The token which aborts the travel wait on shutdown.</param>
+    /// <returns>True, if the objective consumed this tick.</returns>
+    internal async ValueTask<bool> TryWorldBossRaidAsync(GameMap map, CancellationToken cancellationToken)
+    {
+        if (this._player is not BotPlayer bot || bot.WorldBossRaidObjective is not { } objective)
+        {
+            return false;
+        }
+
+        if (objective.IsExpired(DateTime.UtcNow))
+        {
+            bot.WorldBossRaidObjective = null;
+            return false;
+        }
+
+        this._player.HuntingSpot = null;
+        if (map.Definition.Number != objective.MapNumber)
+        {
+            var targetMapDefinition = this._player.GameContext.Configuration.Maps
+                .FirstOrDefault(candidate => candidate.Number == objective.MapNumber && candidate.IsActive);
+            if (targetMapDefinition is null
+                || BotFeaturePlugIn.GetConfiguration(this._player.GameContext)?.IsMapForbidden(targetMapDefinition) == true)
+            {
+                bot.WorldBossRaidObjective = null;
+                return false;
+            }
+
+            var gate = targetMapDefinition.GetSafezoneGate()
+                ?? new ExitGate
+                {
+                    Map = targetMapDefinition,
+                    IsSpawnGate = true,
+                    X1 = objective.BossPosition.X,
+                    X2 = objective.BossPosition.X,
+                    Y1 = objective.BossPosition.Y,
+                    Y2 = objective.BossPosition.Y,
+                };
+            this._hasDestination = false;
+            this._travelPath = null;
+            this._lastWarpUtc = this._timeProvider.GetUtcNow();
+            await this._player.WarpToAsync(gate).ConfigureAwait(false);
+            await this.TryPersistCurrentMapAsync(targetMapDefinition).ConfigureAwait(false);
+            return true;
+        }
+
+        if (this._player.GetDistanceTo(objective.BossPosition) > HuntingRange)
+        {
+            if (!await this.TravelTowardAsync(map, objective.BossPosition, cancellationToken).ConfigureAwait(false))
+            {
+                this._hasDestination = false;
+            }
+        }
+
+        this._player.HuntingOrigin = objective.BossPosition;
+        this._lastMoveUtc = DateTime.UtcNow;
+        return true;
+    }
+
     /// <inheritdoc />
     protected override async ValueTask DisposeAsyncCore()
     {
@@ -1882,70 +1946,6 @@ internal sealed class BotNavigator : AsyncDisposable
         }
 
         await this.PickGroundAndTravelAsync(map, cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <summary>
-    /// Drives a world boss raid objective: the bot warps to the boss map, walks towards the boss position
-    /// and keeps the combat centre on the boss so the MU Helper combat AI attacks it. When the objective
-    /// expired or its target map is unavailable, the objective is cleared and the normal routine resumes.
-    /// </summary>
-    /// <param name="map">The current map.</param>
-    /// <param name="cancellationToken">The token which aborts the travel wait on shutdown.</param>
-    /// <returns>True, if the objective consumed this tick.</returns>
-    internal async ValueTask<bool> TryWorldBossRaidAsync(GameMap map, CancellationToken cancellationToken)
-    {
-        if (this._player is not BotPlayer bot || bot.WorldBossRaidObjective is not { } objective)
-        {
-            return false;
-        }
-
-        if (objective.IsExpired(DateTime.UtcNow))
-        {
-            bot.WorldBossRaidObjective = null;
-            return false;
-        }
-
-        this._player.HuntingSpot = null;
-        if (map.Definition.Number != objective.MapNumber)
-        {
-            var targetMapDefinition = this._player.GameContext.Configuration.Maps
-                .FirstOrDefault(candidate => candidate.Number == objective.MapNumber && candidate.IsActive);
-            if (targetMapDefinition is null
-                || BotFeaturePlugIn.GetConfiguration(this._player.GameContext)?.IsMapForbidden(targetMapDefinition) == true)
-            {
-                bot.WorldBossRaidObjective = null;
-                return false;
-            }
-
-            var gate = targetMapDefinition.GetSafezoneGate()
-                ?? new ExitGate
-                {
-                    Map = targetMapDefinition,
-                    IsSpawnGate = true,
-                    X1 = objective.BossPosition.X,
-                    X2 = objective.BossPosition.X,
-                    Y1 = objective.BossPosition.Y,
-                    Y2 = objective.BossPosition.Y,
-                };
-            this._hasDestination = false;
-            this._travelPath = null;
-            this._lastWarpUtc = this._timeProvider.GetUtcNow();
-            await this._player.WarpToAsync(gate).ConfigureAwait(false);
-            await this.TryPersistCurrentMapAsync(targetMapDefinition).ConfigureAwait(false);
-            return true;
-        }
-
-        if (this._player.GetDistanceTo(objective.BossPosition) > HuntingRange)
-        {
-            if (!await this.TravelTowardAsync(map, objective.BossPosition, cancellationToken).ConfigureAwait(false))
-            {
-                this._hasDestination = false;
-            }
-        }
-
-        this._player.HuntingOrigin = objective.BossPosition;
-        this._lastMoveUtc = DateTime.UtcNow;
-        return true;
     }
 
     /// <summary>

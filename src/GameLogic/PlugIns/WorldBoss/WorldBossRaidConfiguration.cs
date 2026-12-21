@@ -118,20 +118,6 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
     ];
 
     /// <summary>
-    /// Gets the effective broadcast interval, clamped to at least one second.
-    /// </summary>
-    /// <returns>The interval in seconds.</returns>
-    public int GetEffectiveBroadcastIntervalSeconds()
-        => Math.Max(1, this.BroadcastIntervalSeconds);
-
-    /// <summary>
-    /// Gets the effective maximum number of participating bots, clamped to zero or more.
-    /// </summary>
-    /// <returns>The maximum number of bots.</returns>
-    public int GetEffectiveMaxParticipatingBots()
-        => Math.Max(0, this.MaxParticipatingBots);
-
-    /// <summary>
     /// Creates the default configuration of the world boss raid plugin.
     /// </summary>
     /// <returns>The default configuration.</returns>
@@ -146,4 +132,18 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             Timetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromHours(4), new TimeOnly(0, 0)).ToList(),
         };
     }
+
+    /// <summary>
+    /// Gets the effective broadcast interval, clamped to at least one second.
+    /// </summary>
+    /// <returns>The interval in seconds.</returns>
+    public int GetEffectiveBroadcastIntervalSeconds()
+        => Math.Max(1, this.BroadcastIntervalSeconds);
+
+    /// <summary>
+    /// Gets the effective maximum number of participating bots, clamped to zero or more.
+    /// </summary>
+    /// <returns>The maximum number of bots.</returns>
+    public int GetEffectiveMaxParticipatingBots()
+        => Math.Max(0, this.MaxParticipatingBots);
 }

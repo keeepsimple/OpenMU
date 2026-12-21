@@ -30,6 +30,34 @@ public sealed class WorldBossRaidDamageTracker
     public int ParticipantCount => this._entries.Count(entry => entry.Value.TotalDamage > 0);
 
     /// <summary>
+    /// Computes a reward for the given rank and bonus multipliers.
+    /// </summary>
+    /// <param name="rank">The 1-based rank among human players; 0 means no reward.</param>
+    /// <param name="baseZen">The base zen reward.</param>
+    /// <param name="baseExperience">The base experience reward.</param>
+    /// <param name="topRankBonusMultipliers">The rank bonus multipliers, starting with rank 1.</param>
+    /// <returns>The computed reward.</returns>
+    public static WorldBossRaidReward ComputeReward(int rank, uint baseZen, uint baseExperience, IList<float>? topRankBonusMultipliers)
+    {
+        if (rank <= 0)
+        {
+            return default;
+        }
+
+        var multiplier = 1.0f;
+        if (topRankBonusMultipliers is { Count: > 0 } && rank <= topRankBonusMultipliers.Count)
+        {
+            multiplier = Math.Max(0.0f, topRankBonusMultipliers[rank - 1]);
+        }
+
+        var zenValue = Math.Round(baseZen * (double)multiplier);
+        var experienceValue = Math.Round(baseExperience * (double)multiplier);
+        var zen = zenValue >= uint.MaxValue ? uint.MaxValue : (uint)zenValue;
+        var experience = experienceValue >= uint.MaxValue ? uint.MaxValue : (uint)experienceValue;
+        return new WorldBossRaidReward(zen, experience);
+    }
+
+    /// <summary>
     /// Clears all tracked damage. Called when a new raid is prepared.
     /// </summary>
     public void Reset() => this._entries.Clear();
@@ -205,34 +233,6 @@ public sealed class WorldBossRaidDamageTracker
 
         var rank = this.GetRank(characterId, includeBots: false);
         return ComputeReward(rank, configuration.BaseRewardZen, configuration.BaseRewardExperience, configuration.TopRankBonusMultipliers);
-    }
-
-    /// <summary>
-    /// Computes a reward for the given rank and bonus multipliers.
-    /// </summary>
-    /// <param name="rank">The 1-based rank among human players; 0 means no reward.</param>
-    /// <param name="baseZen">The base zen reward.</param>
-    /// <param name="baseExperience">The base experience reward.</param>
-    /// <param name="topRankBonusMultipliers">The rank bonus multipliers, starting with rank 1.</param>
-    /// <returns>The computed reward.</returns>
-    public static WorldBossRaidReward ComputeReward(int rank, uint baseZen, uint baseExperience, IList<float>? topRankBonusMultipliers)
-    {
-        if (rank <= 0)
-        {
-            return default;
-        }
-
-        var multiplier = 1.0f;
-        if (topRankBonusMultipliers is { Count: > 0 } && rank <= topRankBonusMultipliers.Count)
-        {
-            multiplier = Math.Max(0.0f, topRankBonusMultipliers[rank - 1]);
-        }
-
-        var zenValue = Math.Round(baseZen * (double)multiplier);
-        var experienceValue = Math.Round(baseExperience * (double)multiplier);
-        var zen = zenValue >= uint.MaxValue ? uint.MaxValue : (uint)zenValue;
-        var experience = experienceValue >= uint.MaxValue ? uint.MaxValue : (uint)experienceValue;
-        return new WorldBossRaidReward(zen, experience);
     }
 
     private void AddDamageCore(Guid key, string name, bool isBot, uint damage, Player? player)

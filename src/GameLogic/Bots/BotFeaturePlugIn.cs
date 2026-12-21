@@ -93,26 +93,6 @@ public class BotFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISupportCus
     public static BotConfiguration? GetConfiguration(IGameContext gameContext)
         => gameContext.FeaturePlugIns.GetPlugIn<BotFeaturePlugIn>()?.Configuration;
 
-    /// <summary>
-    /// Gets the bot manager of the specified game context, so other features (like the world boss raid
-    /// coordinator) can access the bots which are online on this server.
-    /// </summary>
-    /// <param name="gameContext">The game context.</param>
-    /// <returns>The bot manager, or <c>null</c> when the bot feature is not active.</returns>
-    internal static BotManager? GetBotManager(IGameContext gameContext)
-    {
-        var plugIn = gameContext.FeaturePlugIns.GetPlugIn<BotFeaturePlugIn>();
-        return plugIn?._states.GetOrAdd(gameContext, _ => new ServerState()).Manager;
-    }
-
-    /// <summary>
-    /// Gets a snapshot of the bots which are currently online on the specified game context.
-    /// </summary>
-    /// <param name="gameContext">The game context.</param>
-    /// <returns>The online bots.</returns>
-    internal static IReadOnlyCollection<BotPlayer> GetBots(IGameContext gameContext)
-        => GetBotManager(gameContext)?.Bots ?? Array.Empty<BotPlayer>();
-
     /// <inheritdoc />
     public async ValueTask ExecuteTaskAsync(GameContext gameContext)
     {
@@ -179,6 +159,26 @@ public class BotFeaturePlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISupportCus
     {
         return CreateDefaultConfiguration();
     }
+
+    /// <summary>
+    /// Gets the bot manager of the specified game context, so other features (like the world boss raid
+    /// coordinator) can access the bots which are online on this server.
+    /// </summary>
+    /// <param name="gameContext">The game context.</param>
+    /// <returns>The bot manager, or <c>null</c> when the bot feature is not active.</returns>
+    internal static BotManager? GetBotManager(IGameContext gameContext)
+    {
+        var plugIn = gameContext.FeaturePlugIns.GetPlugIn<BotFeaturePlugIn>();
+        return plugIn?._states.GetOrAdd(gameContext, _ => new ServerState()).Manager;
+    }
+
+    /// <summary>
+    /// Gets a snapshot of the bots which are currently online on the specified game context.
+    /// </summary>
+    /// <param name="gameContext">The game context.</param>
+    /// <returns>The online bots.</returns>
+    internal static IReadOnlyCollection<BotPlayer> GetBots(IGameContext gameContext)
+        => GetBotManager(gameContext)?.Bots ?? Array.Empty<BotPlayer>();
 
     /// <summary>
     /// Determines whether a requested reset (<see cref="BotConfiguration.ResetBots"/>) is still pending

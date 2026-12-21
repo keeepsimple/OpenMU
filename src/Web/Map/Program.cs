@@ -24,7 +24,9 @@ public class Program
             .ConfigureServices(serviceCollection =>
             {
                 serviceCollection.AddSingleton<IObservableGameServer, NullGameServer>();
+#pragma warning disable CS0612 // Obsolete: this standalone host is legacy, use GameServer.Host to run the map viewer.
                 serviceCollection.AddHostedService<MapApp>();
+#pragma warning restore CS0612
             })
             .Build();
         host.Run();

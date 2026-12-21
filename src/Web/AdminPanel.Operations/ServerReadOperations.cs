@@ -67,7 +67,7 @@ public sealed class ServerReadOperations(
     {
         if (newAccountDays is < 1 or > 365)
         {
-            throw new ArgumentException("New account period must be between 1 and 365 days.", nameof(newAccountDays));
+            throw new AdminOperationException("New account period must be between 1 and 365 days.", AdminOperationErrorKind.InvalidInput);
         }
 
         var accounts = await this.ReadAccountStatisticsAsync(newAccountDays, cancellationToken).ConfigureAwait(false);
@@ -126,7 +126,7 @@ public sealed class ServerReadOperations(
         if ((mapNumber is not null || !string.IsNullOrEmpty(guildName))
             && online.Where(e => serverId is null || e.Value == serverId).Any(e => !live.ContainsKey(e.Key)))
         {
-            throw new ArgumentException("Map and guild filters require live game server data for every matching account. Wait for character selection or restore the owning server's administration channel.");
+            throw new AdminOperationException("Map and guild filters require live game server data for every matching account. Wait for character selection or restore the owning server's administration channel.", AdminOperationErrorKind.InvalidInput);
         }
 
         using var guildContext = persistence.CreateNewGuildContext();

@@ -50,7 +50,7 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
     /// <returns>The preview or applied result.</returns>
     [AdminOperation(AdminRole.Operator, ReadOnly = false)]
     public ValueTask<JsonObject> UpdateAsync(string characterName, string patch, bool apply, string? confirmationToken, CancellationToken cancellationToken)
-        => this.ChangeAsync(characterName, patch, null, null, false, apply, confirmationToken, cancellationToken);
+        => this.ChangeAsync(characterName, patch, null, null, null, false, apply, confirmationToken, cancellationToken);
 
     /// <summary>Adds one plain item to an offline character's bag or vault, respecting item dimensions.</summary>
     /// <param name="characterName">The exact character name.</param>
@@ -63,7 +63,7 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
     /// <returns>The proposed slot and item, or applied result.</returns>
     [AdminOperation(AdminRole.Operator, ReadOnly = false)]
     public ValueTask<JsonObject> AddItemAsync(string characterName, Guid itemId, byte level, bool vault, bool apply, string? confirmationToken, CancellationToken cancellationToken)
-        => this.ChangeAsync(characterName, "{}", itemId, null, vault, apply, confirmationToken, cancellationToken);
+        => this.ChangeAsync(characterName, "{}", itemId, level, null, vault, apply, confirmationToken, cancellationToken);
 
     /// <summary>Adds one fully specified item with options, luck, skill, excellent options and sockets to an offline character's bag or vault.</summary>
     /// <param name="characterName">The exact character name.</param>
@@ -76,7 +76,7 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
     [AdminOperation(AdminRole.Operator, ReadOnly = false)]
     [NotExposedToAgents("GM tool REST API offline item creation; agents use players_give_item for live characters.")]
     public ValueTask<JsonObject> AddSpecifiedItemAsync(string characterName, ItemSpecification item, bool vault, bool apply, string? confirmationToken, CancellationToken cancellationToken)
-        => this.ChangeAsync(characterName, "{}", null, item, vault, apply, confirmationToken, cancellationToken);
+        => this.ChangeAsync(characterName, "{}", null, null, item, vault, apply, confirmationToken, cancellationToken);
 
     private static JsonObject Snapshot(Character character) => new()
     {
@@ -127,7 +127,7 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
         }
     }
 
-    private async ValueTask<JsonObject> ChangeAsync(string characterName, string patch, Guid? itemId, ItemSpecification? specification, bool vault, bool apply, string? token, CancellationToken cancellationToken)
+    private async ValueTask<JsonObject> ChangeAsync(string characterName, string patch, Guid? itemId, byte? plainLevel, ItemSpecification? specification, bool vault, bool apply, string? token, CancellationToken cancellationToken)
     {
         var actor = await AdminChangeExecution.RequireAsync(executor, settings, AdminRoles.Operator, cancellationToken).ConfigureAwait(false);
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -175,7 +175,7 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
             DataModel.Configuration.Items.ItemDefinition? definition = null;
             byte? slot = null;
             TemporaryItem? temporaryItem = null;
-            var requestedLevel = specification?.Level ?? 0;
+            var requestedLevel = specification?.Level ?? plainLevel ?? 0;
             if (specification is not null)
             {
                 definition = config.Items.FirstOrDefault(d => d.Group == specification.Group && d.Number == specification.Number)
@@ -193,10 +193,11 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
                     var requestedDefinitionId = itemId ?? throw new AdminOperationException("Item definition not found.", AdminOperationErrorKind.InvalidInput);
                     definition = config.Items.SingleOrDefault(d => d.GetId() == requestedDefinitionId)
                         ?? throw new AdminOperationException("Item definition not found.", AdminOperationErrorKind.InvalidInput);
-                    if (requestedLevel > definition.MaximumItemLevel)
-                    {
-                        throw new AdminOperationException("The requested item level exceeds its definition's maximum.", AdminOperationErrorKind.InvalidInput);
-                    }
+                }
+
+                if (requestedLevel > definition.MaximumItemLevel)
+                {
+                    throw new AdminOperationException("The requested item level exceeds its definition's maximum.", AdminOperationErrorKind.InvalidInput);
                 }
 
                 storage = vault ? account.Vault : character.Inventory;

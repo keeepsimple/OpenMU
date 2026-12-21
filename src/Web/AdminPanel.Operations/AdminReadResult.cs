@@ -33,10 +33,14 @@ internal static class AdminReadResult
     /// <param name="limit">The requested page size.</param>
     internal static void ValidatePage(int offset, int limit)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(offset);
+        if (offset < 0)
+        {
+            throw new AdminOperationException("Offset must not be negative.", AdminOperationErrorKind.InvalidInput);
+        }
+
         if (limit is < 1 or > MaximumRows)
         {
-            throw new ArgumentException("Limit must be between 1 and 100.", nameof(limit));
+            throw new AdminOperationException("Limit must be between 1 and 100.", AdminOperationErrorKind.InvalidInput);
         }
     }
 }

@@ -53,7 +53,7 @@ public sealed class LiveGameOperations(IServerProvider servers, IPersistenceCont
         var map = configuration.Maps.SingleOrDefault(m => m.Number == mapNumber);
         if (map is null || !new GameMapTerrain(map).WalkMap[x, y])
         {
-            throw new ArgumentException("The destination is unknown or blocked in the configured terrain.", nameof(mapNumber));
+            throw new AdminOperationException("The destination is unknown or blocked in the configured terrain.", AdminOperationErrorKind.InvalidInput);
         }
 
         return await this.ChangePlayerAsync("players_teleport", characterName, new { mapNumber, x, y }, apply, confirmationToken, (server, player) => ((IGameServerAdministration)server).TeleportAsync(characterName, player.CharacterId, mapNumber, x, y, cancellationToken), cancellationToken).ConfigureAwait(false);
@@ -74,7 +74,7 @@ public sealed class LiveGameOperations(IServerProvider servers, IPersistenceCont
         var definition = configuration.Items.SingleOrDefault(d => d.Group == item.Group && d.Number == item.Number);
         if (definition is null || !GameMasterItemFactory.IsValid(definition, item))
         {
-            throw new ArgumentException("The item or its options are outside the configured definition.", nameof(item));
+            throw new AdminOperationException("The item or its options are outside the configured definition.", AdminOperationErrorKind.InvalidInput);
         }
 
         return await this.ChangePlayerAsync("players_give_item", characterName, item, apply, confirmationToken, (server, player) => ((IGameServerAdministration)server).GiveItemAsync(characterName, player.CharacterId, item, cancellationToken), cancellationToken).ConfigureAwait(false);
@@ -95,7 +95,7 @@ public sealed class LiveGameOperations(IServerProvider servers, IPersistenceCont
         var configuration = await configurations.GetOwnerAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
         if (level < 1 || level > (master ? configuration.MaximumMasterLevel : configuration.MaximumLevel))
         {
-            throw new ArgumentOutOfRangeException(nameof(level), "The level is outside the configured range.");
+            throw new AdminOperationException("The level is outside the configured range.", AdminOperationErrorKind.InvalidInput);
         }
 
         return await this.ChangePlayerAsync("players_set_level", characterName, new { level, master }, apply, confirmationToken, (server, player) => ((IGameServerAdministration)server).SetLevelAsync(characterName, player.CharacterId, level, master, cancellationToken), cancellationToken).ConfigureAwait(false);
@@ -130,7 +130,7 @@ public sealed class LiveGameOperations(IServerProvider servers, IPersistenceCont
         var current = (await server.GetEventsAsync(cancellationToken).ConfigureAwait(false)).FirstOrDefault(e => e.Type == eventType);
         if (current is null || !current.Enabled || (current.Active && !restart))
         {
-            throw new ArgumentException("Select an enabled event from events_schedule; restarting an active event requires restart=true.", nameof(eventType));
+            throw new AdminOperationException("Select an enabled event from events_schedule; restarting an active event requires restart=true.", AdminOperationErrorKind.InvalidInput);
         }
 
         // Countdown changes do not change the bulk effect. Bind active state and participant count instead.
@@ -204,12 +204,12 @@ public sealed class LiveGameOperations(IServerProvider servers, IPersistenceCont
     {
         if (string.IsNullOrWhiteSpace(name) || name.Length > 10)
         {
-            throw new ArgumentException("An exact character name of at most 10 characters is required.", nameof(name));
+            throw new AdminOperationException("An exact character name of at most 10 characters is required.", AdminOperationErrorKind.InvalidInput);
         }
 
         using var context = persistence.CreateNewPlayerContext(await configurations.GetOwnerAsync(cancellationToken: cancellationToken).ConfigureAwait(false));
         var account = await context.GetAccountByCharacterNameAsync(name, cancellationToken).ConfigureAwait(false)
-            ?? throw new ArgumentException("Character not found. Use accounts_search.", nameof(name));
+            ?? throw new AdminOperationException("Character not found. Use accounts_search.", AdminOperationErrorKind.InvalidInput);
         var snapshot = await login.GetSnapshotAsync().ConfigureAwait(false);
         var entry = snapshot.FirstOrDefault(e => string.Equals(e.Key, account.LoginName, StringComparison.OrdinalIgnoreCase));
         if (entry.Key is null)

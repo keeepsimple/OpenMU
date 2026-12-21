@@ -5,6 +5,8 @@
 namespace MUnique.OpenMU.Web.AdminPanel.API
 {
     using System.Text.Json;
+    using System.Text.Json.Nodes;
+    using System.Threading;
     using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
     using MUnique.OpenMU.GameLogic;
@@ -58,6 +60,79 @@ namespace MUnique.OpenMU.Web.AdminPanel.API
             await this._operations.SendMessageAsync(id, msg, MessageType.GoldenCenter, this.HttpContext.RequestAborted).ConfigureAwait(false);
             return this.Ok("Done");
         }
+
+        /// <summary>Reads the GM tool dashboard overview.</summary>
+        /// <param name="operations">The shared server read operations.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>Server states, version, uptime and database health.</returns>
+        [HttpGet]
+        [Route("servers/overview")]
+        public ValueTask<JsonObject> GetOverviewAsync([FromServices] ServerReadOperations operations, CancellationToken cancellationToken)
+            => operations.OverviewAsync(cancellationToken);
+
+        /// <summary>Reads account, character and guild statistics and online player history.</summary>
+        /// <param name="operations">The shared server read operations.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <param name="newAccountDays">The period in days for counting new accounts.</param>
+        /// <returns>The dashboard statistics.</returns>
+        [HttpGet]
+        [Route("servers/statistics")]
+        public async ValueTask<IActionResult> GetStatisticsAsync(
+            [FromServices] ServerReadOperations operations,
+            CancellationToken cancellationToken,
+            [FromQuery] int newAccountDays = 7)
+            => this.Ok(await operations.StatisticsAsync(newAccountDays, cancellationToken).ConfigureAwait(false));
+
+        /// <summary>Sends a global message to one or all game servers.</summary>
+        /// <param name="operations">The shared server write operations.</param>
+        /// <param name="request">The target server, message and notification type.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The game servers which received the message.</returns>
+        [HttpPost]
+        [Route("servers/message")]
+        [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Policy = AdminPolicies.AuthenticatedOperator)]
+        public ValueTask<JsonObject> SendServerMessageAsync(
+            [FromServices] ServerWriteOperations operations,
+            [FromBody] ServerMessageRequest request,
+            CancellationToken cancellationToken)
+            => operations.SendMessageAsync(request.ServerId, request.Message, request.MessageType, cancellationToken);
+
+        /// <summary>Starts a server listener selected by type and identifier.</summary>
+        /// <param name="serverType">The server type name.</param>
+        /// <param name="serverId">The server identifier.</param>
+        /// <param name="operations">The shared server write operations.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The listener state after the request.</returns>
+        [HttpPost]
+        [Route("servers/{serverType}/{serverId:int}/start")]
+        [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Policy = AdminPolicies.AuthenticatedOperator)]
+        public ValueTask<JsonObject> StartServerAsync(
+            string serverType,
+            int serverId,
+            [FromServices] ServerWriteOperations operations,
+            CancellationToken cancellationToken)
+            => operations.StartAsync(serverId, ParseServerType(serverType), cancellationToken);
+
+        /// <summary>Stops a server listener selected by type and identifier.</summary>
+        /// <param name="serverType">The server type name.</param>
+        /// <param name="serverId">The server identifier.</param>
+        /// <param name="operations">The shared server write operations.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The listener state after the request.</returns>
+        [HttpPost]
+        [Route("servers/{serverType}/{serverId:int}/stop")]
+        [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Policy = AdminPolicies.AuthenticatedOperator)]
+        public ValueTask<JsonObject> StopServerAsync(
+            string serverType,
+            int serverId,
+            [FromServices] ServerWriteOperations operations,
+            CancellationToken cancellationToken)
+            => operations.StopAsync(serverId, ParseServerType(serverType), cancellationToken);
+
+        private static ServerType ParseServerType(string serverType)
+            => Enum.TryParse<ServerType>(serverType, ignoreCase: true, out var parsed) && Enum.IsDefined(parsed)
+                ? parsed
+                : throw new AdminOperationException("Unknown server type. Use server_overview to select it.", AdminOperationErrorKind.InvalidInput);
 
         /// <summary>
         /// Gets a flag, if the specified account is currently online.

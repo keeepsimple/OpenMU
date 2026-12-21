@@ -41,7 +41,7 @@ public sealed class GuildReadOperations(IPersistenceContextProvider persistence)
         var guild = id is { } guildId ? await context.GetByIdAsync<MUnique.OpenMU.DataModel.Entities.Guild>(guildId, cancellationToken).ConfigureAwait(false) : null;
         if (guild is null)
         {
-            throw new ArgumentException("Guild not found. Use guilds_search to find its exact name.", nameof(name));
+            throw new AdminResourceNotFoundException("Guild not found. Use guilds_search to find its exact name.", nameof(name));
         }
 
         var names = await context.GetMemberNamesAsync(guild.GetId()).ConfigureAwait(false);

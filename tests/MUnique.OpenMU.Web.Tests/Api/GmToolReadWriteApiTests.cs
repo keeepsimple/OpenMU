@@ -1,0 +1,143 @@
+// <copyright file="GmToolReadWriteApiTests.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.Web.Tests.Api;
+
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
+using Moq;
+using MUnique.OpenMU.Interfaces;
+using MUnique.OpenMU.Persistence.AdminAuth;
+using MUnique.OpenMU.Web.AdminPanel.Auth;
+using MUnique.OpenMU.Web.Tests.Mcp;
+
+/// <summary>Exercises the GM tool read and server control REST routes.</summary>
+[TestFixture]
+public sealed class GmToolReadWriteApiTests
+{
+    private McpIntegrationTests _host = null!;
+    private HttpClient _http = null!;
+
+    /// <summary>Starts an isolated HTTP host.</summary>
+    [SetUp]
+    public async Task SetUpAsync()
+    {
+        this._host = new McpIntegrationTests();
+        await this._host.SetUpAsync().ConfigureAwait(false);
+        this._http = new HttpClient(new HttpClientHandler { UseProxy = false }) { BaseAddress = new Uri(this._host.App.Urls.Single()) };
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_viewer-key-for-mcp-integration-tests");
+    }
+
+    /// <summary>Stops the isolated host.</summary>
+    [TearDown]
+    public async Task TearDownAsync()
+    {
+        this._http?.Dispose();
+        await this._host.TearDownAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>Account search and online player listing return bounded pages.</summary>
+    [Test]
+    public async Task SearchesAccountsAndListsOnlinePlayersAsync()
+    {
+        using var accounts = await this._http.GetAsync("/api/accounts?text=tester&offset=0&limit=25").ConfigureAwait(false);
+        Assert.That(accounts.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var accountsBody = await accounts.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+        Assert.That(accountsBody.GetProperty("total").GetInt32(), Is.EqualTo(1));
+        Assert.That(accountsBody.GetProperty("items")[0].GetProperty("loginName").GetString(), Is.EqualTo("tester"));
+
+        using var players = await this._http.GetAsync("/api/players/online?offset=0&limit=50").ConfigureAwait(false);
+        Assert.That(players.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var playersBody = await players.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+        Assert.That(playersBody.GetProperty("total").GetInt32(), Is.EqualTo(1));
+        Assert.That(playersBody.GetProperty("items")[0].GetProperty("account").GetString(), Is.EqualTo("tester"));
+    }
+
+    /// <summary>Catalogs, overview, guilds and audit are readable with the expected roles.</summary>
+    [Test]
+    public async Task ReadsCatalogsOverviewGuildsAndAuditAsync()
+    {
+        using var maps = await this._http.GetAsync("/api/catalog/maps").ConfigureAwait(false);
+        Assert.That(maps.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That((await maps.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("items")[0].GetProperty("number").GetInt32(), Is.Zero);
+        using var classes = await this._http.GetAsync("/api/catalog/classes").ConfigureAwait(false);
+        Assert.That(classes.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        using var items = await this._http.GetAsync("/api/catalog/items").ConfigureAwait(false);
+        Assert.That(items.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var itemsBody = await items.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+        Assert.That(itemsBody.GetProperty("items")[0].GetProperty("name").GetString(), Is.EqualTo("Test Sword"));
+
+        using var overview = await this._http.GetAsync("/api/servers/overview").ConfigureAwait(false);
+        Assert.That(overview.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+
+        using var guilds = await this._http.GetAsync("/api/guilds?text=Knight").ConfigureAwait(false);
+        Assert.That(guilds.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        using var guild = await this._http.GetAsync("/api/guilds/Knights").ConfigureAwait(false);
+        Assert.That(guild.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        using var missingGuild = await this._http.GetAsync("/api/guilds/Missing").ConfigureAwait(false);
+        Assert.That(missingGuild.StatusCode, Is.EqualTo(HttpStatusCode.NotFound));
+
+        using var auditForbidden = await this._http.GetAsync("/api/audit").ConfigureAwait(false);
+        Assert.That(auditForbidden.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+
+        var keys = this._host.App.Services.GetRequiredService<IApiKeyRepository>();
+        await keys.AddAsync(new ApiKey { Id = Guid.NewGuid(), Name = "gm-key", KeyHash = ApiKeyGenerator.Hash("omu_gm-operator-key-for-tests"), Roles = AdminRoles.Operator }).ConfigureAwait(false);
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_gm-operator-key-for-tests");
+        using var operatorAudit = await this._http.GetAsync("/api/audit").ConfigureAwait(false);
+        Assert.That(operatorAudit.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        using var operatorCatalog = await this._http.GetAsync("/api/catalog/items").ConfigureAwait(false);
+        Assert.That(operatorCatalog.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_mcp-admin-test");
+        using var adminAudit = await this._http.GetAsync("/api/audit?offset=0&limit=50").ConfigureAwait(false);
+        Assert.That(adminAudit.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+    }
+
+    /// <summary>Operators send global messages and start or stop servers; viewers are refused.</summary>
+    [Test]
+    public async Task OperatorControlsServersAsync()
+    {
+        var keys = this._host.App.Services.GetRequiredService<IApiKeyRepository>();
+        await keys.AddAsync(new ApiKey { Id = Guid.NewGuid(), Name = "gm-key", KeyHash = ApiKeyGenerator.Hash("omu_gm-operator-key-for-tests"), Roles = AdminRoles.Operator }).ConfigureAwait(false);
+        var server = new Mock<IGameServer>();
+        server.SetupGet(s => s.Id).Returns(4);
+        server.SetupGet(s => s.Type).Returns(ServerType.GameServer);
+        server.SetupGet(s => s.ServerState).Returns(ServerState.Started);
+        Mock.Get(this._host.App.Services.GetRequiredService<IServerProvider>()).SetupGet(s => s.Servers).Returns(new List<IManageableServer> { server.Object });
+
+        using (var refused = await this._http.PostAsJsonAsync("/api/servers/message", new { serverId = 4, message = "Hello", messageType = "GoldenCenter" }).ConfigureAwait(false))
+        {
+            Assert.That(refused.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_gm-operator-key-for-tests");
+        using (var sent = await this._http.PostAsJsonAsync("/api/servers/message", new { serverId = 4, message = "Hello", messageType = "GoldenCenter" }).ConfigureAwait(false))
+        {
+            Assert.That(sent.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            server.Verify(s => s.SendGlobalMessageAsync("Hello", MessageType.GoldenCenter), Times.Once);
+        }
+
+        using (var started = await this._http.PostAsync("/api/servers/GameServer/4/start", null).ConfigureAwait(false))
+        {
+            Assert.That(started.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        server.SetupGet(s => s.ServerState).Returns(ServerState.Stopped);
+        using (var stopped = await this._http.PostAsync("/api/servers/GameServer/4/stop", null).ConfigureAwait(false))
+        {
+            Assert.That(stopped.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using (var invalidType = await this._http.PostAsync("/api/servers/NotAType/4/start", null).ConfigureAwait(false))
+        {
+            Assert.That(invalidType.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+    }
+}

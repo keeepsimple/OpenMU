@@ -80,7 +80,7 @@ public sealed class AdminUserOperations(
             {
                 var user = await this.GetRequiredUserAsync(id, cancellationToken).ConfigureAwait(false);
                 user.Roles = NormalizeRoles(role, allowCashShop);
-                await UpdateSecurityStampAsync(user).ConfigureAwait(false);
+                await this.UpdateSecurityStampAsync(user).ConfigureAwait(false);
                 return AdminReadResult.From(ToView(user));
             },
             cancellationToken);
@@ -115,7 +115,7 @@ public sealed class AdminUserOperations(
                 }
 
                 user.IsDisabled = isDisabled;
-                await UpdateSecurityStampAsync(user).ConfigureAwait(false);
+                await this.UpdateSecurityStampAsync(user).ConfigureAwait(false);
                 return AdminReadResult.From(ToView(user));
             },
             cancellationToken);

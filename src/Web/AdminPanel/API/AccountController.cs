@@ -50,12 +50,12 @@ public class AccountController : ControllerBase
     }
 
     /// <summary>Searches accounts by login, e-mail, character name and optional state.</summary>
+    /// <param name="operations">The shared read operations.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
     /// <param name="text">The case-insensitive search text.</param>
     /// <param name="state">The optional account state.</param>
     /// <param name="offset">The number of matching rows to skip.</param>
     /// <param name="limit">The maximum number of matching rows.</param>
-    /// <param name="operations">The shared read operations.</param>
-    /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>A bounded page of safe account summaries.</returns>
     [HttpGet]
     [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Roles = nameof(AdminRole.Viewer))]

@@ -226,6 +226,9 @@ public sealed class CharacterAndItemApiTests
 
             var normalOption = configContext.CreateNew<IncreasableItemOption>();
             normalOption.OptionType = ItemOptionTypes.Option;
+            var levelOne = configContext.CreateNew<ItemOptionOfLevel>();
+            levelOne.Level = 1;
+            normalOption.LevelDependentOptions.Add(levelOne);
             optionDefinition.PossibleOptions.Add(normalOption);
 
             var excellentOption = configContext.CreateNew<IncreasableItemOption>();

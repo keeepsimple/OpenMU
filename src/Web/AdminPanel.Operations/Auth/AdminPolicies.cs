@@ -32,6 +32,9 @@ internal static class AdminPolicies
     /// </summary>
     internal const string CashShop = "OpenMU.CashShop";
 
+    /// <summary>Authenticated viewer API callers; initial setup anonymity is not accepted.</summary>
+    internal const string AuthenticatedViewer = "Admin.AuthenticatedViewer";
+
     /// <summary>Authenticated operational API callers; initial setup anonymity is not accepted.</summary>
     internal const string AuthenticatedOperator = "Admin.AuthenticatedOperator";
 

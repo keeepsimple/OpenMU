@@ -129,11 +129,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.API
             CancellationToken cancellationToken)
             => operations.StopAsync(serverId, ParseServerType(serverType), cancellationToken);
 
-        private static ServerType ParseServerType(string serverType)
-            => Enum.TryParse<ServerType>(serverType, ignoreCase: true, out var parsed) && Enum.IsDefined(parsed)
-                ? parsed
-                : throw new AdminOperationException("Unknown server type. Use server_overview to select it.", AdminOperationErrorKind.InvalidInput);
-
         /// <summary>
         /// Gets a flag, if the specified account is currently online.
         /// </summary>
@@ -183,5 +178,10 @@ namespace MUnique.OpenMU.Web.AdminPanel.API
 
             return this.Ok(JsonSerializer.Serialize(item));
         }
+
+        private static ServerType ParseServerType(string serverType)
+            => Enum.TryParse<ServerType>(serverType, ignoreCase: true, out var parsed) && Enum.IsDefined(parsed)
+                ? parsed
+                : throw new AdminOperationException("Unknown server type. Use server_overview to select it.", AdminOperationErrorKind.InvalidInput);
     }
 }

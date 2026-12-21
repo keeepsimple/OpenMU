@@ -17,8 +17,8 @@ using System.Security.Cryptography;
 /// </remarks>
 public sealed class ApiTwoFactorChallengeStore
 {
-    private static readonly TimeSpan ChallengeLifetime = TimeSpan.FromMinutes(5);
     private const int MaximumChallenges = 1024;
+    private static readonly TimeSpan ChallengeLifetime = TimeSpan.FromMinutes(5);
 
     private readonly ConcurrentDictionary<string, Challenge> _challenges = new(StringComparer.Ordinal);
     private readonly TimeProvider _time;

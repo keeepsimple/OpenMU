@@ -144,7 +144,7 @@ public sealed class ApiAuthController : ControllerBase
     /// <summary>Returns the currently authenticated GM tool identity.</summary>
     /// <returns>The login name, roles and display role.</returns>
     [HttpGet("me")]
-    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes)]
+    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Policy = AdminPolicies.AuthenticatedViewer)]
     public ActionResult<ApiAuthUser> Me()
     {
         var principal = this.User;

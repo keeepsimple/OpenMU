@@ -186,11 +186,12 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
                 }
             }
 
-            if (specification is not null || itemId is { } definitionId)
+            if (specification is not null || itemId is not null)
             {
                 if (definition is null)
                 {
-                    definition = config.Items.SingleOrDefault(d => d.GetId() == definitionId)
+                    var requestedDefinitionId = itemId ?? throw new AdminOperationException("Item definition not found.", AdminOperationErrorKind.InvalidInput);
+                    definition = config.Items.SingleOrDefault(d => d.GetId() == requestedDefinitionId)
                         ?? throw new AdminOperationException("Item definition not found.", AdminOperationErrorKind.InvalidInput);
                     if (requestedLevel > definition.MaximumItemLevel)
                     {

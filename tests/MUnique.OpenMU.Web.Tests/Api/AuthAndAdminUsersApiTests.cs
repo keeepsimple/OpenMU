@@ -216,6 +216,38 @@ public sealed class AuthAndAdminUsersApiTests
         Assert.That(supportForbidden.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
     }
 
+    /// <summary>The role endpoint refuses to demote the last active administrator but allows it while another exists.</summary>
+    [Test]
+    public async Task LastActiveAdministratorCannotBeDemotedAsync()
+    {
+        var admin1 = await this.CreateUserAsync("demoteadmin1", "Administrator").ConfigureAwait(false);
+        var admin2 = await this.CreateUserAsync("demoteadmin2", "Administrator").ConfigureAwait(false);
+        using var firstAdmin = this.CreateCookieClient();
+        await this.LoginAsync(firstAdmin, "demoteadmin1").ConfigureAwait(false);
+
+        using (var demoteFirst = await firstAdmin.PutAsJsonAsync($"/api/admin-users/{admin1.Id}/role", new { role = "Operator", allowCashShop = false }).ConfigureAwait(false))
+        {
+            Assert.That(demoteFirst.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var demotedBody = await demoteFirst.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+            Assert.That(demotedBody.GetProperty("displayRole").GetString(), Is.EqualTo("GM"));
+        }
+
+        using var lastAdmin = this.CreateCookieClient();
+        await this.LoginAsync(lastAdmin, "demoteadmin2").ConfigureAwait(false);
+        using (var demoteLast = await lastAdmin.PutAsJsonAsync($"/api/admin-users/{admin2.Id}/role", new { role = "Viewer", allowCashShop = false }).ConfigureAwait(false))
+        {
+            Assert.That(demoteLast.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using var stillAdmin = await lastAdmin.GetAsync("/api/admin-users").ConfigureAwait(false);
+        Assert.That(stillAdmin.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var adminView = (await stillAdmin.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false))
+            .GetProperty("items")
+            .EnumerateArray()
+            .Single(item => item.GetProperty("loginName").GetString() == "demoteadmin2");
+        Assert.That(adminView.GetProperty("displayRole").GetString(), Is.EqualTo("Admin"));
+    }
+
     /// <summary>Administrators manage admin users; GMs are refused.</summary>
     [Test]
     public async Task AdminUsersAreOnlyAccessibleByAdministratorsAsync()

@@ -430,6 +430,19 @@ public sealed class CharacterAndItemApiTests
             Assert.That(missingVault.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
         }
 
+        foreach (var unsupportedOption in new object[]
+        {
+            new { group = 0, number = 1, skill = true },
+            new { group = 0, number = 1, luck = true },
+            new { group = 0, number = 1, optionLevel = 1 },
+            new { group = 0, number = 1, excellentOptions = 1 },
+            new { group = 0, number = 1, ancientSet = 1 },
+        })
+        {
+            using var invalidOption = await this._http.PostAsJsonAsync("/api/characters/Hero/items", unsupportedOption).ConfigureAwait(false);
+            Assert.That(invalidOption.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
         foreach (var invalidPatch in new object[]
         {
             new { mapNumber = 999 },

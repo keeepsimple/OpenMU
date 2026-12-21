@@ -78,8 +78,18 @@ public sealed class AdminUserOperations(
             new { id, role, allowCashShop },
             async _ =>
             {
+                var normalizedRoles = NormalizeRoles(role, allowCashShop);
                 var user = await this.GetRequiredUserAsync(id, cancellationToken).ConfigureAwait(false);
-                user.Roles = NormalizeRoles(role, allowCashShop);
+                if (IsAdministrator(user) && !IsAdministratorRole(normalizedRoles) && !user.IsDisabled)
+                {
+                    var users = await repository.GetAllAsync(cancellationToken).ConfigureAwait(false);
+                    if (users.Count(u => IsAdministrator(u) && !u.IsDisabled) <= 1)
+                    {
+                        throw new AdminOperationException("The last active administrator can't be demoted.", AdminOperationErrorKind.InvalidInput);
+                    }
+                }
+
+                user.Roles = normalizedRoles;
                 await this.UpdateSecurityStampAsync(user).ConfigureAwait(false);
                 return AdminReadResult.From(ToView(user));
             },
@@ -185,7 +195,10 @@ public sealed class AdminUserOperations(
             cancellationToken);
 
     private static bool IsAdministrator(AdminUser user)
-        => (user.Roles ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        => IsAdministratorRole(user.Roles);
+
+    private static bool IsAdministratorRole(string? roles)
+        => (roles ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Contains(AdminRole.Administrator.ToString(), StringComparer.OrdinalIgnoreCase);
 
     private static string NormalizeRoles(string role, bool allowCashShop)

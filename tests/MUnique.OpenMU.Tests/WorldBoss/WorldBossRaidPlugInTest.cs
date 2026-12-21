@@ -540,6 +540,60 @@ public class WorldBossRaidPlugInTest
         }
     }
 
+    /// <summary>
+    /// Verifies that damage callbacks ignore hits on non-monster targets, attackers without an owning
+    /// player and hits which occur after the raid has finished.
+    /// </summary>
+    [Test]
+    public async ValueTask AttackableGotHitIgnoresNonMonsterTargetsNonPlayerAttackersAndFinishedRaidsAsync()
+    {
+        var (gameContext, plugIn) = CreateRaidContext();
+        try
+        {
+            AddBossMonsterDefinition(gameContext, monsterNumber: 44, baseMaxHealth: 1000);
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.Zero,
+                RaidDuration = TimeSpan.FromMinutes(3),
+                MaxParticipatingBots = 0,
+                Timetable = [],
+                Bosses =
+                [
+                    new WorldBossDefinition { BossMonsterNumber = 44, BossName = "Red Dragon", MapNumber = 0, PosX = 120, PosY = 120, HealthMultiplier = 2.0f },
+                ],
+            };
+            var player = await CreateEnteredPlayerAsync(gameContext, "Hero", level: 10, isBot: false).ConfigureAwait(false);
+
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            var state = plugIn.GetState(gameContext);
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            var bossMonster = state.BossMonster!;
+
+            var nonPlayerAttacker = new Mock<IAttacker>().Object;
+            plugIn.AttackableGotHit(bossMonster, nonPlayerAttacker, new HitInfo(500, 0, DamageAttributes.Undefined));
+
+            var nonMonsterTarget = new Mock<IAttackable>().Object;
+            plugIn.AttackableGotHit(nonMonsterTarget, player, new HitInfo(500, 0, DamageAttributes.Undefined));
+
+            Assert.That(state.DamageTracker.ParticipantCount, Is.Zero);
+            Assert.That(state.DamageTracker.GetDamage(player), Is.Zero);
+
+            // Finish the raid, then a late hit from the old monster reference must be ignored as well.
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(state.State, Is.EqualTo(PeriodicTaskState.NotStarted));
+
+            plugIn.AttackableGotHit(bossMonster, player, new HitInfo(500, 0, DamageAttributes.Undefined));
+            Assert.That(state.DamageTracker.ParticipantCount, Is.Zero);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
     private static (GameContext GameContext, WorldBossRaidPlugIn PlugIn) CreateRaidContext()
     {
         var gameContext = (GameContext)GameContextTestHelper.CreateGameContext(

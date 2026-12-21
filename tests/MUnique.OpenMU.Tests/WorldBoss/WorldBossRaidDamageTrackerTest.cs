@@ -188,6 +188,52 @@ public class WorldBossRaidDamageTrackerTest
     }
 
     /// <summary>
+    /// Damage added by character identifier can be resolved for a player instance: the player is marked as
+    /// self on the leaderboard, receives the human-only rank reward by both overloads, and blank names do
+    /// not overwrite an existing participant name.
+    /// </summary>
+    [Test]
+    public async ValueTask GuidParticipantMatchesPlayerSelfFlagAndRewardAndKeepsExistingNameAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var humanId = Guid.NewGuid();
+        player.SelectedCharacter!.Id = humanId;
+        player.SelectedCharacter.Name = "Hero";
+        player.Account!.IsBot = false;
+
+        var configuration = new WorldBossRaidConfiguration
+        {
+            BaseRewardZen = 1000,
+            BaseRewardExperience = 400,
+            TopRankBonusMultipliers = [2.0f, 1.5f],
+        };
+        var tracker = new WorldBossRaidDamageTracker();
+        tracker.AddDamage(humanId, "Hero", false, 1000);
+        tracker.AddDamage(Guid.NewGuid(), "BotStrong", true, 5000);
+
+        var top = tracker.GetTopEntries(5, player);
+        Assert.That(top.Count, Is.EqualTo(2));
+        Assert.That(top[0].IsBot, Is.True);
+        Assert.That(top[0].IsSelf, Is.False);
+        Assert.That(top[1].Name, Is.EqualTo("Hero"));
+        Assert.That(top[1].IsSelf, Is.True);
+        Assert.That(tracker.GetDamage(player), Is.EqualTo(1000u));
+        Assert.That(tracker.GetRank(player), Is.EqualTo(2));
+        Assert.That(tracker.GetHumanOnlyRank(player), Is.EqualTo(1));
+        Assert.That(tracker.CalculateReward(player, configuration), Is.EqualTo(new WorldBossRaidReward(2000, 800)));
+        Assert.That(tracker.CalculateReward(humanId, configuration), Is.EqualTo(new WorldBossRaidReward(2000, 800)));
+
+        var humanOnly = tracker.GetTopEntries(5, player, includeBots: false);
+        Assert.That(humanOnly.Count, Is.EqualTo(1));
+        Assert.That(humanOnly[0].IsSelf, Is.True);
+
+        tracker.AddDamage(humanId, "   ", false, 500);
+        var updated = tracker.GetTopEntries(1, player, includeBots: false);
+        Assert.That(updated.Single().Name, Is.EqualTo("Hero"));
+        Assert.That(updated.Single().Damage, Is.EqualTo(1500u));
+    }
+
+    /// <summary>
     /// A player whose character has an empty identifier still accumulates damage consistently across multiple hits.
     /// </summary>
     [Test]

@@ -324,6 +324,26 @@ public class BotWorldBossRaidCoordinatorTest
         }
     }
 
+    /// <summary>
+    /// A bot at exactly the minimum level is eligible even when the boss map has no matching entry in the
+    /// game configuration, as long as it is not listed as forbidden for bots.
+    /// </summary>
+    [Test]
+    public async ValueTask BotAtMinimumLevelOnUnconfiguredBossMapIsEligibleAsync()
+    {
+        var gameContext = GameContextTestHelper.CreateGameContext(
+            [new PlugInConfiguration { TypeId = typeof(BotFeaturePlugIn).GUID, IsActive = true }]);
+        var bot = await CreateBotAsync(gameContext, "ExactLevelBot", 50).ConfigureAwait(false);
+        var boss = CreateBoss(mapNumber: 123, minimumLevel: 50);
+
+        var eligible = BotWorldBossRaidCoordinator.IsEligible(bot, boss, out var reason);
+        var assigned = BotWorldBossRaidCoordinator.AssignRaidBots(gameContext, boss, new WorldBossRaidConfiguration { MaxParticipatingBots = 1 }, DateTime.UtcNow.AddMinutes(1));
+
+        Assert.That(eligible, Is.True);
+        Assert.That(reason, Is.Empty);
+        Assert.That(assigned, Is.Empty);
+    }
+
     private static WorldBossDefinition CreateBoss(ushort mapNumber, int minimumLevel)
     {
         return new WorldBossDefinition

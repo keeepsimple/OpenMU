@@ -10,6 +10,8 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
+using Moq;
+using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence.AdminAuth;
 using MUnique.OpenMU.Web.AdminPanel.Auth;
 using MUnique.OpenMU.Web.Tests.AdminAuth;
@@ -175,6 +177,9 @@ public sealed class AuthAndAdminUsersApiTests
     public async Task OperatorCannotGrantGameMasterStateAsync()
     {
         await this.CreateUserAsync("gm", "Operator").ConfigureAwait(false);
+        Mock.Get(this._host.App.Services.GetRequiredService<ILoginServer>())
+            .Setup(l => l.GetSnapshotAsync())
+            .ReturnsAsync(new Dictionary<string, byte>());
         using var gm = this.CreateCookieClient();
         await this.LoginAsync(gm, "gm").ConfigureAwait(false);
         using var response = await gm.PutAsJsonAsync("/api/accounts/tester/state", new { state = "GameMaster", reason = "Test privilege" }).ConfigureAwait(false);

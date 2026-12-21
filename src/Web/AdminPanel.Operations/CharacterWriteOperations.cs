@@ -241,7 +241,7 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
                         socketCount = temporaryItem.SocketCount,
                         options = temporaryItem.ItemOptions.Select(o => new
                         {
-                            optionType = o.ItemOption?.OptionType?.Name.ValueInNeutralLanguage,
+                            optionType = o.ItemOption?.OptionType is { } optionType ? optionType.Name.ValueInNeutralLanguage : null,
                             o.Level,
                             o.Index,
                             name = o.ItemOption?.PowerUpDefinition?.TargetAttribute?.Designation,

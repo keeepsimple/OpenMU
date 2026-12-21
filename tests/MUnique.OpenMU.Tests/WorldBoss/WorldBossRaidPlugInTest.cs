@@ -4,10 +4,13 @@
 
 namespace MUnique.OpenMU.Tests;
 
+using System.Collections;
+using System.Reflection;
 using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Bots;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
@@ -253,6 +256,120 @@ public class WorldBossRaidPlugInTest
     }
 
     /// <summary>
+    /// Verifies that a missing boss map sets <see cref="WorldBossRaidGameServerState.SpawnFailed"/>
+    /// and ends the raid cleanly without sending a misleading result window.
+    /// </summary>
+    [Test]
+    public async ValueTask MissingBossMapFailsGracefullyWithoutSendingResultAsync()
+    {
+        var (gameContext, plugIn) = CreateRaidContext();
+        try
+        {
+            AddBossMonsterDefinition(gameContext, monsterNumber: 44, baseMaxHealth: 1000);
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.Zero,
+                RaidDuration = TimeSpan.FromMinutes(3),
+                MaxParticipatingBots = 0,
+                Timetable = [],
+                Bosses =
+                [
+                    new WorldBossDefinition { BossMonsterNumber = 44, BossName = "Lost Boss", MapNumber = 55, PosX = 100, PosY = 100 },
+                ],
+            };
+
+            var player = await CreateEnteredPlayerAsync(gameContext, "Observer", level: 20, isBot: false).ConfigureAwait(false);
+            var states = CaptureStates(player);
+            var results = CaptureResults(player);
+
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            var state = plugIn.GetState(gameContext);
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(state.SpawnFailed, Is.True);
+
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(state.State, Is.EqualTo(PeriodicTaskState.NotStarted));
+            Assert.That(states.Last().Phase, Is.EqualTo(WorldBossRaidPhase.Inactive));
+            Assert.That(results, Is.Empty);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Verifies that the raid assigns the objective to online eligible bots from the bot feature plugin
+    /// when the boss spawns and clears it again when the raid finishes.
+    /// </summary>
+    [Test]
+    public async ValueTask RaidAssignsEligibleBotOnStartAndClearsObjectiveOnFinishAsync()
+    {
+        var gameContext = (GameContext)GameContextTestHelper.CreateGameContext(
+            [
+                new PlugInConfiguration { TypeId = typeof(WorldBossRaidPlugIn).GUID, IsActive = true },
+                new PlugInConfiguration { TypeId = typeof(BotFeaturePlugIn).GUID, IsActive = true },
+            ],
+            maximumLevel: 400);
+        gameContext.StopPeriodicTasks();
+        try
+        {
+            var plugIn = WorldBossRaidPlugIn.GetActivePlugIn(gameContext)!;
+            AddBossMonsterDefinition(gameContext, monsterNumber: 44, baseMaxHealth: 1000);
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.Zero,
+                RaidDuration = TimeSpan.FromMinutes(3),
+                MaxParticipatingBots = 2,
+                Timetable = [],
+                Bosses =
+                [
+                    new WorldBossDefinition
+                    {
+                        BossMonsterNumber = 44,
+                        BossName = "Red Dragon",
+                        MapNumber = 0,
+                        PosX = 120,
+                        PosY = 120,
+                        MinimumLevel = 10,
+                        HealthMultiplier = 2.0f,
+                    },
+                ],
+            };
+
+            var bot = await CreateBotAsync(gameContext, "RaidBot", level: 100).ConfigureAwait(false);
+            var getBotManager = typeof(BotFeaturePlugIn).GetMethod("GetBotManager", BindingFlags.Static | BindingFlags.NonPublic)!;
+            var botManager = (BotManager)getBotManager.Invoke(null, [gameContext])!;
+            var botsField = typeof(BotManager).GetField("_bots", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            ((IDictionary)botsField.GetValue(botManager)!).Add("raidbot", bot);
+
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            var state = plugIn.GetState(gameContext);
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            Assert.That(state.State, Is.EqualTo(PeriodicTaskState.Started));
+            Assert.That(state.AssignedBotCount, Is.EqualTo(1));
+            Assert.That(bot.WorldBossRaidObjective, Is.Not.Null);
+            Assert.That(bot.WorldBossRaidObjective!.BossMonsterNumber, Is.EqualTo(44));
+            Assert.That(bot.WorldBossRaidObjective.MapNumber, Is.Zero);
+
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(state.State, Is.EqualTo(PeriodicTaskState.NotStarted));
+            Assert.That(bot.WorldBossRaidObjective, Is.Null);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
     /// Verifies that a missing monster definition sets <see cref="WorldBossRaidGameServerState.SpawnFailed"/>
     /// and ends the raid cleanly without sending a misleading result window.
     /// </summary>
@@ -471,6 +588,23 @@ public class WorldBossRaidPlugInTest
             gameContext.PathFinderPool);
         monster.Initialize();
         return monster;
+    }
+
+    private static async ValueTask<BotPlayer> CreateBotAsync(IGameContext gameContext, string name, int level)
+    {
+        var template = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
+        var bot = new BotPlayer(gameContext) { Account = template.Account };
+        await bot.PlayerState.TryAdvanceToAsync(PlayerState.LoginScreen).ConfigureAwait(false);
+        await bot.PlayerState.TryAdvanceToAsync(PlayerState.Authenticated).ConfigureAwait(false);
+        await bot.PlayerState.TryAdvanceToAsync(PlayerState.CharacterSelection).ConfigureAwait(false);
+        await bot.SetSelectedCharacterAsync(template.SelectedCharacter!).ConfigureAwait(false);
+        await bot.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        bot.SelectedCharacter!.Name = name;
+        bot.SelectedCharacter.Id = Guid.NewGuid();
+        bot.Account!.IsBot = true;
+        bot.Attributes![Stats.Level] = level;
+        bot.IsAlive = true;
+        return bot;
     }
 
     private static async ValueTask<Player> CreateEnteredPlayerAsync(

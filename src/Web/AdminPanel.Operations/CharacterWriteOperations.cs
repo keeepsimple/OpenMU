@@ -229,15 +229,15 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
                 }
 
                 before["storage"] = JsonSerializer.SerializeToNode(storage.Items.OrderBy(i => i.ItemSlot).Select(i => new { id = i.GetId(), i.ItemSlot, definitionId = i.Definition?.GetId(), i.Level, i.Durability }));
-                after["addItem"] = JsonSerializer.SerializeToNode(specification is null
-                    ? (object)new { itemId = definition.GetId(), level = requestedLevel, vault, slot }
-                    : new
+                if (temporaryItem is not null)
+                {
+                    after["addItem"] = JsonSerializer.SerializeToNode(new
                     {
                         itemId = definition.GetId(),
                         level = requestedLevel,
                         vault,
                         slot,
-                        skill = temporaryItem!.HasSkill,
+                        skill = temporaryItem.HasSkill,
                         socketCount = temporaryItem.SocketCount,
                         options = temporaryItem.ItemOptions.Select(o => new
                         {
@@ -247,6 +247,11 @@ public sealed class CharacterWriteOperations(IPersistenceContextProvider persist
                             name = o.ItemOption?.PowerUpDefinition?.TargetAttribute?.Designation,
                         }),
                     });
+                }
+                else
+                {
+                    after["addItem"] = JsonSerializer.SerializeToNode(new { itemId = definition.GetId(), level = requestedLevel, vault, slot });
+                }
             }
             else
             {

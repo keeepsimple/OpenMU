@@ -356,6 +356,169 @@ public sealed class CharacterAndItemApiTests
         Assert.That(allowedPreview.StatusCode, Is.EqualTo(HttpStatusCode.OK));
     }
 
+    /// <summary>Preview tokens are single-use, bound to the exact arguments and cannot bypass confirmation.</summary>
+    [Test]
+    public async Task PreviewTokensAreBoundToArgumentsAndSingleUseAsync()
+    {
+        string? firstToken;
+        using (var preview = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 250 }).ConfigureAwait(false))
+        {
+            Assert.That(preview.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            firstToken = (await preview.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("confirmationToken").GetString();
+        }
+
+        using (var changedArguments = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 251, apply = true, confirmationToken = firstToken }).ConfigureAwait(false))
+        {
+            Assert.That(changedArguments.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+        }
+
+        using (var context = this._persistence.CreateNewPlayerContext(this._config))
+        {
+            var account = await context.GetAccountByCharacterNameAsync("Hero").ConfigureAwait(false);
+            Assert.That(account!.Characters.Single().Inventory!.Money, Is.Zero);
+        }
+
+        string? secondToken;
+        using (var preview = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 250 }).ConfigureAwait(false))
+        {
+            secondToken = (await preview.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("confirmationToken").GetString();
+        }
+
+        using (var missingToken = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 250, apply = true }).ConfigureAwait(false))
+        {
+            Assert.That(missingToken.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+        }
+
+        string? thirdToken;
+        using (var preview = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 250 }).ConfigureAwait(false))
+        {
+            thirdToken = (await preview.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("confirmationToken").GetString();
+        }
+
+        using (var applied = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 250, apply = true, confirmationToken = thirdToken }).ConfigureAwait(false))
+        {
+            Assert.That(applied.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using (var replay = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 250, apply = true, confirmationToken = thirdToken }).ConfigureAwait(false))
+        {
+            Assert.That(replay.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+        }
+    }
+
+    /// <summary>Offline item requests and patches reject unknown targets, definitions and out-of-range values.</summary>
+    [Test]
+    public async Task RejectsInvalidOfflineItemRequestsAndMissingTargetsAsync()
+    {
+        using (var missingCharacter = await this._http.PatchAsJsonAsync("/api/characters/Missing", new { money = 10 }).ConfigureAwait(false))
+        {
+            Assert.That(missingCharacter.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var unknownItem = await this._http.PostAsJsonAsync("/api/characters/Hero/items", new { group = 6, number = 99 }).ConfigureAwait(false))
+        {
+            Assert.That(unknownItem.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var levelTooHigh = await this._http.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1, level = 16 }).ConfigureAwait(false))
+        {
+            Assert.That(levelTooHigh.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var missingVault = await this._http.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1, vault = true }).ConfigureAwait(false))
+        {
+            Assert.That(missingVault.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+        }
+
+        foreach (var invalidPatch in new object[]
+        {
+            new { mapNumber = 999 },
+            new { x = -1 },
+            new { y = -1 },
+            new { characterClassNumber = -1 },
+            new { characterClassNumber = 300 },
+            new { level = 0 },
+            new { masterLevel = 201 },
+        })
+        {
+            using var invalid = await this._http.PatchAsJsonAsync("/api/characters/Hero", invalidPatch).ConfigureAwait(false);
+            Assert.That(invalid.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+    }
+
+    /// <summary>Live mutations require an operator key and unavailable live sessions are reported as conflicts.</summary>
+    [Test]
+    public async Task LivePlayerRoutesRequireOperatorRoleAndLiveSessionAsync()
+    {
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_viewer-key-for-mcp-integration-tests");
+        using (var ban = await this._http.PostAsJsonAsync("/api/players/Hero/ban", new { reason = "Test ban" }).ConfigureAwait(false))
+        {
+            Assert.That(ban.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var teleport = await this._http.PostAsJsonAsync("/api/players/Hero/teleport", new { mapNumber = 0, x = 120, y = 121 }).ConfigureAwait(false))
+        {
+            Assert.That(teleport.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var level = await this._http.PostAsJsonAsync("/api/players/Hero/level", new { level = 100 }).ConfigureAwait(false))
+        {
+            Assert.That(level.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var item = await this._http.PostAsJsonAsync("/api/players/Hero/items", new { group = 0, number = 1 }).ConfigureAwait(false))
+        {
+            Assert.That(item.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_mcp-admin-test");
+        Mock.Get(this._host.App.Services.GetRequiredService<ILoginServer>())
+            .Setup(l => l.GetSnapshotAsync())
+            .ReturnsAsync(new Dictionary<string, byte>());
+        using var offline = await this._http.GetAsync("/api/players/Hero/live").ConfigureAwait(false);
+        Assert.That(offline.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+    }
+
+    /// <summary>Operators cannot operate privileged live characters, while administrators can preview the change.</summary>
+    [Test]
+    public async Task OperatorCannotOperatePrivilegedLiveCharacterAsync()
+    {
+        var server = new Mock<IGameServer>();
+        server.SetupGet(s => s.Id).Returns(4);
+        server.SetupGet(s => s.Type).Returns(ServerType.GameServer);
+        server.SetupGet(s => s.ServerState).Returns(ServerState.Started);
+        var live = server.As<IGameServerAdministration>();
+        var player = new LivePlayerInfo(Guid.NewGuid(), "tester", "Hero", 0, 100, 100, 10, 2, 42, true);
+        live.Setup(s => s.GetPlayerAsync("Hero", It.IsAny<CancellationToken>())).ReturnsAsync(player);
+        live.Setup(s => s.TeleportAsync("Hero", player.CharacterId, 0, 120, 121, It.IsAny<CancellationToken>())).ReturnsAsync(GameServerAdminResult.Success);
+        Mock.Get(this._host.App.Services.GetRequiredService<IServerProvider>()).SetupGet(s => s.Servers).Returns([server.Object]);
+
+        var keys = this._host.App.Services.GetRequiredService<IApiKeyRepository>();
+        await keys.AddAsync(new ApiKey
+        {
+            Id = Guid.NewGuid(),
+            Name = "gm-operator-live",
+            KeyHash = ApiKeyGenerator.Hash("omu_gm-operator-live-test"),
+            Roles = AdminRoles.Operator,
+        }).ConfigureAwait(false);
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_gm-operator-live-test");
+        using (var forbidden = await this._http.PostAsJsonAsync("/api/players/Hero/teleport", new { mapNumber = 0, x = 120, y = 121 }).ConfigureAwait(false))
+        {
+            Assert.That(forbidden.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        live.Verify(s => s.TeleportAsync(It.IsAny<string>(), It.IsAny<Guid>(), It.IsAny<ushort>(), It.IsAny<byte>(), It.IsAny<byte>(), It.IsAny<CancellationToken>()), Times.Never);
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_mcp-admin-test");
+        using var preview = await this._http.PostAsJsonAsync("/api/players/Hero/teleport", new { mapNumber = 0, x = 120, y = 121 }).ConfigureAwait(false);
+        Assert.That(preview.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+    }
+
     private async ValueTask<string?> PreviewAsync(string path, object body)
     {
         using var response = await this._http.PostAsJsonAsync(path, body).ConfigureAwait(false);

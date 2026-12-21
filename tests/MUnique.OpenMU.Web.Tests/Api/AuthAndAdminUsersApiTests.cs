@@ -277,6 +277,187 @@ public sealed class AuthAndAdminUsersApiTests
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
     }
 
+    /// <summary>Unknown users, invalid requests and unknown challenges fail without creating a session.</summary>
+    [Test]
+    public async Task LoginAndTwoFactorFailurePathsAsync()
+    {
+        using var client = this.CreateCookieClient();
+        using (var unknownUser = await client.PostAsJsonAsync("/api/auth/login", new { loginName = "nobody", password = AdminPassword }).ConfigureAwait(false))
+        {
+            Assert.That(unknownUser.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            Assert.That((await unknownUser.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("status").GetString(), Is.EqualTo("Failed"));
+        }
+
+        using (var invalidLoginBody = await client.PostAsJsonAsync("/api/auth/login", new { loginName = string.Empty, password = string.Empty }).ConfigureAwait(false))
+        {
+            Assert.That(invalidLoginBody.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var unknownChallenge = await client.PostAsJsonAsync("/api/auth/login/2fa", new { twoFactorToken = "not-a-real-token", code = "123456" }).ConfigureAwait(false))
+        {
+            Assert.That(unknownChallenge.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            Assert.That((await unknownChallenge.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("status").GetString(), Is.EqualTo("Failed"));
+        }
+
+        using (var invalidTwoFactorBody = await client.PostAsJsonAsync("/api/auth/login/2fa", new { twoFactorToken = string.Empty, code = string.Empty }).ConfigureAwait(false))
+        {
+            Assert.That(invalidTwoFactorBody.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var anonymousLogout = await client.PostAsync("/api/auth/logout", null).ConfigureAwait(false))
+        {
+            Assert.That(anonymousLogout.StatusCode, Is.EqualTo(HttpStatusCode.NoContent));
+        }
+    }
+
+    /// <summary>Spaces and hyphens in an authenticator code are ignored during two-factor login.</summary>
+    [Test]
+    public async Task TwoFactorCodeFormattingIsNormalizedAsync()
+    {
+        var (key, _) = await this.CreateUserWithAuthenticatorAsync("formattedtotp", "Operator").ConfigureAwait(false);
+        using var client = this.CreateCookieClient();
+        using var login = await client.PostAsJsonAsync("/api/auth/login", new { loginName = "formattedtotp", password = AdminPassword }).ConfigureAwait(false);
+        var token = (await login.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("twoFactorToken").GetString();
+        var code = TestTotpGenerator.Generate(key);
+        var formatted = $"{code[..2]}-{code[2..4]} {code[4..]}";
+        using var complete = await client.PostAsJsonAsync("/api/auth/login/2fa", new { twoFactorToken = token, code = formatted }).ConfigureAwait(false);
+        Assert.That((await complete.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("status").GetString(), Is.EqualTo("Succeeded"));
+    }
+
+    /// <summary>Repeated invalid authenticator codes lock the account out before the code is checked again.</summary>
+    [Test]
+    public async Task RepeatedBadTwoFactorCodesLockOutUserAsync()
+    {
+        var (key, _) = await this.CreateUserWithAuthenticatorAsync("lockedtotp", "Operator").ConfigureAwait(false);
+        using var client = this.CreateCookieClient();
+        using var login = await client.PostAsJsonAsync("/api/auth/login", new { loginName = "lockedtotp", password = AdminPassword }).ConfigureAwait(false);
+        var token = (await login.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("twoFactorToken").GetString();
+        var validCode = TestTotpGenerator.Generate(key);
+        var invalidCode = validCode == "000000" ? "111111" : "000000";
+        var statuses = new List<string?>();
+        for (var i = 0; i < 5; i++)
+        {
+            using var attempt = await client.PostAsJsonAsync("/api/auth/login/2fa", new { twoFactorToken = token, code = invalidCode }).ConfigureAwait(false);
+            statuses.Add((await attempt.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("status").GetString());
+        }
+
+        Assert.That(statuses.Take(4), Is.All.EqualTo("Failed"));
+        Assert.That(statuses[4], Is.EqualTo("LockedOut"));
+        using var lockedOut = await client.PostAsJsonAsync("/api/auth/login/2fa", new { twoFactorToken = token, code = validCode }).ConfigureAwait(false);
+        Assert.That((await lockedOut.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("status").GetString(), Is.EqualTo("LockedOut"));
+    }
+
+    /// <summary>A user disabled after the password step loses the pending challenge token.</summary>
+    [Test]
+    public async Task DisabledUserPendingChallengeIsRejectedAndConsumedAsync()
+    {
+        var (key, _) = await this.CreateUserWithAuthenticatorAsync("disabledtotp", "Operator").ConfigureAwait(false);
+        using var client = this.CreateCookieClient();
+        using var login = await client.PostAsJsonAsync("/api/auth/login", new { loginName = "disabledtotp", password = AdminPassword }).ConfigureAwait(false);
+        var token = (await login.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("twoFactorToken").GetString();
+        await this.SetDisabledAsync("disabledtotp", true).ConfigureAwait(false);
+
+        var code = TestTotpGenerator.Generate(key);
+        using (var rejected = await client.PostAsJsonAsync("/api/auth/login/2fa", new { twoFactorToken = token, code }).ConfigureAwait(false))
+        {
+            Assert.That((await rejected.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("status").GetString(), Is.EqualTo("Failed"));
+        }
+
+        await this.SetDisabledAsync("disabledtotp", false).ConfigureAwait(false);
+        using (var reused = await client.PostAsJsonAsync("/api/auth/login/2fa", new { twoFactorToken = token, code }).ConfigureAwait(false))
+        {
+            Assert.That((await reused.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("status").GetString(), Is.EqualTo("Failed"));
+        }
+
+        using var me = await client.GetAsync("/api/auth/me").ConfigureAwait(false);
+        Assert.That(me.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+    }
+
+    /// <summary>Admin user edits validate roles and passwords and refuse unknown identifiers.</summary>
+    [Test]
+    public async Task AdminUsersRejectInvalidInputsAndUnknownIdsAsync()
+    {
+        await this.CreateUserAsync("admin", "Administrator").ConfigureAwait(false);
+        using var admin = this.CreateCookieClient();
+        await this.LoginAsync(admin, "admin").ConfigureAwait(false);
+        var unknownId = Guid.NewGuid();
+
+        using (var weakPassword = await admin.PostAsJsonAsync("/api/admin-users", new { loginName = "weakuser", password = "short", role = "Viewer" }).ConfigureAwait(false))
+        {
+            Assert.That(weakPassword.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var duplicateName = await admin.PostAsJsonAsync("/api/admin-users", new { loginName = "admin", password = AdminPassword, role = "Viewer" }).ConfigureAwait(false))
+        {
+            Assert.That(duplicateName.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var invalidCreateRole = await admin.PostAsJsonAsync("/api/admin-users", new { loginName = "rootuser", password = AdminPassword, role = "Root" }).ConfigureAwait(false))
+        {
+            Assert.That(invalidCreateRole.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        Guid targetId;
+        using (var target = await admin.PostAsJsonAsync("/api/admin-users", new { loginName = "targetuser", password = AdminPassword, role = "Viewer", allowCashShop = false }).ConfigureAwait(false))
+        {
+            Assert.That(target.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            targetId = (await target.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("id").GetGuid();
+        }
+
+        using (var invalidRole = await admin.PutAsJsonAsync($"/api/admin-users/{targetId}/role", new { role = "Root", allowCashShop = false }).ConfigureAwait(false))
+        {
+            Assert.That(invalidRole.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var cashShopViewer = await admin.PutAsJsonAsync($"/api/admin-users/{targetId}/role", new { role = "Viewer", allowCashShop = true }).ConfigureAwait(false))
+        {
+            Assert.That(cashShopViewer.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var unknownRoleTarget = await admin.PutAsJsonAsync($"/api/admin-users/{unknownId}/role", new { role = "Operator", allowCashShop = false }).ConfigureAwait(false))
+        {
+            Assert.That(unknownRoleTarget.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var unknownStatusTarget = await admin.PutAsJsonAsync($"/api/admin-users/{unknownId}/status", new { isDisabled = true }).ConfigureAwait(false))
+        {
+            Assert.That(unknownStatusTarget.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var unknownPasswordTarget = await admin.PutAsJsonAsync($"/api/admin-users/{unknownId}/password", new { password = "another-long-test-password" }).ConfigureAwait(false))
+        {
+            Assert.That(unknownPasswordTarget.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var weakReset = await admin.PutAsJsonAsync($"/api/admin-users/{targetId}/password", new { password = "short" }).ConfigureAwait(false))
+        {
+            Assert.That(weakReset.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var unknownDeleteTarget = await admin.DeleteAsync($"/api/admin-users/{unknownId}").ConfigureAwait(false))
+        {
+            Assert.That(unknownDeleteTarget.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var normalizedGm = await admin.PostAsJsonAsync("/api/admin-users", new { loginName = "lowergm", password = AdminPassword, role = " operator ", allowCashShop = true }).ConfigureAwait(false))
+        {
+            Assert.That(normalizedGm.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var body = await normalizedGm.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+            Assert.That(body.GetProperty("displayRole").GetString(), Is.EqualTo("GM"));
+            Assert.That(body.GetProperty("allowCashShop").GetBoolean(), Is.True);
+            Assert.That(body.GetProperty("roles").EnumerateArray().Select(e => e.GetString()), Does.Contain(AdminRoles.Operator).And.Contain(AdminRoles.CashShop));
+        }
+
+        using (var normalizedAdmin = await admin.PostAsJsonAsync("/api/admin-users", new { loginName = "adminthree", password = AdminPassword, role = "Administrator", allowCashShop = true }).ConfigureAwait(false))
+        {
+            Assert.That(normalizedAdmin.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var body = await normalizedAdmin.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+            Assert.That(body.GetProperty("displayRole").GetString(), Is.EqualTo("Admin"));
+            Assert.That(body.GetProperty("allowCashShop").GetBoolean(), Is.False);
+            Assert.That(body.GetProperty("effectiveRoles").EnumerateArray().Select(e => e.GetString()), Does.Contain(AdminRoles.CashShop));
+        }
+    }
+
     private HttpClient CreateCookieClient() => new(new HttpClientHandler { UseProxy = false, CookieContainer = new CookieContainer() })
     {
         BaseAddress = new Uri(this._host.App.Urls.Single()),
@@ -310,5 +491,16 @@ public sealed class AuthAndAdminUsersApiTests
         var recoveryCodes = await setupService.ConfirmSetupAsync(user, TestTotpGenerator.Generate(key)).ConfigureAwait(false);
         Assert.That(recoveryCodes, Is.Not.Null.And.Not.Empty);
         return (key, recoveryCodes!);
+    }
+
+    private async ValueTask SetDisabledAsync(string loginName, bool isDisabled)
+    {
+        using var scope = this._host.App.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AdminUser>>();
+        var user = await userManager.FindByNameAsync(loginName).ConfigureAwait(false);
+        Assert.That(user, Is.Not.Null);
+        user!.IsDisabled = isDisabled;
+        var result = await userManager.UpdateAsync(user).ConfigureAwait(false);
+        Assert.That(result.Succeeded, Is.True, string.Join(" ", result.Errors.Select(e => e.Description)));
     }
 }

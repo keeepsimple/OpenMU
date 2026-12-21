@@ -203,4 +203,112 @@ public sealed class GmToolReadWriteApiTests
         Assert.That(statsJson.GetProperty("accounts").GetProperty("accountCount").GetInt32(), Is.GreaterThanOrEqualTo(1));
         Assert.That(statsJson.GetProperty("guilds").GetProperty("guildCount").GetInt32(), Is.GreaterThanOrEqualTo(1));
     }
+
+    /// <summary>Catalog classes project progression and fixed options report their non-levelled maximum.</summary>
+    [Test]
+    public async Task ProjectsCatalogClassesAndFixedOptionsAsync()
+    {
+        var config = await this._host.App.Services.GetRequiredService<IDataSource<GameConfiguration>>().GetOwnerAsync().ConfigureAwait(false);
+        var persistence = this._host.App.Services.GetRequiredService<IPersistenceContextProvider>();
+        var sword = config.Items.First();
+        sword.Group = 0;
+        sword.Number = 3;
+        using (var context = persistence.CreateNewContext())
+        {
+            var fixedOptionDefinition = context.CreateNew<ItemOptionDefinition>();
+            var fixedOption = context.CreateNew<IncreasableItemOption>();
+            fixedOption.OptionType = ItemOptionTypes.Option;
+            fixedOption.Number = 2;
+            fixedOptionDefinition.PossibleOptions.Add(fixedOption);
+            sword.PossibleItemOptions.Add(fixedOptionDefinition);
+
+            var darkKnight = context.CreateNew<CharacterClass>();
+            darkKnight.Number = 16;
+            darkKnight.Name = "Dark Knight";
+            darkKnight.IsActive = true;
+            darkKnight.CanGetCreated = true;
+            var bladeKnight = context.CreateNew<CharacterClass>();
+            bladeKnight.Number = 17;
+            bladeKnight.Name = "Blade Knight";
+            bladeKnight.IsMasterClass = true;
+            darkKnight.NextGenerationClass = bladeKnight;
+            config.CharacterClasses.Add(darkKnight);
+            config.CharacterClasses.Add(bladeKnight);
+        }
+
+        using var classesResponse = await this._http.GetAsync("/api/catalog/classes").ConfigureAwait(false);
+        Assert.That(classesResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var classes = (await classesResponse.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("items").EnumerateArray().ToArray();
+        Assert.That(classes, Has.Length.EqualTo(2));
+        Assert.That(classes[0].GetProperty("number").GetInt32(), Is.EqualTo(16));
+        Assert.That(classes[0].GetProperty("name").GetString(), Is.EqualTo("Dark Knight"));
+        Assert.That(classes[0].GetProperty("isActive").GetBoolean(), Is.True);
+        Assert.That(classes[0].GetProperty("canGetCreated").GetBoolean(), Is.True);
+        Assert.That(classes[0].GetProperty("isMasterClass").GetBoolean(), Is.False);
+        Assert.That(classes[0].GetProperty("nextGenerationClassNumber").GetInt32(), Is.EqualTo(17));
+        Assert.That(classes[1].GetProperty("number").GetInt32(), Is.EqualTo(17));
+        Assert.That(classes[1].GetProperty("isMasterClass").GetBoolean(), Is.True);
+
+        using var itemsResponse = await this._http.GetAsync("/api/catalog/items").ConfigureAwait(false);
+        Assert.That(itemsResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var item = (await itemsResponse.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("items").EnumerateArray().Single(i => i.GetProperty("number").GetInt32() == 3);
+        var option = item.GetProperty("possibleOptions").EnumerateArray().Single();
+        Assert.That(option.GetProperty("isFixedOption").GetBoolean(), Is.True);
+        Assert.That(option.GetProperty("maxLevel").GetInt32(), Is.Zero);
+    }
+
+    /// <summary>Server message validation, broadcast targeting and idempotent start and stop commands behave consistently.</summary>
+    [Test]
+    public async Task ValidatesServerMessagesAndSkipsRedundantStateChangesAsync()
+    {
+        var keys = this._host.App.Services.GetRequiredService<IApiKeyRepository>();
+        await keys.AddAsync(new ApiKey { Id = Guid.NewGuid(), Name = "gm-operator-server", KeyHash = ApiKeyGenerator.Hash("omu_gm-operator-server-test"), Roles = AdminRoles.Operator }).ConfigureAwait(false);
+        var server = new Mock<IGameServer>();
+        server.SetupGet(s => s.Id).Returns(4);
+        server.SetupGet(s => s.Type).Returns(ServerType.GameServer);
+        server.SetupGet(s => s.ServerState).Returns(ServerState.Started);
+        Mock.Get(this._host.App.Services.GetRequiredService<IServerProvider>()).SetupGet(s => s.Servers).Returns(new List<IManageableServer> { server.Object });
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_gm-operator-server-test");
+        using (var blankMessage = await this._http.PostAsJsonAsync("/api/servers/message", new { serverId = 4, message = "   ", messageType = "GoldenCenter" }).ConfigureAwait(false))
+        {
+            Assert.That(blankMessage.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var tooLongMessage = await this._http.PostAsJsonAsync("/api/servers/message", new { serverId = 4, message = new string('x', 513), messageType = "GoldenCenter" }).ConfigureAwait(false))
+        {
+            Assert.That(tooLongMessage.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var unknownServer = await this._http.PostAsJsonAsync("/api/servers/message", new { serverId = 99, message = "Hello", messageType = "GoldenCenter" }).ConfigureAwait(false))
+        {
+            Assert.That(unknownServer.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var broadcast = await this._http.PostAsJsonAsync("/api/servers/message", new { message = "Hello all", messageType = "BlueNormal" }).ConfigureAwait(false))
+        {
+            Assert.That(broadcast.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            Assert.That((await broadcast.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("sentToServers").EnumerateArray().Select(e => e.GetInt32()), Is.EqualTo(new[] { 4 }));
+            server.Verify(s => s.SendGlobalMessageAsync("Hello all", MessageType.BlueNormal), Times.Once);
+        }
+
+        using (var start = await this._http.PostAsync("/api/servers/GameServer/4/start", null).ConfigureAwait(false))
+        {
+            Assert.That(start.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        server.Verify(s => s.StartAsync(), Times.Never);
+        server.SetupGet(s => s.ServerState).Returns(ServerState.Stopped);
+        using (var stop = await this._http.PostAsync("/api/servers/GameServer/4/stop", null).ConfigureAwait(false))
+        {
+            Assert.That(stop.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        server.Verify(s => s.ShutdownAsync(), Times.Never);
+        using (var missingServer = await this._http.PostAsync("/api/servers/GameServer/99/start", null).ConfigureAwait(false))
+        {
+            Assert.That(missingServer.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+    }
 }

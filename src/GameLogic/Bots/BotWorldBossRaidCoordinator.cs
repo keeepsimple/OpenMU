@@ -129,7 +129,7 @@ public static class BotWorldBossRaidCoordinator
         {
             var mapDefinition = bot.GameContext.Configuration.Maps.FirstOrDefault(map => map.Number == boss.MapNumber);
             if (botConfiguration.IsMapForbidden(mapDefinition)
-                || (mapDefinition is null && botConfiguration.MapsForbiddenForBots.Any(map => map.Number == boss.MapNumber)))
+                || (mapDefinition is null && botConfiguration.MapsForbiddenForBots?.Any(map => map.Number == boss.MapNumber) == true))
             {
                 reason = "the boss map is forbidden for bots";
                 return false;

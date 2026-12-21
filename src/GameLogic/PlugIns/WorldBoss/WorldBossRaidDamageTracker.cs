@@ -228,8 +228,10 @@ public sealed class WorldBossRaidDamageTracker
             multiplier = Math.Max(0.0f, topRankBonusMultipliers[rank - 1]);
         }
 
-        var zen = Math.Min(uint.MaxValue, (uint)Math.Round(baseZen * (double)multiplier));
-        var experience = Math.Min(uint.MaxValue, (uint)Math.Round(baseExperience * (double)multiplier));
+        var zenValue = Math.Round(baseZen * (double)multiplier);
+        var experienceValue = Math.Round(baseExperience * (double)multiplier);
+        var zen = zenValue >= uint.MaxValue ? uint.MaxValue : (uint)zenValue;
+        var experience = experienceValue >= uint.MaxValue ? uint.MaxValue : (uint)experienceValue;
         return new WorldBossRaidReward(zen, experience);
     }
 

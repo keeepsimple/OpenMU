@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameServer.RemoteView.World;
 
 using System.Runtime.InteropServices;
+using System.Text;
 using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Network;
@@ -63,12 +64,12 @@ public class WorldBossRaidViewPlugIn : IWorldBossRaidViewPlugIn
             packet.ParticipantCount = state.ParticipantCount;
             packet.OwnRank = state.OwnRank;
             packet.OwnDamage = state.OwnDamage;
-            packet.BossName = state.BossName;
+            packet.BossName = LimitUtf8(state.BossName, 24);
             packet.TopCount = (byte)entries.Length;
             for (var i = 0; i < entries.Length; i++)
             {
                 var entry = packet[i];
-                entry.Name = entries[i].Name;
+                entry.Name = LimitUtf8(entries[i].Name, 10);
                 entry.Damage = entries[i].Damage;
                 entry.Flags = (byte)((entries[i].IsBot ? BotFlag : 0) | (entries[i].IsSelf ? SelfFlag : 0));
             }
@@ -105,13 +106,13 @@ public class WorldBossRaidViewPlugIn : IWorldBossRaidViewPlugIn
             packet.OwnDamage = result.OwnDamage;
             packet.RewardZen = result.RewardZen;
             packet.RewardExperience = result.RewardExperience;
-            packet.BossName = result.BossName;
-            packet.KillerName = result.KillerName;
+            packet.BossName = LimitUtf8(result.BossName, 24);
+            packet.KillerName = LimitUtf8(result.KillerName, 10);
             packet.TopCount = (byte)entries.Length;
             for (var i = 0; i < entries.Length; i++)
             {
                 var entry = packet[i];
-                entry.Name = entries[i].Name;
+                entry.Name = LimitUtf8(entries[i].Name, 10);
                 entry.Damage = entries[i].Damage;
                 entry.Flags = (byte)((entries[i].IsBot ? BotFlag : 0) | (entries[i].IsSelf ? SelfFlag : 0));
             }
@@ -120,5 +121,34 @@ public class WorldBossRaidViewPlugIn : IWorldBossRaidViewPlugIn
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    private static string LimitUtf8(string? value, int maxBytes)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return string.Empty;
+        }
+
+        if (Encoding.UTF8.GetByteCount(value) <= maxBytes)
+        {
+            return value;
+        }
+
+        var builder = new StringBuilder(maxBytes);
+        var used = 0;
+        foreach (var rune in value.EnumerateRunes())
+        {
+            var length = rune.Utf8SequenceLength;
+            if (used + length > maxBytes)
+            {
+                break;
+            }
+
+            builder.Append(rune.ToString());
+            used += length;
+        }
+
+        return builder.ToString();
     }
 }

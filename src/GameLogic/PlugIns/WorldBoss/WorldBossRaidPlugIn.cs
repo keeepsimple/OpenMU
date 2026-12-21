@@ -26,7 +26,8 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
     ISupportDefaultCustomConfiguration,
     IAttackableGotHitPlugIn,
     IObjectAddedToMapPlugIn,
-    IPlayerStateChangedPlugIn
+    IPlayerStateChangedPlugIn,
+    IDisabledByDefault
 {
     /// <inheritdoc />
     public object CreateDefaultConfig() => WorldBossRaidConfiguration.CreateDefault();

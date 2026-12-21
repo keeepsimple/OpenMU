@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.Tests;
 
 using System.Runtime.CompilerServices;
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Bots;
@@ -61,7 +62,7 @@ public class BotWorldBossRaidCoordinatorTest
         var botFeaturePlugIn = gameContext.FeaturePlugIns.GetPlugIn<BotFeaturePlugIn>()!;
         botFeaturePlugIn.Configuration = new BotConfiguration
         {
-            MapsForbiddenForBots = [map],
+            MapsForbiddenForBots = new List<GameMapDefinition> { map },
         };
         var bot = await CreateBotAsync(gameContext, "Bot", 100).ConfigureAwait(false);
         var boss = CreateBoss(mapNumber: (ushort)map.Number, minimumLevel: 1);

@@ -375,4 +375,59 @@ public sealed class GmToolReadWriteApiTests
             Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest), invalidUrl);
         }
     }
+
+    /// <summary>Online player listing filters accurately by server identifier, map number and resolved live guild identifier.</summary>
+    [Test]
+    public async Task FiltersOnlinePlayersByServerMapAndLiveGuildAsync()
+    {
+        Mock.Get(this._host.App.Services.GetRequiredService<ILoginServer>())
+            .Setup(l => l.GetSnapshotAsync())
+            .ReturnsAsync(new Dictionary<string, byte> { ["tester"] = 4, ["ally"] = 4 });
+
+        var server = new Mock<IGameServer>();
+        server.SetupGet(s => s.Id).Returns(4);
+        server.SetupGet(s => s.Type).Returns(ServerType.GameServer);
+        server.SetupGet(s => s.ServerState).Returns(ServerState.Started);
+        var live = server.As<IGameServerAdministration>();
+        var hero = new LivePlayerInfo(Guid.NewGuid(), "tester", "Hero", 0, 120, 125, 400, 50, 77, false);
+        var ally = new LivePlayerInfo(Guid.NewGuid(), "ally", "AllyMage", 2, 200, 210, 250, 0, null, false);
+        live.Setup(s => s.GetPlayerSnapshotAsync(It.IsAny<System.Threading.CancellationToken>())).ReturnsAsync([hero, ally]);
+        Mock.Get(this._host.App.Services.GetRequiredService<IServerProvider>()).SetupGet(s => s.Servers).Returns([server.Object]);
+
+        using (var guildContext = this._host.App.Services.GetRequiredService<IPersistenceContextProvider>().CreateNewGuildContext())
+        {
+            var knightsId = await guildContext.GetPersistentGuildIdByNameAsync("Knights").ConfigureAwait(false);
+            Assert.That(knightsId, Is.Not.Null);
+            Mock.Get(this._host.App.Services.GetRequiredService<IGuildServer>())
+                .Setup(g => g.GetGuildIdAsync(knightsId!.Value))
+                .ReturnsAsync(77u);
+        }
+
+        using (var byGuild = await this._http.GetAsync("/api/players/online?guildName=Knights").ConfigureAwait(false))
+        {
+            Assert.That(byGuild.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var body = await byGuild.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+            Assert.That(body.GetProperty("total").GetInt32(), Is.EqualTo(1));
+            Assert.That(body.GetProperty("items")[0].GetProperty("character").GetString(), Is.EqualTo("Hero"));
+            Assert.That(body.GetProperty("items")[0].GetProperty("guildId").GetUInt32(), Is.EqualTo(77u));
+        }
+
+        using (var byMap = await this._http.GetAsync("/api/players/online?serverId=4&mapNumber=2").ConfigureAwait(false))
+        {
+            Assert.That(byMap.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var body = await byMap.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+            Assert.That(body.GetProperty("total").GetInt32(), Is.EqualTo(1));
+            Assert.That(body.GetProperty("items")[0].GetProperty("character").GetString(), Is.EqualTo("AllyMage"));
+        }
+
+        using (var unknownGuild = await this._http.GetAsync("/api/players/online?guildName=NoSuchGuild").ConfigureAwait(false))
+        {
+            Assert.That(unknownGuild.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            Assert.That((await unknownGuild.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("total").GetInt32(), Is.Zero);
+        }
+
+        using var otherServer = await this._http.GetAsync("/api/players/online?serverId=99").ConfigureAwait(false);
+        Assert.That(otherServer.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That((await otherServer.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("total").GetInt32(), Is.Zero);
+    }
 }

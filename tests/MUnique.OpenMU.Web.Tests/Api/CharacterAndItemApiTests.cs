@@ -11,9 +11,11 @@ using System.Text.Json;
 using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
+using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.AdminAuth;
@@ -729,6 +731,218 @@ public sealed class CharacterAndItemApiTests
             using var itemResponse = await this._http.PostAsJsonAsync("/api/players/Hero/items", invalidItem).ConfigureAwait(false);
             Assert.That(itemResponse.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         }
+    }
+
+    /// <summary>Offline character PATCH updates all editable stats, map and coordinates, and binds preview tokens to the issuing GM identity.</summary>
+    [Test]
+    public async Task PatchesAllOfflineCharacterStatsPositionAndRejectsCrossOperatorConfirmationTokenAsync()
+    {
+        using (var configContext = this._persistence.CreateNewContext())
+        {
+            var noria = configContext.CreateNew<GameMapDefinition>();
+            noria.Number = 3;
+            noria.Name = "Noria";
+            this._config.Maps.Add(noria);
+        }
+
+        using (var setupContext = this._persistence.CreateNewPlayerContext(this._config))
+        {
+            var account = await setupContext.GetAccountByCharacterNameAsync("Hero").ConfigureAwait(false);
+            var character = account!.Characters.Single();
+            foreach (var definition in new[]
+            {
+                Stats.Level,
+                Stats.MasterLevel,
+                Stats.Resets,
+                Stats.BaseStrength,
+                Stats.BaseAgility,
+                Stats.BaseVitality,
+                Stats.BaseEnergy,
+                Stats.BaseLeadership,
+            })
+            {
+                var configured = setupContext.CreateNew<AttributeDefinition>(definition.Id, definition.Designation, string.Empty);
+                configured.MaximumValue = 32767;
+                character.Attributes.Add(setupContext.CreateNew<StatAttribute>(configured, definition == Stats.Level ? 1f : 0f));
+            }
+
+            await setupContext.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        const string gmPassword = "a-very-long-test-password";
+        using (await this._http.PostAsJsonAsync("/api/admin-users", new { loginName = "gmalpha", password = gmPassword, role = "Operator", allowCashShop = false }).ConfigureAwait(false))
+        {
+        }
+
+        using (await this._http.PostAsJsonAsync("/api/admin-users", new { loginName = "gmbeta", password = gmPassword, role = "Operator", allowCashShop = false }).ConfigureAwait(false))
+        {
+        }
+
+        using var alphaClient = new HttpClient(new HttpClientHandler { UseProxy = false, CookieContainer = new CookieContainer() })
+        {
+            BaseAddress = new Uri(this._host.App.Urls.Single()),
+        };
+        using var betaClient = new HttpClient(new HttpClientHandler { UseProxy = false, CookieContainer = new CookieContainer() })
+        {
+            BaseAddress = new Uri(this._host.App.Urls.Single()),
+        };
+        using (await alphaClient.PostAsJsonAsync("/api/auth/login", new { loginName = "gmalpha", password = gmPassword }).ConfigureAwait(false))
+        {
+        }
+
+        using (await betaClient.PostAsJsonAsync("/api/auth/login", new { loginName = "gmbeta", password = gmPassword }).ConfigureAwait(false))
+        {
+        }
+
+        var patchPayload = new
+        {
+            level = 350,
+            masterLevel = 80,
+            resets = 5,
+            strength = 1200,
+            agility = 900,
+            vitality = 700,
+            energy = 500,
+            leadership = 300,
+            money = 5000,
+            characterClassNumber = 16,
+            mapNumber = 3,
+            x = 175,
+            y = 110,
+        };
+
+        string? alphaToken;
+        using (var preview = await alphaClient.PatchAsJsonAsync("/api/characters/Hero", patchPayload).ConfigureAwait(false))
+        {
+            Assert.That(preview.StatusCode, Is.EqualTo(HttpStatusCode.OK), await preview.Content.ReadAsStringAsync().ConfigureAwait(false));
+            alphaToken = (await preview.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("confirmationToken").GetString();
+        }
+
+        using (var wrongCaller = await betaClient.PatchAsJsonAsync(
+            "/api/characters/Hero",
+            new
+            {
+                level = 350,
+                masterLevel = 80,
+                resets = 5,
+                strength = 1200,
+                agility = 900,
+                vitality = 700,
+                energy = 500,
+                leadership = 300,
+                money = 5000,
+                characterClassNumber = 16,
+                mapNumber = 3,
+                x = 175,
+                y = 110,
+                apply = true,
+                confirmationToken = alphaToken,
+            }).ConfigureAwait(false))
+        {
+            Assert.That(wrongCaller.StatusCode, Is.EqualTo(HttpStatusCode.Conflict).Or.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        string? freshToken;
+        using (var preview = await alphaClient.PatchAsJsonAsync("/api/characters/Hero", patchPayload).ConfigureAwait(false))
+        {
+            freshToken = (await preview.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("confirmationToken").GetString();
+        }
+
+        using (var applied = await alphaClient.PatchAsJsonAsync(
+            "/api/characters/Hero",
+            new
+            {
+                level = 350,
+                masterLevel = 80,
+                resets = 5,
+                strength = 1200,
+                agility = 900,
+                vitality = 700,
+                energy = 500,
+                leadership = 300,
+                money = 5000,
+                characterClassNumber = 16,
+                mapNumber = 3,
+                x = 175,
+                y = 110,
+                apply = true,
+                confirmationToken = freshToken,
+            }).ConfigureAwait(false))
+        {
+            Assert.That(applied.StatusCode, Is.EqualTo(HttpStatusCode.OK), await applied.Content.ReadAsStringAsync().ConfigureAwait(false));
+        }
+
+        using var verifyContext = this._persistence.CreateNewPlayerContext(this._config);
+        var updatedAccount = await verifyContext.GetAccountByCharacterNameAsync("Hero").ConfigureAwait(false);
+        var updated = updatedAccount!.Characters.Single();
+        Assert.That(updated.Attributes.Single(a => a.Definition.Id == Stats.Level.Id).Value, Is.EqualTo(350));
+        Assert.That(updated.Attributes.Single(a => a.Definition.Id == Stats.MasterLevel.Id).Value, Is.EqualTo(80));
+        Assert.That(updated.Attributes.Single(a => a.Definition.Id == Stats.Resets.Id).Value, Is.EqualTo(5));
+        Assert.That(updated.Attributes.Single(a => a.Definition.Id == Stats.BaseStrength.Id).Value, Is.EqualTo(1200));
+        Assert.That(updated.Attributes.Single(a => a.Definition.Id == Stats.BaseAgility.Id).Value, Is.EqualTo(900));
+        Assert.That(updated.Attributes.Single(a => a.Definition.Id == Stats.BaseVitality.Id).Value, Is.EqualTo(700));
+        Assert.That(updated.Attributes.Single(a => a.Definition.Id == Stats.BaseEnergy.Id).Value, Is.EqualTo(500));
+        Assert.That(updated.Attributes.Single(a => a.Definition.Id == Stats.BaseLeadership.Id).Value, Is.EqualTo(300));
+        Assert.That(updated.Inventory!.Money, Is.EqualTo(5000));
+        Assert.That(updated.CharacterClass!.Number, Is.EqualTo(16));
+        Assert.That(updated.CurrentMap!.Number, Is.EqualTo(3));
+        Assert.That(updated.PositionX, Is.EqualTo(175));
+        Assert.That(updated.PositionY, Is.EqualTo(110));
+    }
+
+    /// <summary>Live master level changes route master=true to the owning server, and operators cannot live-ban GameMaster accounts.</summary>
+    [Test]
+    public async Task LiveMasterLevelAndPrivilegedLiveBanEnforceRoleBoundariesAsync()
+    {
+        var server = new Mock<IGameServer>();
+        server.SetupGet(s => s.Id).Returns(4);
+        server.SetupGet(s => s.Type).Returns(ServerType.GameServer);
+        server.SetupGet(s => s.ServerState).Returns(ServerState.Started);
+        server.Setup(s => s.BanPlayerAsync("Hero")).ReturnsAsync(true);
+        var live = server.As<IGameServerAdministration>();
+        var player = new LivePlayerInfo(Guid.NewGuid(), "tester", "Hero", 0, 100, 100, 400, 20, 42, false);
+        live.Setup(s => s.GetPlayerAsync("Hero", It.IsAny<CancellationToken>())).ReturnsAsync(player);
+        live.Setup(s => s.SetLevelAsync("Hero", player.CharacterId, 120, true, It.IsAny<CancellationToken>())).ReturnsAsync(GameServerAdminResult.Success);
+        Mock.Get(this._host.App.Services.GetRequiredService<IServerProvider>()).SetupGet(s => s.Servers).Returns([server.Object]);
+
+        var masterToken = await this.PreviewAsync("/api/players/Hero/level", new { level = 120, master = true }).ConfigureAwait(false);
+        using (var appliedMaster = await this._http.PostAsJsonAsync("/api/players/Hero/level", new { level = 120, master = true, apply = true, confirmationToken = masterToken }).ConfigureAwait(false))
+        {
+            Assert.That(appliedMaster.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        live.Verify(s => s.SetLevelAsync("Hero", player.CharacterId, 120, true, It.IsAny<CancellationToken>()), Times.Once);
+
+        using (var context = this._persistence.CreateNewPlayerContext(this._config))
+        {
+            var account = await context.GetAccountByCharacterNameAsync("Hero").ConfigureAwait(false);
+            account!.State = AccountState.GameMaster;
+            await context.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        var keys = this._host.App.Services.GetRequiredService<IApiKeyRepository>();
+        await keys.AddAsync(new ApiKey
+        {
+            Id = Guid.NewGuid(),
+            Name = "gm-operator-ban",
+            KeyHash = ApiKeyGenerator.Hash("omu_gm-operator-ban-test"),
+            Roles = AdminRoles.Operator,
+        }).ConfigureAwait(false);
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_gm-operator-ban-test");
+        using (var forbiddenBan = await this._http.PostAsJsonAsync("/api/players/Hero/ban", new { reason = "Attempt privileged ban" }).ConfigureAwait(false))
+        {
+            Assert.That(forbiddenBan.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        server.Verify(s => s.BanPlayerAsync("Hero"), Times.Never);
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_mcp-admin-test");
+        using var adminBan = await this._http.PostAsJsonAsync("/api/players/Hero/ban", new { reason = "Admin privileged ban" }).ConfigureAwait(false);
+        Assert.That(adminBan.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        server.Verify(s => s.BanPlayerAsync("Hero"), Times.Once);
     }
 
     private async ValueTask<string?> PreviewAsync(string path, object body)

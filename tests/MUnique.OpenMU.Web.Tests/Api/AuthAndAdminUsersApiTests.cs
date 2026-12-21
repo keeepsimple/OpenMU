@@ -689,6 +689,170 @@ public sealed class AuthAndAdminUsersApiTests
         Assert.That(resetAudit.GetProperty("argumentsJson").GetString(), Does.Not.Contain(newPassword));
     }
 
+    /// <summary>Disabling or deleting an admin user immediately invalidates their active cookie session.</summary>
+    [Test]
+    public async Task DisablingOrDeletingAdminUserInvalidatesActiveCookieSessionAsync()
+    {
+        await this.CreateUserAsync("sessionadmin", "Administrator").ConfigureAwait(false);
+        var gmToDisable = await this.CreateUserAsync("gmdisablelive", "Operator").ConfigureAwait(false);
+        var gmToDelete = await this.CreateUserAsync("gmdeletelive", "Operator").ConfigureAwait(false);
+
+        using var admin = this.CreateCookieClient();
+        await this.LoginAsync(admin, "sessionadmin").ConfigureAwait(false);
+
+        using var disabledGmSession = this.CreateCookieClient();
+        await this.LoginAsync(disabledGmSession, "gmdisablelive").ConfigureAwait(false);
+        using (var activeMe = await disabledGmSession.GetAsync("/api/auth/me").ConfigureAwait(false))
+        {
+            Assert.That(activeMe.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using (var disableResponse = await admin.PutAsJsonAsync($"/api/admin-users/{gmToDisable.Id}/status", new { isDisabled = true }).ConfigureAwait(false))
+        {
+            Assert.That(disableResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using (var disabledMe = await disabledGmSession.GetAsync("/api/auth/me").ConfigureAwait(false))
+        {
+            Assert.That(disabledMe.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+        }
+
+        using (var disabledWrite = await disabledGmSession.PostAsJsonAsync("/api/accounts", new { loginName = "rogueacc", password = "secret-password" }).ConfigureAwait(false))
+        {
+            Assert.That(disabledWrite.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+        }
+
+        using var deletedGmSession = this.CreateCookieClient();
+        await this.LoginAsync(deletedGmSession, "gmdeletelive").ConfigureAwait(false);
+        using (var deleteResponse = await admin.DeleteAsync($"/api/admin-users/{gmToDelete.Id}").ConfigureAwait(false))
+        {
+            Assert.That(deleteResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using var deletedMe = await deletedGmSession.GetAsync("/api/auth/me").ConfigureAwait(false);
+        Assert.That(deletedMe.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+    }
+
+    /// <summary>Role demotion and password resets rotate the security stamp and invalidate existing cookie sessions.</summary>
+    [Test]
+    public async Task RoleChangeAndPasswordResetInvalidateActiveCookieSessionAsync()
+    {
+        await this.CreateUserAsync("stampadmin", "Administrator").ConfigureAwait(false);
+        var cashShopGm = await this.CreateUserAsync("demotelivegm", "Operator,CashShop").ConfigureAwait(false);
+        var resetGm = await this.CreateUserAsync("resetlivegm", "Operator").ConfigureAwait(false);
+
+        using var admin = this.CreateCookieClient();
+        await this.LoginAsync(admin, "stampadmin").ConfigureAwait(false);
+
+        using var demotedSession = this.CreateCookieClient();
+        await this.LoginAsync(demotedSession, "demotelivegm").ConfigureAwait(false);
+        using (var beforeDemote = await demotedSession.GetAsync("/api/accounts/tester/cash-shop").ConfigureAwait(false))
+        {
+            Assert.That(beforeDemote.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using (var demote = await admin.PutAsJsonAsync($"/api/admin-users/{cashShopGm.Id}/role", new { role = "Viewer", allowCashShop = false }).ConfigureAwait(false))
+        {
+            Assert.That(demote.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using (var staleCashShop = await demotedSession.GetAsync("/api/accounts/tester/cash-shop").ConfigureAwait(false))
+        {
+            Assert.That(staleCashShop.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized).Or.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using var resetSession = this.CreateCookieClient();
+        await this.LoginAsync(resetSession, "resetlivegm").ConfigureAwait(false);
+        using (var resetResponse = await admin.PutAsJsonAsync($"/api/admin-users/{resetGm.Id}/password", new { password = "a-rotated-long-test-password" }).ConfigureAwait(false))
+        {
+            Assert.That(resetResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using var afterResetMe = await resetSession.GetAsync("/api/auth/me").ConfigureAwait(false);
+        Assert.That(afterResetMe.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+    }
+
+    /// <summary>A cookie-authenticated Support (Viewer) user can read all viewer endpoints and is forbidden from all mutations and privileged views.</summary>
+    [Test]
+    public async Task SupportCookieCanReadViewerRoutesAndIsForbiddenFromAllMutationsAsync()
+    {
+        await this.CreateUserAsync("supportcookie", "Viewer").ConfigureAwait(false);
+        using var support = this.CreateCookieClient();
+        await this.LoginAsync(support, "supportcookie").ConfigureAwait(false);
+
+        foreach (var readableUrl in new[]
+        {
+            "/api/accounts",
+            "/api/accounts/tester",
+            "/api/characters/Hero",
+            "/api/players/online",
+            "/api/servers/overview",
+            "/api/servers/statistics",
+            "/api/guilds",
+            "/api/guilds/Knights",
+            "/api/catalog/maps",
+            "/api/catalog/classes",
+            "/api/catalog/items",
+        })
+        {
+            using var ok = await support.GetAsync(readableUrl).ConfigureAwait(false);
+            Assert.That(ok.StatusCode, Is.EqualTo(HttpStatusCode.OK), readableUrl);
+        }
+
+        using (var createAcc = await support.PostAsJsonAsync("/api/accounts", new { loginName = "supacc", password = "secret-password" }).ConfigureAwait(false))
+        {
+            Assert.That(createAcc.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var patchChar = await support.PatchAsJsonAsync("/api/characters/Hero", new { money = 10 }).ConfigureAwait(false))
+        {
+            Assert.That(patchChar.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var addItem = await support.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1 }).ConfigureAwait(false))
+        {
+            Assert.That(addItem.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var kick = await support.PostAsync("/api/players/tester/disconnect", null).ConfigureAwait(false))
+        {
+            Assert.That(kick.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var ban = await support.PostAsJsonAsync("/api/players/Hero/ban", new { reason = "No access" }).ConfigureAwait(false))
+        {
+            Assert.That(ban.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var msg = await support.PostAsJsonAsync("/api/servers/message", new { message = "Hello", messageType = "GoldenCenter" }).ConfigureAwait(false))
+        {
+            Assert.That(msg.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var start = await support.PostAsync("/api/servers/GameServer/4/start", null).ConfigureAwait(false))
+        {
+            Assert.That(start.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var stop = await support.PostAsync("/api/servers/GameServer/4/stop", null).ConfigureAwait(false))
+        {
+            Assert.That(stop.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var cashShop = await support.GetAsync("/api/accounts/tester/cash-shop").ConfigureAwait(false))
+        {
+            Assert.That(cashShop.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var grantCoins = await support.PostAsJsonAsync("/api/accounts/tester/cash-shop/grants", new { coinType = "WCoinC", amount = 100, reason = "No access", reference = "sup-ref" }).ConfigureAwait(false))
+        {
+            Assert.That(grantCoins.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using var audit = await support.GetAsync("/api/audit").ConfigureAwait(false);
+        Assert.That(audit.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+    }
+
     private async ValueTask<string?> TryLoginAsync(HttpClient client, string loginName, string password)
     {
         using var login = await client.PostAsJsonAsync("/api/auth/login", new { loginName, password }).ConfigureAwait(false);

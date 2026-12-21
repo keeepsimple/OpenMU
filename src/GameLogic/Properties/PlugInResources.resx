@@ -2327,4 +2327,67 @@
   <data name="TalismanOfMobilityConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Plugin which handles the Talisman of Mobility. The first usage saves the place of the character, the second one warps it back to the saved place.</value>
   </data>
+  <data name="WorldBossRaidPlugIn_Name" xml:space="preserve">
+    <value>World Boss Raid</value>
+  </data>
+  <data name="WorldBossRaidPlugIn_Description" xml:space="preserve">
+    <value>Runs periodic world boss raids with a shared health bar, realtime damage leaderboard, fair rewards for human players and AI bot participation.</value>
+  </data>
+  <data name="WorldBossRaidConfiguration_RaidDuration_Name" xml:space="preserve">
+    <value>Raid duration</value>
+  </data>
+  <data name="WorldBossRaidConfiguration_BroadcastRaidHudPackets_Name" xml:space="preserve">
+    <value>Broadcast raid HUD packets</value>
+  </data>
+  <data name="WorldBossRaidConfiguration_BroadcastIntervalSeconds_Name" xml:space="preserve">
+    <value>Broadcast interval (seconds)</value>
+  </data>
+  <data name="WorldBossRaidConfiguration_MaxParticipatingBots_Name" xml:space="preserve">
+    <value>Maximum participating bots</value>
+  </data>
+  <data name="WorldBossRaidConfiguration_BaseRewardZen_Name" xml:space="preserve">
+    <value>Base reward zen</value>
+  </data>
+  <data name="WorldBossRaidConfiguration_BaseRewardExperience_Name" xml:space="preserve">
+    <value>Base reward experience</value>
+  </data>
+  <data name="WorldBossRaidConfiguration_TopRankBonusMultipliers_Name" xml:space="preserve">
+    <value>Top rank bonus multipliers</value>
+  </data>
+  <data name="WorldBossRaidConfiguration_Bosses_Name" xml:space="preserve">
+    <value>Bosses</value>
+  </data>
+  <data name="WorldBossDefinition_BossMonsterNumber_Name" xml:space="preserve">
+    <value>Boss monster number</value>
+  </data>
+  <data name="WorldBossDefinition_BossName_Name" xml:space="preserve">
+    <value>Boss name</value>
+  </data>
+  <data name="WorldBossDefinition_MapNumber_Name" xml:space="preserve">
+    <value>Map number</value>
+  </data>
+  <data name="WorldBossDefinition_PosX_Name" xml:space="preserve">
+    <value>Position X</value>
+  </data>
+  <data name="WorldBossDefinition_PosY_Name" xml:space="preserve">
+    <value>Position Y</value>
+  </data>
+  <data name="WorldBossDefinition_HealthMultiplier_Name" xml:space="preserve">
+    <value>Health multiplier</value>
+  </data>
+  <data name="WorldBossDefinition_MinimumLevel_Name" xml:space="preserve">
+    <value>Minimum level</value>
+  </data>
+  <data name="WorldBossChatCommandPlugIn_Name" xml:space="preserve">
+    <value>World Boss chat command</value>
+  </data>
+  <data name="WorldBossChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Shows the current world boss raid status with /worldboss and moves the player to the raid map with /worldboss go.</value>
+  </data>
+  <data name="StartWorldBossChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Start World Boss chat command</value>
+  </data>
+  <data name="StartWorldBossChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Allows a game master to immediately start a world boss raid with /startworldboss.</value>
+  </data>
 </root>

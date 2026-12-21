@@ -1,0 +1,149 @@
+// <copyright file="WorldBossRaidConfiguration.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
+
+using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
+
+/// <summary>
+/// The admin-panel editable configuration of the <see cref="WorldBossRaidPlugIn"/>.
+/// </summary>
+public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
+{
+    /// <summary>
+    /// Gets or sets the duration of the active raid. This is an alias for
+    /// <see cref="PeriodicTaskConfiguration.TaskDuration"/>, which drives the periodic task schedule.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossRaidConfiguration_RaidDuration_Name), Order = 100)]
+    public TimeSpan RaidDuration
+    {
+        get => this.TaskDuration;
+        set => this.TaskDuration = value;
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the custom raid HUD and result packets are sent to the clients.
+    /// Standard text notifications are always sent.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossRaidConfiguration_BroadcastRaidHudPackets_Name), Order = 101)]
+    public bool BroadcastRaidHudPackets { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the interval in seconds at which the raid state is broadcast to the clients.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossRaidConfiguration_BroadcastIntervalSeconds_Name), Order = 102)]
+    public int BroadcastIntervalSeconds { get; set; } = 1;
+
+    /// <summary>
+    /// Gets or sets the maximum number of AI bots which participate in a raid.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossRaidConfiguration_MaxParticipatingBots_Name), Order = 103)]
+    public int MaxParticipatingBots { get; set; } = 10;
+
+    /// <summary>
+    /// Gets or sets the base zen reward for participating players before the rank multiplier is applied.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossRaidConfiguration_BaseRewardZen_Name), Order = 104)]
+    public uint BaseRewardZen { get; set; } = 1_000_000;
+
+    /// <summary>
+    /// Gets or sets the base experience reward for participating players before the rank multiplier is applied.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossRaidConfiguration_BaseRewardExperience_Name), Order = 105)]
+    public uint BaseRewardExperience { get; set; } = 5_000_000;
+
+    /// <summary>
+    /// Gets or sets the rank bonus multipliers, starting with rank 1. Ranks without an entry receive the base reward.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossRaidConfiguration_TopRankBonusMultipliers_Name), Order = 106)]
+    public IList<float> TopRankBonusMultipliers { get; set; } = [2.0f, 1.5f, 1.25f];
+
+    /// <summary>
+    /// Gets or sets the rotating list of world bosses.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossRaidConfiguration_Bosses_Name), Order = 107)]
+    public IList<WorldBossDefinition> Bosses { get; set; } =
+    [
+        new()
+        {
+            BossMonsterNumber = 44,
+            BossName = "Red Dragon",
+            MapNumber = 0,
+            PosX = 135,
+            PosY = 125,
+            HealthMultiplier = 8.0f,
+            MinimumLevel = 1,
+        },
+        new()
+        {
+            BossMonsterNumber = 49,
+            BossName = "Hydra",
+            MapNumber = 7,
+            PosX = 20,
+            PosY = 25,
+            HealthMultiplier = 10.0f,
+            MinimumLevel = 50,
+        },
+        new()
+        {
+            BossMonsterNumber = 59,
+            BossName = "Zaikan",
+            MapNumber = 8,
+            PosX = 50,
+            PosY = 50,
+            HealthMultiplier = 12.0f,
+            MinimumLevel = 100,
+        },
+        new()
+        {
+            BossMonsterNumber = 459,
+            BossName = "Selupan",
+            MapNumber = 57,
+            PosX = 80,
+            PosY = 80,
+            HealthMultiplier = 10.0f,
+            MinimumLevel = 200,
+        },
+        new()
+        {
+            BossMonsterNumber = 275,
+            BossName = "Kundun",
+            MapNumber = 36,
+            PosX = 50,
+            PosY = 50,
+            HealthMultiplier = 10.0f,
+            MinimumLevel = 200,
+        },
+    ];
+
+    /// <summary>
+    /// Gets the effective broadcast interval, clamped to at least one second.
+    /// </summary>
+    /// <returns>The interval in seconds.</returns>
+    public int GetEffectiveBroadcastIntervalSeconds()
+        => Math.Max(1, this.BroadcastIntervalSeconds);
+
+    /// <summary>
+    /// Gets the effective maximum number of participating bots, clamped to zero or more.
+    /// </summary>
+    /// <returns>The maximum number of bots.</returns>
+    public int GetEffectiveMaxParticipatingBots()
+        => Math.Max(0, this.MaxParticipatingBots);
+
+    /// <summary>
+    /// Creates the default configuration of the world boss raid plugin.
+    /// </summary>
+    /// <returns>The default configuration.</returns>
+    public static WorldBossRaidConfiguration CreateDefault()
+    {
+        return new WorldBossRaidConfiguration
+        {
+            PreStartMessageDelay = TimeSpan.FromSeconds(10),
+            TaskDuration = TimeSpan.FromMinutes(5),
+            StartMessage = "World Boss Raid has started!",
+            EndMessage = "World Boss Raid has ended.",
+            Timetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromHours(4), new TimeOnly(0, 0)).ToList(),
+        };
+    }
+}

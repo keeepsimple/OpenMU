@@ -3360,5 +3360,47 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized MobilityTalismanReturnPending text.</summary>
         public static string MobilityTalismanReturnPending => ResourceManager.GetString("MobilityTalismanReturnPending", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidUnavailable text.</summary>
+        public static string WorldBossRaidUnavailable => ResourceManager.GetString("WorldBossRaidUnavailable", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidNotActive text.</summary>
+        public static string WorldBossRaidNotActive => ResourceManager.GetString("WorldBossRaidNotActive", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidStatusMessage text.</summary>
+        public static string WorldBossRaidStatusMessage => ResourceManager.GetString("WorldBossRaidStatusMessage", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidNextScheduleMessage text.</summary>
+        public static string WorldBossRaidNextScheduleMessage => ResourceManager.GetString("WorldBossRaidNextScheduleMessage", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidNoScheduleMessage text.</summary>
+        public static string WorldBossRaidNoScheduleMessage => ResourceManager.GetString("WorldBossRaidNoScheduleMessage", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidLevelRequired text.</summary>
+        public static string WorldBossRaidLevelRequired => ResourceManager.GetString("WorldBossRaidLevelRequired", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidWarpUnavailable text.</summary>
+        public static string WorldBossRaidWarpUnavailable => ResourceManager.GetString("WorldBossRaidWarpUnavailable", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidRewardMessage text.</summary>
+        public static string WorldBossRaidRewardMessage => ResourceManager.GetString("WorldBossRaidRewardMessage", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidCountdownNotice text.</summary>
+        public static string WorldBossRaidCountdownNotice => ResourceManager.GetString("WorldBossRaidCountdownNotice", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidStartedNotice text.</summary>
+        public static string WorldBossRaidStartedNotice => ResourceManager.GetString("WorldBossRaidStartedNotice", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidDefeatedNotice text.</summary>
+        public static string WorldBossRaidDefeatedNotice => ResourceManager.GetString("WorldBossRaidDefeatedNotice", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidEscapedNotice text.</summary>
+        public static string WorldBossRaidEscapedNotice => ResourceManager.GetString("WorldBossRaidEscapedNotice", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidForceStartInitiated text.</summary>
+        public static string WorldBossRaidForceStartInitiated => ResourceManager.GetString("WorldBossRaidForceStartInitiated", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidForceStartUnavailable text.</summary>
+        public static string WorldBossRaidForceStartUnavailable => ResourceManager.GetString("WorldBossRaidForceStartUnavailable", resourceCulture)!;
     }
 }

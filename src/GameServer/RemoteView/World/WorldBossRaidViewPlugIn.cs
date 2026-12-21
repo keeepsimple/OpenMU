@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameServer.RemoteView.World;
 
 using System.Runtime.InteropServices;
+using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Network;
 using MUnique.OpenMU.Network.Packets.ServerToClient;
@@ -35,7 +36,7 @@ public class WorldBossRaidViewPlugIn : IWorldBossRaidViewPlugIn
     /// <inheritdoc />
     public async ValueTask UpdateRaidStateAsync(WorldBossRaidStateUpdate state)
     {
-        if (PlugIn.WorldBossRaidPlugIn.GetConfiguration(this._player.GameContext)?.BroadcastRaidHudPackets == false)
+        if (WorldBossRaidPlugIn.GetConfiguration(this._player.GameContext)?.BroadcastRaidHudPackets == false)
         {
             return;
         }
@@ -81,7 +82,7 @@ public class WorldBossRaidViewPlugIn : IWorldBossRaidViewPlugIn
     /// <inheritdoc />
     public async ValueTask ShowRaidResultAsync(WorldBossRaidResultInfo result)
     {
-        if (PlugIn.WorldBossRaidPlugIn.GetConfiguration(this._player.GameContext)?.BroadcastRaidHudPackets == false)
+        if (WorldBossRaidPlugIn.GetConfiguration(this._player.GameContext)?.BroadcastRaidHudPackets == false)
         {
             return;
         }

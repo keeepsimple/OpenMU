@@ -9084,5 +9084,68 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized TalismanOfMobilityConsumeHandlerPlugIn_Name text.</summary>
         public static string TalismanOfMobilityConsumeHandlerPlugIn_Name => ResourceManager.GetString("TalismanOfMobilityConsumeHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidPlugIn_Name text.</summary>
+        public static string WorldBossRaidPlugIn_Name => ResourceManager.GetString("WorldBossRaidPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidPlugIn_Description text.</summary>
+        public static string WorldBossRaidPlugIn_Description => ResourceManager.GetString("WorldBossRaidPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidConfiguration_RaidDuration_Name text.</summary>
+        public static string WorldBossRaidConfiguration_RaidDuration_Name => ResourceManager.GetString("WorldBossRaidConfiguration_RaidDuration_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidConfiguration_BroadcastRaidHudPackets_Name text.</summary>
+        public static string WorldBossRaidConfiguration_BroadcastRaidHudPackets_Name => ResourceManager.GetString("WorldBossRaidConfiguration_BroadcastRaidHudPackets_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidConfiguration_BroadcastIntervalSeconds_Name text.</summary>
+        public static string WorldBossRaidConfiguration_BroadcastIntervalSeconds_Name => ResourceManager.GetString("WorldBossRaidConfiguration_BroadcastIntervalSeconds_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidConfiguration_MaxParticipatingBots_Name text.</summary>
+        public static string WorldBossRaidConfiguration_MaxParticipatingBots_Name => ResourceManager.GetString("WorldBossRaidConfiguration_MaxParticipatingBots_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidConfiguration_BaseRewardZen_Name text.</summary>
+        public static string WorldBossRaidConfiguration_BaseRewardZen_Name => ResourceManager.GetString("WorldBossRaidConfiguration_BaseRewardZen_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidConfiguration_BaseRewardExperience_Name text.</summary>
+        public static string WorldBossRaidConfiguration_BaseRewardExperience_Name => ResourceManager.GetString("WorldBossRaidConfiguration_BaseRewardExperience_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidConfiguration_TopRankBonusMultipliers_Name text.</summary>
+        public static string WorldBossRaidConfiguration_TopRankBonusMultipliers_Name => ResourceManager.GetString("WorldBossRaidConfiguration_TopRankBonusMultipliers_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossRaidConfiguration_Bosses_Name text.</summary>
+        public static string WorldBossRaidConfiguration_Bosses_Name => ResourceManager.GetString("WorldBossRaidConfiguration_Bosses_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossDefinition_BossMonsterNumber_Name text.</summary>
+        public static string WorldBossDefinition_BossMonsterNumber_Name => ResourceManager.GetString("WorldBossDefinition_BossMonsterNumber_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossDefinition_BossName_Name text.</summary>
+        public static string WorldBossDefinition_BossName_Name => ResourceManager.GetString("WorldBossDefinition_BossName_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossDefinition_MapNumber_Name text.</summary>
+        public static string WorldBossDefinition_MapNumber_Name => ResourceManager.GetString("WorldBossDefinition_MapNumber_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossDefinition_PosX_Name text.</summary>
+        public static string WorldBossDefinition_PosX_Name => ResourceManager.GetString("WorldBossDefinition_PosX_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossDefinition_PosY_Name text.</summary>
+        public static string WorldBossDefinition_PosY_Name => ResourceManager.GetString("WorldBossDefinition_PosY_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossDefinition_HealthMultiplier_Name text.</summary>
+        public static string WorldBossDefinition_HealthMultiplier_Name => ResourceManager.GetString("WorldBossDefinition_HealthMultiplier_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossDefinition_MinimumLevel_Name text.</summary>
+        public static string WorldBossDefinition_MinimumLevel_Name => ResourceManager.GetString("WorldBossDefinition_MinimumLevel_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossChatCommandPlugIn_Name text.</summary>
+        public static string WorldBossChatCommandPlugIn_Name => ResourceManager.GetString("WorldBossChatCommandPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossChatCommandPlugIn_Description text.</summary>
+        public static string WorldBossChatCommandPlugIn_Description => ResourceManager.GetString("WorldBossChatCommandPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized StartWorldBossChatCommandPlugIn_Name text.</summary>
+        public static string StartWorldBossChatCommandPlugIn_Name => ResourceManager.GetString("StartWorldBossChatCommandPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized StartWorldBossChatCommandPlugIn_Description text.</summary>
+        public static string StartWorldBossChatCommandPlugIn_Description => ResourceManager.GetString("StartWorldBossChatCommandPlugIn_Description", resourceCulture)!;
     }
 }

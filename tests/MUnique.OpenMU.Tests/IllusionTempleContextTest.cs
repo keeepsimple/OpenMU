@@ -311,6 +311,9 @@ public class IllusionTempleContextTest
 
         await InvokePrivateAsync(illusionTemple, "UpdateStateAsync", receiver).ConfigureAwait(false);
 
+        // The detached remaining-time loop may publish the same state right after the game starts,
+        // so more than one valid invocation can arrive. The manual invocation is always awaited, therefore
+        // at least one call with the expected payload must exist.
         view.Verify(
             v => v.UpdateStateAsync(
                 It.IsAny<TimeSpan>(),
@@ -321,7 +324,7 @@ public class IllusionTempleContextTest
                     members.Any(m => m.PlayerId == teamMate.Id)),
                 It.Is<(ushort PlayerId, byte PositionX, byte PositionY)?>(carrier =>
                     carrier.HasValue && carrier.Value.PlayerId == ViewExtensions.ConstantPlayerId)),
-            Times.Once);
+            Times.AtLeastOnce);
     }
 
     /// <summary>

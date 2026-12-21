@@ -16,6 +16,8 @@ using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence;
+using MUnique.OpenMU.Persistence.AdminAuth;
+using MUnique.OpenMU.Web.AdminPanel.Auth;
 using MUnique.OpenMU.Web.Tests.Mcp;
 
 /// <summary>Exercises offline character/item editing and live player REST routes with preview and apply.</summary>
@@ -204,6 +206,151 @@ public sealed class CharacterAndItemApiTests
         using var item = await this._http.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1 }).ConfigureAwait(false);
         Assert.That(patch.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
         Assert.That(item.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+    }
+
+    /// <summary>Supports raw patch strings, vault item delivery with options, reservation conflicts and payload validation.</summary>
+    [Test]
+    public async Task SupportsRawPatchStringVaultDeliveryAndRejectsInvalidPayloadsAsync()
+    {
+        var item = this._config.Items.First();
+        using (var configContext = this._persistence.CreateNewContext())
+        {
+            var skill = configContext.CreateNew<Skill>();
+            skill.Name = "Slash";
+            item.Skill = skill;
+
+            var optionDefinition = configContext.CreateNew<ItemOptionDefinition>();
+            var luckOption = configContext.CreateNew<IncreasableItemOption>();
+            luckOption.OptionType = ItemOptionTypes.Luck;
+            optionDefinition.PossibleOptions.Add(luckOption);
+
+            var normalOption = configContext.CreateNew<IncreasableItemOption>();
+            normalOption.OptionType = ItemOptionTypes.Option;
+            optionDefinition.PossibleOptions.Add(normalOption);
+
+            var excellentOption = configContext.CreateNew<IncreasableItemOption>();
+            excellentOption.OptionType = ItemOptionTypes.Excellent;
+            excellentOption.Number = 1;
+            optionDefinition.PossibleOptions.Add(excellentOption);
+            item.PossibleItemOptions.Add(optionDefinition);
+        }
+
+        using (var context = this._persistence.CreateNewPlayerContext(this._config))
+        {
+            var account = await context.GetAccountByLoginNameAsync("tester").ConfigureAwait(false);
+            account!.Vault = context.CreateNew<ItemStorage>();
+            await context.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        using (var previewRaw = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { patch = "{\"money\":750}", apply = false }).ConfigureAwait(false))
+        {
+            Assert.That(previewRaw.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var rawToken = (await previewRaw.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("confirmationToken").GetString();
+            using var applyRaw = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { patch = "{\"money\":750}", apply = true, confirmationToken = rawToken }).ConfigureAwait(false);
+            Assert.That(applyRaw.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        foreach (var invalidBody in new object[]
+        {
+            new { money = 10, apply = "not-a-bool" },
+            new { money = 10, confirmationToken = 12345 },
+            new { unknownStatField = 10 },
+            new { x = 300 },
+            new { money = 500000 },
+        })
+        {
+            using var invalid = await this._http.PatchAsJsonAsync("/api/characters/Hero", invalidBody).ConfigureAwait(false);
+            Assert.That(invalid.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        var vaultRequest = new
+        {
+            group = 0,
+            number = 1,
+            level = 9,
+            skill = true,
+            luck = true,
+            optionLevel = 1,
+            excellentOptions = 1,
+            socketCount = 1,
+            vault = true,
+        };
+        var vaultToken = await this.PreviewAsync("/api/characters/Hero/items", vaultRequest).ConfigureAwait(false);
+        using (var vaultApplied = await this._http.PostAsJsonAsync(
+            "/api/characters/Hero/items",
+            new
+            {
+                group = 0,
+                number = 1,
+                level = 9,
+                skill = true,
+                luck = true,
+                optionLevel = 1,
+                excellentOptions = 1,
+                socketCount = 1,
+                vault = true,
+                apply = true,
+                confirmationToken = vaultToken,
+            }).ConfigureAwait(false))
+        {
+            Assert.That(vaultApplied.StatusCode, Is.EqualTo(HttpStatusCode.OK), await vaultApplied.Content.ReadAsStringAsync().ConfigureAwait(false));
+        }
+
+        using (var verifyContext = this._persistence.CreateNewPlayerContext(this._config))
+        {
+            var account = await verifyContext.GetAccountByCharacterNameAsync("Hero").ConfigureAwait(false);
+            Assert.That(account!.Characters.Single().Inventory!.Money, Is.EqualTo(750));
+            Assert.That(account.Characters.Single().Inventory!.Items, Is.Empty);
+            var vaultItem = account.Vault!.Items.Single();
+            Assert.That(vaultItem.Level, Is.EqualTo(9));
+            Assert.That(vaultItem.HasSkill, Is.True);
+            Assert.That(vaultItem.SocketCount, Is.EqualTo(1));
+            Assert.That(vaultItem.ItemOptions, Has.Count.EqualTo(3));
+        }
+
+        Mock.Get(this._host.App.Services.GetRequiredService<ILoginServer>())
+            .Setup(l => l.TryReserveAccountAsync("tester", It.IsAny<int>()))
+            .ReturnsAsync(false);
+        using var conflict = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 100 }).ConfigureAwait(false);
+        Assert.That(conflict.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+    }
+
+    /// <summary>Operators cannot modify GameMaster characters, while administrators can.</summary>
+    [Test]
+    public async Task OperatorCannotEditPrivilegedCharacterWhileAdministratorCanAsync()
+    {
+        using (var context = this._persistence.CreateNewPlayerContext(this._config))
+        {
+            var account = await context.GetAccountByCharacterNameAsync("Hero").ConfigureAwait(false);
+            account!.Characters.Single().CharacterStatus = CharacterStatus.GameMaster;
+            await context.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        var keys = this._host.App.Services.GetRequiredService<IApiKeyRepository>();
+        await keys.AddAsync(new ApiKey
+        {
+            Id = Guid.NewGuid(),
+            Name = "gm-operator",
+            KeyHash = ApiKeyGenerator.Hash("omu_gm-operator-character-test"),
+            Roles = AdminRoles.Operator,
+        }).ConfigureAwait(false);
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_gm-operator-character-test");
+        using (var forbiddenPatch = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 100 }).ConfigureAwait(false))
+        {
+            Assert.That(forbiddenPatch.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var forbiddenItem = await this._http.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1 }).ConfigureAwait(false))
+        {
+            Assert.That(forbiddenItem.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_mcp-admin-test");
+        using var allowedPreview = await this._http.PatchAsJsonAsync("/api/characters/Hero", new { money = 100 }).ConfigureAwait(false);
+        Assert.That(allowedPreview.StatusCode, Is.EqualTo(HttpStatusCode.OK));
     }
 
     private async ValueTask<string?> PreviewAsync(string path, object body)

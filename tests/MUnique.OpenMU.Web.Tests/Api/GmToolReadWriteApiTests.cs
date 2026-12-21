@@ -10,7 +10,10 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.Interfaces;
+using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.AdminAuth;
 using MUnique.OpenMU.Web.AdminPanel.Auth;
 using MUnique.OpenMU.Web.Tests.Mcp;
@@ -139,5 +142,65 @@ public sealed class GmToolReadWriteApiTests
         {
             Assert.That(invalidType.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         }
+    }
+
+    /// <summary>Catalog items project option limits, skill flags and ancient discriminators, and server statistics are readable.</summary>
+    [Test]
+    public async Task ProjectsCatalogOptionsAncientSetsAndStatisticsAsync()
+    {
+        var config = await this._host.App.Services.GetRequiredService<IDataSource<GameConfiguration>>().GetOwnerAsync().ConfigureAwait(false);
+        var persistence = this._host.App.Services.GetRequiredService<IPersistenceContextProvider>();
+        var sword = config.Items.First();
+        sword.Group = 0;
+        sword.Number = 2;
+        sword.MaximumItemLevel = 15;
+        sword.MaximumSockets = 4;
+        using (var context = persistence.CreateNewContext())
+        {
+            var skill = context.CreateNew<Skill>();
+            skill.Name = "Cyclone";
+            sword.Skill = skill;
+
+            var optionDefinition = context.CreateNew<ItemOptionDefinition>();
+            var normalOption = context.CreateNew<IncreasableItemOption>();
+            normalOption.OptionType = ItemOptionTypes.Option;
+            var levelFour = context.CreateNew<ItemOptionOfLevel>();
+            levelFour.Level = 4;
+            normalOption.LevelDependentOptions.Add(levelFour);
+            optionDefinition.PossibleOptions.Add(normalOption);
+
+            var excellentOption = context.CreateNew<IncreasableItemOption>();
+            excellentOption.OptionType = ItemOptionTypes.Excellent;
+            excellentOption.Number = 2;
+            optionDefinition.PossibleOptions.Add(excellentOption);
+            sword.PossibleItemOptions.Add(optionDefinition);
+
+            var setGroup = context.CreateNew<ItemSetGroup>();
+            var setItem = context.CreateNew<ItemOfItemSet>();
+            setItem.ItemDefinition = sword;
+            setItem.AncientSetDiscriminator = 1;
+            setGroup.Items.Add(setItem);
+            sword.PossibleItemSetGroups.Add(setGroup);
+        }
+
+        using var catalogResponse = await this._http.GetAsync("/api/catalog/items").ConfigureAwait(false);
+        Assert.That(catalogResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var itemJson = (await catalogResponse.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("items")[0];
+        Assert.That(itemJson.GetProperty("maximumItemLevel").GetInt32(), Is.EqualTo(15));
+        Assert.That(itemJson.GetProperty("maximumSockets").GetInt32(), Is.EqualTo(4));
+        Assert.That(itemJson.GetProperty("hasSkill").GetBoolean(), Is.True);
+        Assert.That(itemJson.GetProperty("ancientSets").EnumerateArray().Select(e => e.GetInt32()), Is.EqualTo(new[] { 1 }));
+
+        var options = itemJson.GetProperty("possibleOptions").EnumerateArray().ToArray();
+        Assert.That(options, Has.Length.EqualTo(2));
+        Assert.That(options.Single(o => o.GetProperty("optionType").GetString() == "Option").GetProperty("maxLevel").GetInt32(), Is.EqualTo(4));
+        Assert.That(options.Single(o => o.GetProperty("optionType").GetString() == "Excellent Option").GetProperty("number").GetInt32(), Is.EqualTo(2));
+
+        using var statsResponse = await this._http.GetAsync("/api/servers/statistics?newAccountDays=7").ConfigureAwait(false);
+        Assert.That(statsResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var statsJson = await statsResponse.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false);
+        Assert.That(statsJson.GetProperty("newAccountDays").GetInt32(), Is.EqualTo(7));
+        Assert.That(statsJson.GetProperty("accounts").GetProperty("accountCount").GetInt32(), Is.GreaterThanOrEqualTo(1));
+        Assert.That(statsJson.GetProperty("guilds").GetProperty("guildCount").GetInt32(), Is.GreaterThanOrEqualTo(1));
     }
 }

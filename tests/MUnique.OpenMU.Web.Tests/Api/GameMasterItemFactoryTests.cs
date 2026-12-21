@@ -32,4 +32,18 @@ public sealed class GameMasterItemFactoryTests
         Assert.That(GameMasterItemFactory.IsValid(definition, new ItemSpecification(0, 1, SocketCount: 3)), Is.True);
         Assert.That(GameMasterItemFactory.IsValid(definition, new ItemSpecification(0, 1, SocketCount: 4)), Is.False);
     }
+
+    /// <summary>Non-socket items accept null or zero sockets and reject positive or negative-maximum socket counts.</summary>
+    [Test]
+    public void NonSocketDefinitionRejectsPositiveSocketsAndNegativeMaximum()
+    {
+        var zeroSockets = new BasicModel.ItemDefinition { MaximumSockets = 0, MaximumItemLevel = 15 };
+        Assert.That(GameMasterItemFactory.IsValid(zeroSockets, new ItemSpecification(0, 1, SocketCount: null)), Is.True);
+        Assert.That(GameMasterItemFactory.IsValid(zeroSockets, new ItemSpecification(0, 1, SocketCount: 0)), Is.True);
+        Assert.That(GameMasterItemFactory.IsValid(zeroSockets, new ItemSpecification(0, 1, SocketCount: 1)), Is.False);
+        Assert.That(GameMasterItemFactory.CreateItem(zeroSockets, new ItemSpecification(0, 1)).SocketCount, Is.Zero);
+
+        var negativeMax = new BasicModel.ItemDefinition { MaximumSockets = -1, MaximumItemLevel = 15 };
+        Assert.That(GameMasterItemFactory.IsValid(negativeMax, new ItemSpecification(0, 1, SocketCount: 0)), Is.False);
+    }
 }

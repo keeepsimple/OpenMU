@@ -248,6 +248,25 @@ public sealed class AuthAndAdminUsersApiTests
         Assert.That(adminView.GetProperty("displayRole").GetString(), Is.EqualTo("Admin"));
     }
 
+    /// <summary>A disabled administrator does not count as an active administrator for the demotion guard.</summary>
+    [Test]
+    public async Task DisabledAdministratorDoesNotCountAsActiveForDemotionAsync()
+    {
+        var activeAdmin = await this.CreateUserAsync("activeguardadmin", "Administrator").ConfigureAwait(false);
+        var disabledAdmin = await this.CreateUserAsync("disabledguardadmin", "Administrator").ConfigureAwait(false);
+        await this.SetDisabledAsync("disabledguardadmin", true).ConfigureAwait(false);
+        using var client = this.CreateCookieClient();
+        await this.LoginAsync(client, "activeguardadmin").ConfigureAwait(false);
+
+        using (var demoteLastActive = await client.PutAsJsonAsync($"/api/admin-users/{activeAdmin.Id}/role", new { role = "Operator", allowCashShop = false }).ConfigureAwait(false))
+        {
+            Assert.That(demoteLastActive.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using var demoteDisabled = await client.PutAsJsonAsync($"/api/admin-users/{disabledAdmin.Id}/role", new { role = "Viewer", allowCashShop = false }).ConfigureAwait(false);
+        Assert.That(demoteDisabled.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+    }
+
     /// <summary>Administrators manage admin users; GMs are refused.</summary>
     [Test]
     public async Task AdminUsersAreOnlyAccessibleByAdministratorsAsync()

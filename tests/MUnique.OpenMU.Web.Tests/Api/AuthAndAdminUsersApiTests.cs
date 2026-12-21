@@ -509,6 +509,65 @@ public sealed class AuthAndAdminUsersApiTests
         }
     }
 
+    /// <summary>Cookie-authenticated GMs can access cash shop routes only after being granted CashShop, and grants record the GM actor.</summary>
+    [Test]
+    public async Task CookieGmCashShopPermissionControlsCoinEndpointsAndRecordsGrantActorAsync()
+    {
+        await this.CreateUserAsync("rootadmin", "Administrator").ConfigureAwait(false);
+        using var admin = this.CreateCookieClient();
+        await this.LoginAsync(admin, "rootadmin").ConfigureAwait(false);
+
+        Guid gmId;
+        using (var created = await admin.PostAsJsonAsync("/api/admin-users", new { loginName = "cashgm", password = AdminPassword, role = "Operator", allowCashShop = false }).ConfigureAwait(false))
+        {
+            Assert.That(created.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            gmId = (await created.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("id").GetGuid();
+        }
+
+        using var gmWithoutCashShop = this.CreateCookieClient();
+        await this.LoginAsync(gmWithoutCashShop, "cashgm").ConfigureAwait(false);
+        using (var forbiddenSummary = await gmWithoutCashShop.GetAsync("/api/accounts/tester/cash-shop").ConfigureAwait(false))
+        {
+            Assert.That(forbiddenSummary.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var forbiddenGrant = await gmWithoutCashShop.PostAsJsonAsync("/api/accounts/tester/cash-shop/grants", new { coinType = "WCoinC", amount = 250, reason = "Event reward", reference = "gm-ref-1" }).ConfigureAwait(false))
+        {
+            Assert.That(forbiddenGrant.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        }
+
+        using (var promoted = await admin.PutAsJsonAsync($"/api/admin-users/{gmId}/role", new { role = "Operator", allowCashShop = true }).ConfigureAwait(false))
+        {
+            Assert.That(promoted.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using var gmWithCashShop = this.CreateCookieClient();
+        await this.LoginAsync(gmWithCashShop, "cashgm").ConfigureAwait(false);
+        using (var me = await gmWithCashShop.GetAsync("/api/auth/me").ConfigureAwait(false))
+        {
+            Assert.That(me.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            var roles = (await me.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("effectiveRoles").EnumerateArray().Select(e => e.GetString());
+            Assert.That(roles, Does.Contain(AdminRoles.CashShop));
+        }
+
+        using (var firstGrant = await gmWithCashShop.PostAsJsonAsync("/api/accounts/tester/cash-shop/grants", new { coinType = "WCoinC", amount = 250, reason = "Event reward", reference = "gm-ref-1" }).ConfigureAwait(false))
+        {
+            Assert.That(firstGrant.StatusCode, Is.EqualTo(HttpStatusCode.Created));
+        }
+
+        using (var idempotentGrant = await gmWithCashShop.PostAsJsonAsync("/api/accounts/tester/cash-shop/grants", new { coinType = "WCoinC", amount = 250, reason = "Event reward", reference = "gm-ref-1" }).ConfigureAwait(false))
+        {
+            Assert.That(idempotentGrant.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using var summary = await gmWithCashShop.GetAsync("/api/accounts/tester/cash-shop").ConfigureAwait(false);
+        Assert.That(summary.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var grants = (await summary.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("grants").EnumerateArray().ToArray();
+        Assert.That(grants, Has.Length.EqualTo(1));
+        Assert.That(grants[0].GetProperty("grantedBy").GetString(), Is.EqualTo("cashgm"));
+        Assert.That(grants[0].GetProperty("amount").GetInt32(), Is.EqualTo(250));
+    }
+
     private HttpClient CreateCookieClient() => new(new HttpClientHandler { UseProxy = false, CookieContainer = new CookieContainer() })
     {
         BaseAddress = new Uri(this._host.App.Urls.Single()),

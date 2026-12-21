@@ -532,6 +532,77 @@ public sealed class CharacterAndItemApiTests
         Assert.That(preview.StatusCode, Is.EqualTo(HttpStatusCode.OK));
     }
 
+    /// <summary>Cookie-authenticated operators create ancient items with default sockets, hit bag-space conflicts, and record their GM identity in the audit log.</summary>
+    [Test]
+    public async Task CreatesOfflineAncientItemRejectsFullBagAndAuditsCookieOperatorAsync()
+    {
+        var item = this._config.Items.First();
+        using (var configContext = this._persistence.CreateNewContext())
+        {
+            var bonusOption = configContext.CreateNew<IncreasableItemOption>();
+            bonusOption.OptionType = ItemOptionTypes.AncientBonus;
+            var setItem = configContext.CreateNew<ItemOfItemSet>();
+            setItem.ItemDefinition = item;
+            setItem.AncientSetDiscriminator = 1;
+            setItem.BonusOption = bonusOption;
+            var setGroup = configContext.CreateNew<ItemSetGroup>();
+            setGroup.Items.Add(setItem);
+            item.PossibleItemSetGroups.Add(setGroup);
+        }
+
+        const string gmPassword = "a-very-long-test-password";
+        using (var createGm = await this._http.PostAsJsonAsync("/api/admin-users", new { loginName = "cookiegm", password = gmPassword, role = "Operator", allowCashShop = false }).ConfigureAwait(false))
+        {
+            Assert.That(createGm.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using var gmClient = new HttpClient(new HttpClientHandler { UseProxy = false, CookieContainer = new CookieContainer() })
+        {
+            BaseAddress = new Uri(this._host.App.Urls.Single()),
+        };
+        using (var login = await gmClient.PostAsJsonAsync("/api/auth/login", new { loginName = "cookiegm", password = gmPassword }).ConfigureAwait(false))
+        {
+            Assert.That(login.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            Assert.That((await login.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("status").GetString(), Is.EqualTo("Succeeded"));
+        }
+
+        string? token;
+        using (var preview = await gmClient.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1, level = 5, ancientSet = 1, ancientBonusLevel = 2 }).ConfigureAwait(false))
+        {
+            Assert.That(preview.StatusCode, Is.EqualTo(HttpStatusCode.OK), await preview.Content.ReadAsStringAsync().ConfigureAwait(false));
+            token = (await preview.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("confirmationToken").GetString();
+        }
+
+        using (var applied = await gmClient.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1, level = 5, ancientSet = 1, ancientBonusLevel = 2, apply = true, confirmationToken = token }).ConfigureAwait(false))
+        {
+            Assert.That(applied.StatusCode, Is.EqualTo(HttpStatusCode.OK), await applied.Content.ReadAsStringAsync().ConfigureAwait(false));
+        }
+
+        using (var verifyContext = this._persistence.CreateNewPlayerContext(this._config))
+        {
+            var account = await verifyContext.GetAccountByCharacterNameAsync("Hero").ConfigureAwait(false);
+            var stored = account!.Characters.Single().Inventory!.Items.Single();
+            Assert.That(stored.Level, Is.EqualTo(5));
+            Assert.That(stored.SocketCount, Is.EqualTo(3));
+            Assert.That(stored.ItemSetGroups, Has.Count.EqualTo(1));
+            Assert.That(stored.ItemOptions.Single().Level, Is.EqualTo(2));
+        }
+
+        item.Width = 9;
+        item.Height = 9;
+        using (var noSpace = await gmClient.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1 }).ConfigureAwait(false))
+        {
+            Assert.That(noSpace.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+        }
+
+        using var auditResponse = await this._http.GetAsync("/api/audit?offset=0&limit=50").ConfigureAwait(false);
+        Assert.That(auditResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var auditItems = (await auditResponse.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("items").EnumerateArray().ToArray();
+        var itemAudit = auditItems.Single(entry => entry.GetProperty("operation").GetString() == "characters_add_spec_item");
+        Assert.That(itemAudit.GetProperty("principalName").GetString(), Is.EqualTo("cookiegm"));
+        Assert.That(itemAudit.GetProperty("outcome").GetString(), Is.EqualTo("Succeeded"));
+    }
+
     private async ValueTask<string?> PreviewAsync(string path, object body)
     {
         using var response = await this._http.PostAsJsonAsync(path, body).ConfigureAwait(false);

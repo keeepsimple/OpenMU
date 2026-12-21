@@ -311,4 +311,33 @@ public sealed class GmToolReadWriteApiTests
             Assert.That(missingServer.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         }
     }
+
+    /// <summary>Invalid pagination, statistics windows and unavailable live filters return 400 Bad Request instead of 500 errors.</summary>
+    [Test]
+    public async Task RejectsInvalidPagingStatisticsWindowAndUnavailableLiveFiltersWithBadRequestAsync()
+    {
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_mcp-admin-test");
+
+        foreach (var invalidUrl in new[]
+        {
+            "/api/accounts?offset=-1&limit=25",
+            "/api/accounts?offset=0&limit=0",
+            "/api/accounts?offset=0&limit=101",
+            "/api/players/online?offset=-1&limit=50",
+            "/api/players/online?offset=0&limit=101",
+            "/api/players/online?mapNumber=0",
+            "/api/players/online?guildName=Knights",
+            "/api/guilds?offset=-1&limit=25",
+            "/api/guilds?offset=0&limit=0",
+            "/api/audit?offset=-1&limit=50",
+            "/api/audit?offset=0&limit=101",
+            "/api/servers/statistics?newAccountDays=0",
+            "/api/servers/statistics?newAccountDays=366",
+        })
+        {
+            using var response = await this._http.GetAsync(invalidUrl).ConfigureAwait(false);
+            Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest), invalidUrl);
+        }
+    }
 }

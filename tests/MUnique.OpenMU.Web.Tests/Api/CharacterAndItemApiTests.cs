@@ -603,6 +603,134 @@ public sealed class CharacterAndItemApiTests
         Assert.That(itemAudit.GetProperty("outcome").GetString(), Is.EqualTo("Succeeded"));
     }
 
+    /// <summary>Offline item creation applies fixed-option bitmasks, rejects unconfigured bits and sets stackable durability to one.</summary>
+    [Test]
+    public async Task OfflineItemSupportsFixedOptionBitmaskAndStackableDurabilityAsync()
+    {
+        var mount = this._config.Items.First();
+        mount.Durability = 255;
+        using (var configContext = this._persistence.CreateNewContext())
+        {
+            var weaponSlot = configContext.CreateNew<ItemSlotType>();
+            weaponSlot.ItemSlots.Add(0);
+            mount.ItemSlot = weaponSlot;
+            var optionDefinition = configContext.CreateNew<ItemOptionDefinition>();
+            var fixedOne = configContext.CreateNew<IncreasableItemOption>();
+            fixedOne.OptionType = ItemOptionTypes.Option;
+            fixedOne.Number = 1;
+            optionDefinition.PossibleOptions.Add(fixedOne);
+
+            var fixedFour = configContext.CreateNew<IncreasableItemOption>();
+            fixedFour.OptionType = ItemOptionTypes.Option;
+            fixedFour.Number = 4;
+            optionDefinition.PossibleOptions.Add(fixedFour);
+            mount.PossibleItemOptions.Add(optionDefinition);
+
+            var potion = configContext.CreateNew<ItemDefinition>();
+            potion.Name = "Apple";
+            potion.Group = 14;
+            potion.Number = 0;
+            potion.Width = 1;
+            potion.Height = 1;
+            potion.Durability = 3;
+            this._config.Items.Add(potion);
+        }
+
+        using (var unconfiguredBit = await this._http.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1, optionLevel = 2 }).ConfigureAwait(false))
+        {
+            Assert.That(unconfiguredBit.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        var fixedToken = await this.PreviewAsync("/api/characters/Hero/items", new { group = 0, number = 1, optionLevel = 5 }).ConfigureAwait(false);
+        using (var fixedApplied = await this._http.PostAsJsonAsync("/api/characters/Hero/items", new { group = 0, number = 1, optionLevel = 5, apply = true, confirmationToken = fixedToken }).ConfigureAwait(false))
+        {
+            Assert.That(fixedApplied.StatusCode, Is.EqualTo(HttpStatusCode.OK), await fixedApplied.Content.ReadAsStringAsync().ConfigureAwait(false));
+        }
+
+        var stackableToken = await this.PreviewAsync("/api/characters/Hero/items", new { group = 14, number = 0 }).ConfigureAwait(false);
+        using (var stackableApplied = await this._http.PostAsJsonAsync("/api/characters/Hero/items", new { group = 14, number = 0, apply = true, confirmationToken = stackableToken }).ConfigureAwait(false))
+        {
+            Assert.That(stackableApplied.StatusCode, Is.EqualTo(HttpStatusCode.OK), await stackableApplied.Content.ReadAsStringAsync().ConfigureAwait(false));
+        }
+
+        using var verifyContext = this._persistence.CreateNewPlayerContext(this._config);
+        var account = await verifyContext.GetAccountByCharacterNameAsync("Hero").ConfigureAwait(false);
+        var items = account!.Characters.Single().Inventory!.Items;
+        var storedMount = items.Single(i => i.Definition!.Group == 0);
+        Assert.That(storedMount.Durability, Is.EqualTo(255));
+        Assert.That(storedMount.ItemOptions.Select(o => o.ItemOption!.Number), Is.EquivalentTo(new[] { 1, 4 }));
+
+        var storedPotion = items.Single(i => i.Definition!.Group == 14);
+        Assert.That(storedPotion.Durability, Is.EqualTo(1));
+    }
+
+    /// <summary>Live player REST endpoints return structured 4xx responses instead of 500 errors on invalid input or missing characters.</summary>
+    [Test]
+    public async Task LivePlayerRoutesReturnClientErrorsForInvalidInputsAsync()
+    {
+        var map = this._config.Maps.Single();
+        var terrain = new byte[ushort.MaxValue + 3];
+        terrain[3 + (10 * 256) + 10] = 0b0000_0100; // TerrainAttributeType.NoMove wall at (10, 10)
+        map.TerrainData = terrain;
+
+        var server = new Mock<IGameServer>();
+        server.SetupGet(s => s.Id).Returns(4);
+        server.SetupGet(s => s.Type).Returns(ServerType.GameServer);
+        server.SetupGet(s => s.ServerState).Returns(ServerState.Started);
+        var live = server.As<IGameServerAdministration>();
+        var player = new LivePlayerInfo(Guid.NewGuid(), "tester", "Hero", 0, 100, 100, 10, 2, 42, false);
+        live.Setup(s => s.GetPlayerAsync("Hero", It.IsAny<CancellationToken>())).ReturnsAsync(player);
+        Mock.Get(this._host.App.Services.GetRequiredService<IServerProvider>()).SetupGet(s => s.Servers).Returns([server.Object]);
+
+        using (var missingLive = await this._http.GetAsync("/api/players/Missing/live").ConfigureAwait(false))
+        {
+            Assert.That(missingLive.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest).Or.EqualTo(HttpStatusCode.NotFound));
+        }
+
+        using (var tooLongLive = await this._http.GetAsync("/api/players/CharacterNameTooLong/live").ConfigureAwait(false))
+        {
+            Assert.That(tooLongLive.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var missingBan = await this._http.PostAsJsonAsync("/api/players/Missing/ban", new { reason = "Rule violation" }).ConfigureAwait(false))
+        {
+            Assert.That(missingBan.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest).Or.EqualTo(HttpStatusCode.NotFound));
+        }
+
+        using (var unknownMap = await this._http.PostAsJsonAsync("/api/players/Hero/teleport", new { mapNumber = 999, x = 100, y = 100 }).ConfigureAwait(false))
+        {
+            Assert.That(unknownMap.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        using (var blockedTile = await this._http.PostAsJsonAsync("/api/players/Hero/teleport", new { mapNumber = 0, x = 10, y = 10 }).ConfigureAwait(false))
+        {
+            Assert.That(blockedTile.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        foreach (var invalidLevel in new object[]
+        {
+            new { level = 0, master = false },
+            new { level = 401, master = false },
+            new { level = 201, master = true },
+        })
+        {
+            using var levelResponse = await this._http.PostAsJsonAsync("/api/players/Hero/level", invalidLevel).ConfigureAwait(false);
+            Assert.That(levelResponse.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+
+        foreach (var invalidItem in new object[]
+        {
+            new { group = 6, number = 99 },
+            new { group = 0, number = 1, level = 16 },
+            new { group = 0, number = 1, socketCount = 5 },
+            new { group = 0, number = 1, luck = true },
+        })
+        {
+            using var itemResponse = await this._http.PostAsJsonAsync("/api/players/Hero/items", invalidItem).ConfigureAwait(false);
+            Assert.That(itemResponse.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        }
+    }
+
     private async ValueTask<string?> PreviewAsync(string path, object body)
     {
         using var response = await this._http.PostAsJsonAsync(path, body).ConfigureAwait(false);

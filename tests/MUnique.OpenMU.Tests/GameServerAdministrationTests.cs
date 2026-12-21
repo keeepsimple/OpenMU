@@ -76,11 +76,13 @@ public sealed class GameServerAdministrationTests
     public async Task GivesPersistentItemToLiveInventoryAsync()
     {
         var definition = this.AddItemDefinition();
-        var result = await this._administration.GiveItemAsync("Hero", this._player.SelectedCharacter!.Id, new(0, 1, 7), CancellationToken.None).ConfigureAwait(false);
+        definition.MaximumSockets = 3;
+        var result = await this._administration.GiveItemAsync("Hero", this._player.SelectedCharacter!.Id, new(0, 1, 7, SocketCount: 2), CancellationToken.None).ConfigureAwait(false);
         Assert.That(result.Succeeded, Is.True, result.Error);
         var item = this._player.Inventory!.Items.Single();
         Assert.That(item.Definition, Is.SameAs(definition));
         Assert.That(item.Level, Is.EqualTo(7));
+        Assert.That(item.SocketCount, Is.EqualTo(2));
         Assert.That(item, Is.Not.TypeOf<TemporaryItem>());
         Assert.That(item.GetId(), Is.Not.EqualTo(Guid.Empty));
     }
@@ -89,9 +91,10 @@ public sealed class GameServerAdministrationTests
     [Test]
     public async Task RejectsUnsupportedOptionsAsync()
     {
-        this.AddItemDefinition();
+        var definition = this.AddItemDefinition();
+        definition.MaximumSockets = 2;
         var id = this._player.SelectedCharacter!.Id;
-        foreach (var item in new[] { new ItemSpecification(0, 1, 16), new(0, 1, Luck: true), new(0, 1, Skill: true), new(0, 1, OptionLevel: 7), new(0, 1, ExcellentOptions: 1), new(0, 1, AncientSet: 1) })
+        foreach (var item in new[] { new ItemSpecification(0, 1, 16), new(0, 1, Luck: true), new(0, 1, Skill: true), new(0, 1, OptionLevel: 7), new(0, 1, ExcellentOptions: 1), new(0, 1, AncientSet: 1), new(0, 1, SocketCount: 3) })
         {
             Assert.That((await this._administration.GiveItemAsync("Hero", id, item, CancellationToken.None).ConfigureAwait(false)).Succeeded, Is.False);
         }

@@ -312,6 +312,41 @@ public sealed class GmToolReadWriteApiTests
         }
     }
 
+    /// <summary>Account search applies the state filter and empty searches, while statistics default to a seven day window.</summary>
+    [Test]
+    public async Task FiltersAccountsByStateAndUsesDefaultStatisticsWindowAsync()
+    {
+        using (var normal = await this._http.GetAsync("/api/accounts?state=Normal").ConfigureAwait(false))
+        {
+            Assert.That(normal.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            Assert.That((await normal.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("total").GetInt32(), Is.EqualTo(1));
+        }
+
+        using (var banned = await this._http.GetAsync("/api/accounts?state=Banned").ConfigureAwait(false))
+        {
+            Assert.That(banned.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            Assert.That((await banned.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("total").GetInt32(), Is.Zero);
+        }
+
+        using (var noMatch = await this._http.GetAsync("/api/accounts?text=does-not-exist").ConfigureAwait(false))
+        {
+            Assert.That(noMatch.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+            Assert.That((await noMatch.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("total").GetInt32(), Is.Zero);
+        }
+
+        using var defaultStats = await this._http.GetAsync("/api/servers/statistics").ConfigureAwait(false);
+        Assert.That(defaultStats.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That((await defaultStats.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("newAccountDays").GetInt32(), Is.EqualTo(7));
+
+        using var maps = await this._http.GetAsync("/api/catalog/maps").ConfigureAwait(false);
+        Assert.That(maps.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var map = (await maps.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("items")[0];
+        Assert.That(map.GetProperty("number").GetInt32(), Is.Zero);
+        Assert.That(map.GetProperty("name").ValueKind, Is.EqualTo(JsonValueKind.String));
+        Assert.That(map.GetProperty("isActive").ValueKind, Is.EqualTo(JsonValueKind.True).Or.EqualTo(JsonValueKind.False));
+        Assert.That(map.GetProperty("expMultiplier").GetDouble(), Is.GreaterThanOrEqualTo(0));
+    }
+
     /// <summary>Invalid pagination, statistics windows and unavailable live filters return 400 Bad Request instead of 500 errors.</summary>
     [Test]
     public async Task RejectsInvalidPagingStatisticsWindowAndUnavailableLiveFiltersWithBadRequestAsync()

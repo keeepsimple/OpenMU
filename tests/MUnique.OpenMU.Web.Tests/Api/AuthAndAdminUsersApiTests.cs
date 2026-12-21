@@ -568,6 +568,72 @@ public sealed class AuthAndAdminUsersApiTests
         Assert.That(grants[0].GetProperty("amount").GetInt32(), Is.EqualTo(250));
     }
 
+    /// <summary>Resetting an admin password rotates the credentials, disabling blocks login and re-enabling restores it.</summary>
+    [Test]
+    public async Task PasswordResetDisableAndReenableAdminUserAsync()
+    {
+        await this.CreateUserAsync("resetadmin", "Administrator").ConfigureAwait(false);
+        var target = await this.CreateUserAsync("resettarget", "Operator").ConfigureAwait(false);
+        using var admin = this.CreateCookieClient();
+        await this.LoginAsync(admin, "resetadmin").ConfigureAwait(false);
+
+        const string newPassword = "a-new-long-test-password";
+        using (var oldPassClient = this.CreateCookieClient())
+        {
+            Assert.That(await this.TryLoginAsync(oldPassClient, "resettarget", AdminPassword).ConfigureAwait(false), Is.EqualTo("Succeeded"));
+        }
+
+        using (var reset = await admin.PutAsJsonAsync($"/api/admin-users/{target.Id}/password", new { password = newPassword }).ConfigureAwait(false))
+        {
+            Assert.That(reset.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using (var oldPassClient = this.CreateCookieClient())
+        {
+            Assert.That(await this.TryLoginAsync(oldPassClient, "resettarget", AdminPassword).ConfigureAwait(false), Is.EqualTo("Failed"));
+        }
+
+        using (var newPassClient = this.CreateCookieClient())
+        {
+            Assert.That(await this.TryLoginAsync(newPassClient, "resettarget", newPassword).ConfigureAwait(false), Is.EqualTo("Succeeded"));
+        }
+
+        using (var disable = await admin.PutAsJsonAsync($"/api/admin-users/{target.Id}/status", new { isDisabled = true }).ConfigureAwait(false))
+        {
+            Assert.That(disable.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using (var disabledClient = this.CreateCookieClient())
+        {
+            Assert.That(await this.TryLoginAsync(disabledClient, "resettarget", newPassword).ConfigureAwait(false), Is.EqualTo("Failed"));
+        }
+
+        using (var enable = await admin.PutAsJsonAsync($"/api/admin-users/{target.Id}/status", new { isDisabled = false }).ConfigureAwait(false))
+        {
+            Assert.That(enable.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        }
+
+        using (var enabledClient = this.CreateCookieClient())
+        {
+            Assert.That(await this.TryLoginAsync(enabledClient, "resettarget", newPassword).ConfigureAwait(false), Is.EqualTo("Succeeded"));
+        }
+
+        using var auditResponse = await admin.GetAsync("/api/audit?offset=0&limit=100").ConfigureAwait(false);
+        Assert.That(auditResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var auditItems = (await auditResponse.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("items").EnumerateArray().ToArray();
+        var resetAudit = auditItems.Single(entry => entry.GetProperty("operation").GetString() == "admin_users_reset_password");
+        Assert.That(resetAudit.GetProperty("principalName").GetString(), Is.EqualTo("resetadmin"));
+        Assert.That(resetAudit.GetProperty("outcome").GetString(), Is.EqualTo("Succeeded"));
+        Assert.That(resetAudit.GetProperty("argumentsJson").GetString(), Does.Not.Contain(newPassword));
+    }
+
+    private async ValueTask<string?> TryLoginAsync(HttpClient client, string loginName, string password)
+    {
+        using var login = await client.PostAsJsonAsync("/api/auth/login", new { loginName, password }).ConfigureAwait(false);
+        Assert.That(login.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        return (await login.Content.ReadFromJsonAsync<JsonElement>().ConfigureAwait(false)).GetProperty("status").GetString();
+    }
+
     private HttpClient CreateCookieClient() => new(new HttpClientHandler { UseProxy = false, CookieContainer = new CookieContainer() })
     {
         BaseAddress = new Uri(this._host.App.Urls.Single()),

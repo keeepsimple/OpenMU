@@ -16,7 +16,6 @@ using MUnique.OpenMU.Web.AdminPanel.Operations;
 /// <param name="operations">The shared read operations.</param>
 [ApiController]
 [Route("api/characters")]
-[Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Roles = nameof(AdminRole.Viewer))]
 public sealed class CharacterController(AccountReadOperations operations) : ControllerBase
 {
     /// <summary>Reads one character's saved state, which may lag a live session.</summary>
@@ -24,6 +23,7 @@ public sealed class CharacterController(AccountReadOperations operations) : Cont
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The safe snapshot, or 404 when the character does not exist.</returns>
     [HttpGet("{name}")]
+    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Roles = nameof(AdminRole.Viewer))]
     public async ValueTask<IActionResult> GetAsync(string name, CancellationToken cancellationToken)
     {
         try

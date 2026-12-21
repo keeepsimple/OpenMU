@@ -16,7 +16,6 @@ using MUnique.OpenMU.Web.AdminPanel.Operations;
 /// <param name="operations">The shared player operations.</param>
 [ApiController]
 [Route("api/players")]
-[Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Roles = nameof(AdminRole.Viewer))]
 public sealed class PlayerController(PlayerWriteOperations operations) : ControllerBase
 {
     /// <summary>Lists online players with optional server, map and guild filters.</summary>
@@ -29,6 +28,7 @@ public sealed class PlayerController(PlayerWriteOperations operations) : Control
     /// <param name="limit">The maximum number of rows.</param>
     /// <returns>A bounded page of online players.</returns>
     [HttpGet("online")]
+    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Roles = nameof(AdminRole.Viewer))]
     public ValueTask<JsonObject> GetOnlineAsync(
         [FromServices] ServerReadOperations reads,
         CancellationToken cancellationToken,
@@ -45,6 +45,7 @@ public sealed class PlayerController(PlayerWriteOperations operations) : Control
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The safe live character projection.</returns>
     [HttpGet("{characterName}/live")]
+    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationDefaults.ApiSchemes, Roles = nameof(AdminRole.Viewer))]
     public ValueTask<JsonObject> GetLiveAsync(
         string characterName,
         [FromServices] LiveGameOperations live,

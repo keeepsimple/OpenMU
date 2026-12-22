@@ -32,6 +32,7 @@ public static class AdminOperationsExtensions
         services.AddScoped<ServerReadOperations>();
         services.AddScoped<GuildReadOperations>();
         services.AddScoped<ConfigurationReadOperations>();
+        services.AddScoped<ItemCatalogOperations>();
         services.AddScoped<PluginReadOperations>();
         services.AddScoped<MiniGameReadOperations>();
         services.AddScoped<ItemExchangeOperations>();

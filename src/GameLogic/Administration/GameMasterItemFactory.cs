@@ -43,6 +43,53 @@ public static class GameMasterItemFactory
             && definition.PossibleItemSetGroups.Any(g => g.Items.Any(i => i.ItemDefinition == definition && i.AncientSetDiscriminator == item.AncientSet)));
     }
 
+    /// <summary>Gets the choices which <see cref="IsValid"/> accepts for the definition.</summary>
+    /// <param name="definition">The configured item definition.</param>
+    /// <returns>The valid levels, options and ancient sets.</returns>
+    public static ItemChoices GetChoices(ItemDefinition definition)
+    {
+        var options = definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions).ToArray();
+        var normal = options.Where(o => o.OptionType == ItemOptionTypes.Option).ToArray();
+        var fixedOptions = normal.Where(o => o.IsFixedOption())
+            .Where(o => o.Number is >= 1 and <= byte.MaxValue)
+            .DistinctBy(o => o.Number)
+            .OrderBy(o => o.Number)
+            .Select(o => new ItemChoice((byte)o.Number, OptionName(o)))
+            .ToList();
+        var optionLevels = new List<byte>();
+        if (fixedOptions.Count == 0 && normal.Length > 0)
+        {
+            optionLevels = normal.SelectMany(o => o.LevelDependentOptions.Select(l => l.Level))
+                .Append(1)
+                .Where(l => l is >= 1 and <= byte.MaxValue)
+                .Distinct()
+                .Order()
+                .Select(l => (byte)l)
+                .ToList();
+        }
+
+        var excellent = options.Where(o => o.OptionType == ItemOptionTypes.Excellent && o.Number is >= 1 and <= 8)
+            .DistinctBy(o => o.Number)
+            .OrderBy(o => o.Number)
+            .Select(o => new ItemChoice((byte)(1 << (o.Number - 1)), OptionName(o)))
+            .ToList();
+        var ancientSets = definition.PossibleItemSetGroups
+            .SelectMany(g => g.Items.Where(i => i.ItemDefinition == definition && i.AncientSetDiscriminator is >= 1 and <= byte.MaxValue)
+                .Select(i => new ItemChoice((byte)i.AncientSetDiscriminator, g.Name.ValueInNeutralLanguage)))
+            .DistinctBy(c => c.Value)
+            .OrderBy(c => c.Value)
+            .ToList();
+
+        return new ItemChoices(
+            definition.MaximumItemLevel,
+            definition.Skill is not null,
+            options.Any(o => o.OptionType == ItemOptionTypes.Luck),
+            optionLevels,
+            fixedOptions,
+            excellent,
+            ancientSets);
+    }
+
     /// <summary>Creates a detached item after the caller validates the specification.</summary>
     /// <param name="itemDefinition">The item definition.</param>
     /// <param name="arguments">The item specification.</param>
@@ -68,6 +115,10 @@ public static class GameMasterItemFactory
 
         return item;
     }
+
+    private static string OptionName(IncreasableItemOption option)
+        => (option.PowerUpDefinition ?? option.LevelDependentOptions?.OrderBy(l => l.Level).FirstOrDefault()?.PowerUpDefinition)?.ToString()
+            ?? $"Option {option.Number}";
 
     private static bool IsValidOption(IncreasableItemOption[] options, byte level)
     {

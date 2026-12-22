@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.CustomItems;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
@@ -31,10 +32,10 @@ internal class WorldBossRaidDefaultsUpdateTest
 
         await new UpdateWorldBossRaidDefaultsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
 
-        var result = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(null)!;
+        var result = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!;
         Assert.That(result.Timetable, Is.EqualTo(WorldBossRaidConfiguration.CreateDefault().Timetable));
         Assert.That(result.Bosses.ToDictionary(b => b.BossMonsterNumber, b => b.SpawnWeight), Is.EqualTo(new Dictionary<ushort, int> { [44] = 40, [49] = 25, [59] = 20, [459] = 10, [275] = 5 }));
-        Assert.That(result.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards, Has.Count.EqualTo(7));
+        Assert.That(result.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards, Has.Count.EqualTo(41));
     }
 
     /// <summary>
@@ -56,7 +57,7 @@ internal class WorldBossRaidDefaultsUpdateTest
 
         await new UpdateWorldBossRaidDefaultsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
 
-        var result = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(null)!;
+        var result = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!;
         Assert.That(result.Timetable, Is.EqualTo(new[] { new TimeOnly(12, 0) }));
         Assert.That(result.Bosses.Single(b => b.BossMonsterNumber == 44).SpawnWeight, Is.EqualTo(77));
         Assert.That(result.Bosses.Single(b => b.BossMonsterNumber == 49).SpawnWeight, Is.EqualTo(25), "untouched weight of 100 is still updated");
@@ -83,6 +84,71 @@ internal class WorldBossRaidDefaultsUpdateTest
         Assert.DoesNotThrowAsync(async () => await update.ApplyUpdateAsync(context, configuration).ConfigureAwait(false));
     }
 
+    /// <summary>
+    /// Tests that batch 2 rewards are appended to Kundun when he only has batch 1 rewards.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task Batch2RewardsAreAppendedAsync()
+    {
+        var (context, configuration, plugInConfiguration) = await CreateAsync().ConfigureAwait(false);
+        using var _ = context;
+        var old = WorldBossRaidConfiguration.CreateDefault();
+        var batch1 = old.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards.Where(r => r.ItemNumber is CustomItemNumbers.ArmorNumber or CustomItemNumbers.WingNumber or CustomItemNumbers.PetNumber).ToList();
+        old.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards = batch1;
+        Store(plugInConfiguration, old);
+
+        await new AddCustomItemsAllClassesUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var rewards = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards;
+        Assert.That(batch1, Has.Count.EqualTo(7));
+        Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(CustomItemNumbers.AllCustomItems));
+        Assert.That(rewards.Single(r => r is { ItemGroup: 8, ItemNumber: CustomItemNumbers.DarkWizardArmorNumber }), Has.Property(nameof(WorldBossItemReward.Chance)).EqualTo(0.06));
+        Assert.That(rewards.Single(r => r is { ItemGroup: 12, ItemNumber: CustomItemNumbers.DarkWizardWingNumber }), Has.Property(nameof(WorldBossItemReward.MaximumRank)).EqualTo(1));
+    }
+
+    /// <summary>
+    /// Tests that Kundun's rewards are not touched if he already has a batch 2 reward.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ExistingBatch2RewardKeepsRewardsAsync()
+    {
+        var (context, configuration, plugInConfiguration) = await CreateAsync().ConfigureAwait(false);
+        using var _ = context;
+        var old = WorldBossRaidConfiguration.CreateDefault();
+        old.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards =
+        [
+            new WorldBossItemReward { ItemGroup = 8, ItemNumber = CustomItemNumbers.DarkWizardArmorNumber, Chance = 0.5, MaximumRank = 1 },
+        ];
+        Store(plugInConfiguration, old);
+
+        await new AddCustomItemsAllClassesUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var rewards = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards;
+        Assert.That(rewards, Has.Count.EqualTo(1));
+        Assert.That(rewards[0].Chance, Is.EqualTo(0.5));
+    }
+
+    /// <summary>
+    /// Tests that a missing configuration doesn't crash the batch 2 update.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task Batch2WithoutConfigurationDoesNotCrashAsync()
+    {
+        var (context, configuration, plugInConfiguration) = await CreateAsync().ConfigureAwait(false);
+        using var _ = context;
+        var update = new AddCustomItemsAllClassesUpdatePlugIn();
+
+        plugInConfiguration.CustomConfiguration = null;
+        Assert.DoesNotThrowAsync(async () => await update.ApplyUpdateAsync(context, configuration).ConfigureAwait(false));
+        Assert.That(plugInConfiguration.CustomConfiguration, Is.Null);
+
+        configuration.PlugInConfigurations.Remove(plugInConfiguration);
+        Assert.DoesNotThrowAsync(async () => await update.ApplyUpdateAsync(context, configuration).ConfigureAwait(false));
+    }
+
     private static WorldBossRaidConfiguration CreateOldDefault()
     {
         var old = WorldBossRaidConfiguration.CreateDefault();
@@ -97,7 +163,7 @@ internal class WorldBossRaidDefaultsUpdateTest
     }
 
     private static void Store(PlugInConfiguration plugInConfiguration, WorldBossRaidConfiguration configuration)
-        => plugInConfiguration.SetConfiguration(configuration, null);
+        => WorldBossRaidConfigurationAccess.Set(plugInConfiguration, configuration);
 
     private static async Task<(IContext Context, GameConfiguration Configuration, PlugInConfiguration PlugInConfiguration)> CreateAsync()
     {

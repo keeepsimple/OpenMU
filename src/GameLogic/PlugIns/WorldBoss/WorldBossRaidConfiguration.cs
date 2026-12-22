@@ -120,18 +120,29 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             HealthMultiplier = 10.0f,
             MinimumLevel = 200,
             SpawnWeight = 5,
-            ItemRewards =
-            [
-                new() { ItemGroup = 7, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
-                new() { ItemGroup = 8, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
-                new() { ItemGroup = 9, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
-                new() { ItemGroup = 10, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
-                new() { ItemGroup = 11, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
-                new() { ItemGroup = 12, ItemNumber = CustomItemNumbers.WingNumber, Chance = 0.02, MaximumRank = 1 },
-                new() { ItemGroup = 13, ItemNumber = CustomItemNumbers.PetNumber, Chance = 0.02, MaximumRank = 1 },
-            ],
+            ItemRewards = CreateKundunItemRewards(),
         },
     ];
+
+    /// <summary>
+    /// Creates the default item rewards of Kundun: every custom item, which is only given to classes which can wear it.
+    /// </summary>
+    /// <returns>The item rewards.</returns>
+    public static List<WorldBossItemReward> CreateKundunItemRewards() => CreateItemRewards(CustomItemNumbers.AllCustomItems);
+
+    /// <summary>
+    /// Creates the default item rewards for the given custom items.
+    /// </summary>
+    /// <param name="items">The item keys.</param>
+    /// <returns>The item rewards.</returns>
+    public static List<WorldBossItemReward> CreateItemRewards(IEnumerable<(byte Group, short Number)> items)
+        => items.Select(key => new WorldBossItemReward
+        {
+            ItemGroup = key.Group,
+            ItemNumber = key.Number,
+            Chance = CustomItemNumbers.ArmorItems.Contains(key) ? 0.06 : 0.02,
+            MaximumRank = CustomItemNumbers.ArmorItems.Contains(key) ? 3 : 1,
+        }).ToList();
 
     /// <summary>
     /// Creates the default configuration of the world boss raid plugin.

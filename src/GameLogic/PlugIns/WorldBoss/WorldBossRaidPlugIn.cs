@@ -224,8 +224,9 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
     /// <param name="boss">The boss.</param>
     /// <param name="playerRank">The 1-based damage rank of the player; zero or less means no rewards.</param>
     /// <param name="roll">Gets a random value in [0, 1).</param>
+    /// <param name="canWear">Determines whether the player can use the reward; if not, it's skipped without consuming a roll.</param>
     /// <returns>The rewards which the player won.</returns>
-    internal static IEnumerable<WorldBossItemReward> RollItemRewards(WorldBossDefinition boss, int playerRank, Func<double> roll)
+    internal static IEnumerable<WorldBossItemReward> RollItemRewards(WorldBossDefinition boss, int playerRank, Func<double> roll, Func<WorldBossItemReward, bool> canWear)
     {
         if (playerRank <= 0)
         {
@@ -234,7 +235,7 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
 
         foreach (var reward in boss.ItemRewards)
         {
-            if (playerRank <= reward.MaximumRank && roll() < reward.Chance)
+            if (playerRank <= reward.MaximumRank && canWear(reward) && roll() < reward.Chance)
             {
                 yield return reward;
             }
@@ -700,9 +701,28 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
                 if (outcome == WorldBossRaidOutcome.Defeated)
                 {
                     var rank = state.DamageTracker.GetRank(player, includeBots: false);
-                    foreach (var itemReward in RollItemRewards(boss, rank, this.ItemRewardRoll))
+                    var missingDefinitions = 0;
+                    var characterClass = player.SelectedCharacter?.CharacterClass;
+                    bool CanWear(WorldBossItemReward r)
+                    {
+                        var definition = player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == r.ItemGroup && i.Number == r.ItemNumber);
+                        if (definition is null)
+                        {
+                            missingDefinitions++;
+                            return false;
+                        }
+
+                        return characterClass is not null && definition.QualifiedCharacters.Contains(characterClass);
+                    }
+
+                    foreach (var itemReward in RollItemRewards(boss, rank, this.ItemRewardRoll, CanWear))
                     {
                         await GiveItemRewardAsync(player, itemReward).ConfigureAwait(false);
+                    }
+
+                    if (missingDefinitions > 0)
+                    {
+                        player.Logger.LogWarning("{Count} world boss item rewards skipped for player {Player}: no such item definitions.", missingDefinitions, player.Name);
                     }
                 }
             }

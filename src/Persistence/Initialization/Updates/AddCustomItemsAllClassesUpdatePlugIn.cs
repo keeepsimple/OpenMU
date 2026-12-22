@@ -6,6 +6,8 @@ namespace MUnique.OpenMU.Persistence.Initialization.Updates;
 
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.CustomItems;
+using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
 using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix;
 using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Items;
 using MUnique.OpenMU.PlugIns;
@@ -41,6 +43,23 @@ public class AddCustomItemsAllClassesUpdatePlugIn : UpdatePlugInBase
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
         new CustomItems(context, gameConfiguration).InitializeBatch(2);
+
+        const ushort kundun = 275;
+        if (WorldBossRaidConfigurationAccess.Get(gameConfiguration) is { } stored
+            && stored.Configuration.Bosses.FirstOrDefault(b => b.BossMonsterNumber == kundun) is { } boss)
+        {
+            var batch2 = CustomItemNumbers.AllCustomItems
+                .Where(key => !(key.Group is >= 7 and <= 11 && key.Number == CustomItemNumbers.ArmorNumber)
+                    && key != (12, CustomItemNumbers.WingNumber)
+                    && key != (13, CustomItemNumbers.PetNumber))
+                .ToList();
+            if (!boss.ItemRewards.Any(r => batch2.Contains((r.ItemGroup, r.ItemNumber))))
+            {
+                boss.ItemRewards = [.. boss.ItemRewards, .. WorldBossRaidConfiguration.CreateItemRewards(batch2)];
+                WorldBossRaidConfigurationAccess.Set(stored.PlugInConfiguration, stored.Configuration);
+            }
+        }
+
         return ValueTask.CompletedTask;
     }
 }

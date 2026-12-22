@@ -41,11 +41,12 @@ public class UpdateWorldBossRaidDefaultsUpdatePlugIn : UpdatePlugInBase
     /// <inheritdoc />
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
-        if (gameConfiguration.PlugInConfigurations.FirstOrDefault(c => c.TypeId == typeof(WorldBossRaidPlugIn).GUID) is not { } plugInConfiguration
-            || plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(null) is not { } configuration)
+        if (WorldBossRaidConfigurationAccess.Get(gameConfiguration) is not { } stored)
         {
             return ValueTask.CompletedTask;
         }
+
+        var (plugInConfiguration, configuration) = stored;
 
         var defaults = WorldBossRaidConfiguration.CreateDefault();
         var oldTimetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromHours(4), new TimeOnly(0, 0));
@@ -73,7 +74,7 @@ public class UpdateWorldBossRaidDefaultsUpdatePlugIn : UpdatePlugInBase
             }
         }
 
-        plugInConfiguration.SetConfiguration(configuration, null);
+        WorldBossRaidConfigurationAccess.Set(plugInConfiguration, configuration);
         return ValueTask.CompletedTask;
     }
 }

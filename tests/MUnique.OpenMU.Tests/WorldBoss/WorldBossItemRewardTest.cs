@@ -4,11 +4,13 @@
 
 namespace MUnique.OpenMU.Tests;
 
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.CustomItems;
 using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
+using BasicCharacterClass = MUnique.OpenMU.Persistence.BasicModel.CharacterClass;
 using BasicItemDefinition = MUnique.OpenMU.Persistence.BasicModel.ItemDefinition;
 
 /// <summary>
@@ -25,10 +27,9 @@ public class WorldBossItemRewardTest
     {
         var kundun = GetKundun();
 
-        var result = WorldBossRaidPlugIn.RollItemRewards(kundun, 2, () => 0).ToList();
+        var result = WorldBossRaidPlugIn.RollItemRewards(kundun, 2, () => 0, _ => true).ToList();
 
-        Assert.That(result.Select(r => r.ItemGroup), Is.EqualTo(new byte[] { 7, 8, 9, 10, 11 }));
-        Assert.That(result.All(r => r.ItemNumber == CustomItemNumbers.ArmorNumber), Is.True);
+        Assert.That(result.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EqualTo(CustomItemNumbers.ArmorItems));
     }
 
     /// <summary>
@@ -39,8 +40,8 @@ public class WorldBossItemRewardTest
     {
         var kundun = GetKundun();
 
-        Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.5), Is.Empty);
-        Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.01).Count(), Is.EqualTo(7));
+        Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.5, _ => true), Is.Empty);
+        Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.01, _ => true).Count(), Is.EqualTo(41));
     }
 
     /// <summary>
@@ -49,7 +50,7 @@ public class WorldBossItemRewardTest
     [Test]
     public void RankZeroGetsNothing()
     {
-        Assert.That(WorldBossRaidPlugIn.RollItemRewards(GetKundun(), 0, () => 0), Is.Empty);
+        Assert.That(WorldBossRaidPlugIn.RollItemRewards(GetKundun(), 0, () => 0, _ => true), Is.Empty);
     }
 
     /// <summary>
@@ -61,6 +62,120 @@ public class WorldBossItemRewardTest
         var bosses = WorldBossRaidConfiguration.CreateDefault().Bosses;
 
         Assert.That(bosses.Where(b => b.ItemRewards.Count > 0).Select(b => b.BossName), Is.EqualTo(new[] { "Kundun" }));
+    }
+
+    /// <summary>
+    /// Only rewards which the player can wear are given.
+    /// </summary>
+    [Test]
+    public void RewardsOnlyWearableItems()
+    {
+        var wearable = new HashSet<(byte, short)>
+        {
+            (7, 81), (8, 81), (9, 81), (10, 81), (11, 81), (12, CustomItemNumbers.DarkWizardWingNumber), (13, CustomItemNumbers.PetNumber),
+        };
+
+        var result = WorldBossRaidPlugIn.RollItemRewards(GetKundun(), 1, () => 0, r => wearable.Contains((r.ItemGroup, r.ItemNumber))).ToList();
+
+        Assert.That(result.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(wearable));
+    }
+
+    /// <summary>
+    /// Unwearable rewards don't consume a roll, so they don't change the outcome of the wearable ones.
+    /// </summary>
+    [Test]
+    public void UnwearableItemsDoNotConsumeRolls()
+    {
+        WorldBossItemReward Reward(short number) => new() { ItemGroup = 7, ItemNumber = number, Chance = 0.5, MaximumRank = 1 };
+        var boss = new WorldBossDefinition { ItemRewards = [Reward(1), Reward(2), Reward(3)] };
+        var withUnwearable = new WorldBossDefinition { ItemRewards = [Reward(1), Reward(90), Reward(91), Reward(2), Reward(92), Reward(3)] };
+
+        List<WorldBossItemReward> Run(WorldBossDefinition b)
+        {
+            var rolls = new Queue<double>([0.1, 0.9, 0.1]);
+            return WorldBossRaidPlugIn.RollItemRewards(b, 1, rolls.Dequeue, r => r.ItemNumber < 90).ToList();
+        }
+
+        Assert.That(Run(withUnwearable).Select(r => r.ItemNumber), Is.EqualTo(Run(boss).Select(r => r.ItemNumber)).And.EqualTo(new short[] { 1, 3 }));
+    }
+
+    /// <summary>
+    /// Kundun rewards every custom item by default.
+    /// </summary>
+    [Test]
+    public void DefaultsCoverAllCustomItems()
+    {
+        var bosses = WorldBossRaidConfiguration.CreateDefault().Bosses;
+        var rewards = GetKundun().ItemRewards;
+
+        Assert.That(rewards, Has.Count.EqualTo(41));
+        Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(CustomItemNumbers.AllCustomItems));
+        Assert.That(rewards.Where(r => CustomItemNumbers.ArmorItems.Contains((r.ItemGroup, r.ItemNumber))).All(r => r.Chance == 0.06 && r.MaximumRank == 3), Is.True);
+        Assert.That(rewards.Where(r => !CustomItemNumbers.ArmorItems.Contains((r.ItemGroup, r.ItemNumber))).All(r => r.Chance == 0.02 && r.MaximumRank == 1), Is.True);
+        Assert.That(bosses.Where(b => b.BossName != "Kundun").All(b => b.ItemRewards.Count == 0), Is.True);
+    }
+
+    /// <summary>
+    /// A Dark Wizard winning against Kundun only receives the custom items of the Dark Wizard.
+    /// </summary>
+    /// <returns>The async task.</returns>
+    [Test]
+    public async ValueTask DarkWizardGetsOnlyWearableCustomItems()
+    {
+        var (gameContext, plugIn) = WorldBossRaidPlugInTest.CreateRaidContext();
+        try
+        {
+            WorldBossRaidPlugInTest.AddBossMonsterDefinition(gameContext, monsterNumber: 275, baseMaxHealth: 1000);
+            var darkWizard = new BasicCharacterClass { Id = Guid.NewGuid(), Number = 0 };
+            var darkKnight = new BasicCharacterClass { Id = Guid.NewGuid(), Number = 4 };
+            foreach (var (group, number) in CustomItemNumbers.AllCustomItems)
+            {
+                var wizardItem = number is CustomItemNumbers.DarkWizardArmorNumber or CustomItemNumbers.DarkWizardWingNumber or CustomItemNumbers.PetNumber;
+                var definition = new BasicItemDefinition { Group = group, Number = number, Width = 1, Height = 1, Durability = 1 };
+                definition.QualifiedCharacters.Add(wizardItem ? darkWizard : darkKnight);
+                gameContext.Configuration.Items.Add(definition);
+            }
+
+            plugIn.ItemRewardRoll = () => 0;
+            var kundun = GetKundun();
+            kundun.MapNumber = 0;
+            kundun.PosX = 135;
+            kundun.PosY = 125;
+            kundun.HealthMultiplier = 1.0f;
+            plugIn.Configuration = new WorldBossRaidConfiguration
+            {
+                PreStartMessageDelay = TimeSpan.FromSeconds(15),
+                RaidDuration = TimeSpan.FromMinutes(5),
+                MaxParticipatingBots = 0,
+                Timetable = [],
+                Bosses = [kundun],
+            };
+
+            var hero = await WorldBossRaidPlugInTest.CreateEnteredPlayerAsync(gameContext, "Hero", level: 10, isBot: false).ConfigureAwait(false);
+            hero.SelectedCharacter!.CharacterClass = darkWizard;
+
+            plugIn.ForceStart();
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            var state = plugIn.GetState(gameContext);
+            state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            await state.BossMonster!.ApplyDamageAsync(hero, 1000u).ConfigureAwait(false);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            var received = hero.Inventory!.Items.Select(i => i.Definition!)
+                .Concat(hero.CurrentMap!.GetDropsInRange(hero.Position, 10).OfType<DroppedItem>().Select(d => d.Item.Definition!))
+                .Select(d => (d.Group, d.Number))
+                .ToList();
+            var expected = CustomItemNumbers.AllCustomItems
+                .Where(k => k.Number is CustomItemNumbers.DarkWizardArmorNumber or CustomItemNumbers.DarkWizardWingNumber or CustomItemNumbers.PetNumber)
+                .ToList();
+            Assert.That(expected, Has.Count.EqualTo(7));
+            Assert.That(received, Is.EquivalentTo(expected));
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
     }
 
     /// <summary>
@@ -140,6 +255,9 @@ public class WorldBossItemRewardTest
             };
 
             var hero = await WorldBossRaidPlugInTest.CreateEnteredPlayerAsync(gameContext, "Hero", level: 10, isBot: false).ConfigureAwait(false);
+            var heroClass = new BasicCharacterClass { Id = Guid.NewGuid(), Number = 4 };
+            hero.SelectedCharacter!.CharacterClass = heroClass;
+            rewardDefinition.QualifiedCharacters.Add(heroClass);
             while (fillInventory
                    && await hero.Inventory!.AddItemAsync(new Item { Definition = filler, Durability = 1 }).ConfigureAwait(false))
             {

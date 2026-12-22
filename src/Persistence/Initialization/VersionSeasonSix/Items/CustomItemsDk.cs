@@ -44,6 +44,66 @@ internal class CustomItemsDk : InitializerBase
         this.CreatePet();
     }
 
+    private static void ScaleBaseValue(ItemDefinition item, AttributeDefinition attribute, bool round)
+    {
+        var powerUp = PowerUpOf(item, attribute);
+        powerUp.BaseValue = round ? MathF.Round(powerUp.BaseValue * Scale) : powerUp.BaseValue * Scale;
+    }
+
+    private static ItemBasePowerUpDefinition PowerUpOf(ItemDefinition item, AttributeDefinition attribute)
+        => item.BasePowerUpAttributes.Single(p => p.TargetAttribute?.Id == attribute.Id);
+
+    private ItemDefinition? Find(byte group, short number)
+        => this.GameConfiguration.Items.FirstOrDefault(i => i.Group == group && i.Number == number);
+
+    private bool Exists(byte group, short number) => this.Find(group, number) is not null;
+
+    /// <summary>
+    /// Creates a copy of the source item for knights, which doesn't drop from monsters.
+    /// The owned objects (power-ups, requirements) are created anew, so that they're not shared with the source.
+    /// </summary>
+    private ItemDefinition Clone(ItemDefinition source, short number, LocalizedString name, CharacterClasses qualifiedClasses = CharacterClasses.AllKnights)
+    {
+        var item = this.Context.CreateNew<ItemDefinition>();
+        item.AssignValuesOf(source, this.GameConfiguration);
+        item.Group = source.Group;
+        item.Number = number;
+        item.SetGuid(item.Group, number);
+        item.Name = name;
+        item.DropsFromMonsters = false;
+        this.GameConfiguration.Items.Add(item);
+
+        item.DropItems.Clear();
+        item.BasePowerUpAttributes.Clear();
+        foreach (var sourcePowerUp in source.BasePowerUpAttributes)
+        {
+            var powerUp = this.Context.CreateNew<ItemBasePowerUpDefinition>();
+            powerUp.TargetAttribute = sourcePowerUp.TargetAttribute;
+            powerUp.BaseValue = sourcePowerUp.BaseValue;
+            powerUp.AggregateType = sourcePowerUp.AggregateType;
+            powerUp.BonusPerLevelTable = sourcePowerUp.BonusPerLevelTable;
+            item.BasePowerUpAttributes.Add(powerUp);
+        }
+
+        item.Requirements.Clear();
+        foreach (var sourceRequirement in source.Requirements)
+        {
+            var requirement = this.Context.CreateNew<AttributeRequirement>();
+            requirement.Attribute = sourceRequirement.Attribute;
+            requirement.MinimumValue = sourceRequirement.MinimumValue;
+            requirement.MinimumItemLevel = sourceRequirement.MinimumItemLevel;
+            item.Requirements.Add(requirement);
+        }
+
+        item.QualifiedCharacters.Clear();
+        foreach (var characterClass in this.GameConfiguration.DetermineCharacterClasses(qualifiedClasses))
+        {
+            item.QualifiedCharacters.Add(characterClass);
+        }
+
+        return item;
+    }
+
     private void CreateArmor(byte group, LocalizedString name)
     {
         if (this.Exists(group, CustomItemNumbers.ArmorNumber)
@@ -107,65 +167,5 @@ internal class CustomItemsDk : InitializerBase
         {
             pet.StatProfile ??= this.Find(13, 64)?.StatProfile;
         }
-    }
-
-    private static void ScaleBaseValue(ItemDefinition item, AttributeDefinition attribute, bool round)
-    {
-        var powerUp = PowerUpOf(item, attribute);
-        powerUp.BaseValue = round ? MathF.Round(powerUp.BaseValue * Scale) : powerUp.BaseValue * Scale;
-    }
-
-    private static ItemBasePowerUpDefinition PowerUpOf(ItemDefinition item, AttributeDefinition attribute)
-        => item.BasePowerUpAttributes.Single(p => p.TargetAttribute?.Id == attribute.Id);
-
-    private ItemDefinition? Find(byte group, short number)
-        => this.GameConfiguration.Items.FirstOrDefault(i => i.Group == group && i.Number == number);
-
-    private bool Exists(byte group, short number) => this.Find(group, number) is not null;
-
-    /// <summary>
-    /// Creates a copy of the source item for knights, which doesn't drop from monsters.
-    /// The owned objects (power-ups, requirements) are created anew, so that they're not shared with the source.
-    /// </summary>
-    private ItemDefinition Clone(ItemDefinition source, short number, LocalizedString name, CharacterClasses qualifiedClasses = CharacterClasses.AllKnights)
-    {
-        var item = this.Context.CreateNew<ItemDefinition>();
-        item.AssignValuesOf(source, this.GameConfiguration);
-        item.Group = source.Group;
-        item.Number = number;
-        item.SetGuid(item.Group, number);
-        item.Name = name;
-        item.DropsFromMonsters = false;
-        this.GameConfiguration.Items.Add(item);
-
-        item.DropItems.Clear();
-        item.BasePowerUpAttributes.Clear();
-        foreach (var sourcePowerUp in source.BasePowerUpAttributes)
-        {
-            var powerUp = this.Context.CreateNew<ItemBasePowerUpDefinition>();
-            powerUp.TargetAttribute = sourcePowerUp.TargetAttribute;
-            powerUp.BaseValue = sourcePowerUp.BaseValue;
-            powerUp.AggregateType = sourcePowerUp.AggregateType;
-            powerUp.BonusPerLevelTable = sourcePowerUp.BonusPerLevelTable;
-            item.BasePowerUpAttributes.Add(powerUp);
-        }
-
-        item.Requirements.Clear();
-        foreach (var sourceRequirement in source.Requirements)
-        {
-            var requirement = this.Context.CreateNew<AttributeRequirement>();
-            requirement.Attribute = sourceRequirement.Attribute;
-            requirement.MinimumValue = sourceRequirement.MinimumValue;
-            requirement.MinimumItemLevel = sourceRequirement.MinimumItemLevel;
-            item.Requirements.Add(requirement);
-        }
-
-        item.QualifiedCharacters.Clear();
-        foreach (var characterClass in this.GameConfiguration.DetermineCharacterClasses(qualifiedClasses))
-        {
-            item.QualifiedCharacters.Add(characterClass);
-        }
-
-        return item;
     }
 }

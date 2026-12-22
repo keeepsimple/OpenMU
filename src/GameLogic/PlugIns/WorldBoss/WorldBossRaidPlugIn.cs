@@ -428,6 +428,35 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
         return mapDefinition?.Name.GetTranslation(player.Culture) ?? boss.MapNumber.ToString();
     }
 
+    private static async ValueTask GiveItemRewardAsync(Player player, WorldBossItemReward reward)
+    {
+        var definition = player.GameContext.Configuration.Items
+            .FirstOrDefault(i => i.Group == reward.ItemGroup && i.Number == reward.ItemNumber);
+        if (definition is null)
+        {
+            player.Logger.LogWarning("World boss item reward {Group}/{Number} skipped: no such item definition.", reward.ItemGroup, reward.ItemNumber);
+            return;
+        }
+
+        var item = new TemporaryItem { Definition = definition, Level = reward.ItemLevel };
+        item.Durability = item.GetMaximumDurabilityOfOnePiece();
+        if (player.Inventory is { } inventory
+            && inventory.CheckInvSpace(item) is { } slot
+            && await inventory.AddItemAsync(slot, item).ConfigureAwait(false))
+        {
+            var inventoryItem = inventory.GetItem(slot)!;
+            await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(inventoryItem)).ConfigureAwait(false);
+        }
+        else if (player.CurrentMap is { } map)
+        {
+            await map.AddAsync(new DroppedItem(item, player.Position, map, player, player.GetAsEnumerable())).ConfigureAwait(false);
+        }
+        else
+        {
+            player.Logger.LogWarning("World boss reward item {Item} of player {Player} is lost: the inventory is full and the player is on no map.", item, player);
+        }
+    }
+
     private async ValueTask ForEachHumanPlayerAsync(IGameContext gameContext, Func<Player, Task> action)
     {
         var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
@@ -617,35 +646,6 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
 
             return player.ShowLocalizedGoldenMessageAsync(nameof(PlayerMessage.WorldBossRaidEscapedNotice), bossName).AsTask();
         }).ConfigureAwait(false);
-    }
-
-    private static async ValueTask GiveItemRewardAsync(Player player, WorldBossItemReward reward)
-    {
-        var definition = player.GameContext.Configuration.Items
-            .FirstOrDefault(i => i.Group == reward.ItemGroup && i.Number == reward.ItemNumber);
-        if (definition is null)
-        {
-            player.Logger.LogWarning("World boss item reward {Group}/{Number} skipped: no such item definition.", reward.ItemGroup, reward.ItemNumber);
-            return;
-        }
-
-        var item = new TemporaryItem { Definition = definition, Level = reward.ItemLevel };
-        item.Durability = item.GetMaximumDurabilityOfOnePiece();
-        if (player.Inventory is { } inventory
-            && inventory.CheckInvSpace(item) is { } slot
-            && await inventory.AddItemAsync(slot, item).ConfigureAwait(false))
-        {
-            var inventoryItem = inventory.GetItem(slot)!;
-            await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(inventoryItem)).ConfigureAwait(false);
-        }
-        else if (player.CurrentMap is { } map)
-        {
-            await map.AddAsync(new DroppedItem(item, player.Position, map, player, player.GetAsEnumerable())).ConfigureAwait(false);
-        }
-        else
-        {
-            player.Logger.LogWarning("World boss reward item {Item} of player {Player} is lost: the inventory is full and the player is on no map.", item, player);
-        }
     }
 
     private async ValueTask RewardAndSendResultsAsync(

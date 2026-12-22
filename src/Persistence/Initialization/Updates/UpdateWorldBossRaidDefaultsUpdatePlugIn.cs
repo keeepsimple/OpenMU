@@ -33,6 +33,9 @@ public class UpdateWorldBossRaidDefaultsUpdatePlugIn : UpdatePlugInBase
     public override bool IsMandatory => false;
 
     /// <inheritdoc />
+    public override IEnumerable<UpdateDependency> DependsOn => [typeof(AddCustomItemsDkUpdatePlugIn).GUID];
+
+    /// <inheritdoc />
     public override DateTime CreatedAt => new(2026, 12, 22, 13, 0, 0, DateTimeKind.Utc);
 
     /// <inheritdoc />

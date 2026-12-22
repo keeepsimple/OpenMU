@@ -49,7 +49,7 @@ services:
       POSTGRES_DB: ${DB_NAME:-openmu}
       POSTGRES_USER: ${DB_ADMIN_USER:-postgres}
     ports:
-      - "5432"
+      - "127.0.0.1::5432"
     volumes:
       - dbdata:/var/lib/postgresql #store data on volume
 

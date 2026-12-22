@@ -79,7 +79,7 @@ services:
     image: redis
     restart: unless-stopped
     ports:
-      - 6379
+      - "127.0.0.1::6379"
     environment:
       ALLOW_EMPTY_PASSWORD: "yes"
     healthcheck:
@@ -94,14 +94,14 @@ services:
     restart: unless-stopped
     command: ["./placement", "-port", "50006"]
     ports:
-      - "50006"
+      - "127.0.0.1::50006"
 
   rabbit:
     image: rabbitmq:3-management-alpine
     container_name: pubsub_rabbitmq
     restart: unless-stopped
     ports:
-      - "5672"
+      - "127.0.0.1::5672"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
       interval: 5s
@@ -118,7 +118,7 @@ services:
       POSTGRES_DB: ${DB_NAME:-openmu}
       POSTGRES_USER: ${DB_ADMIN_USER:-postgres}
     ports:
-      - "5432"
+      - "127.0.0.1::5432"
     volumes:
       - dbdata:/var/lib/postgresql
     healthcheck:

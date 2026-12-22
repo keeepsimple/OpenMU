@@ -3,7 +3,8 @@ services:
     image: nginx:alpine
     container_name: nginx-80
     ports:
-      - "80:80"
+      # Without TLS, the panel is only reachable from this machine. docker-compose.prod.yml publishes it with HTTPS.
+      - "127.0.0.1:80:80"
     volumes:
       - ./nginx/nginx.dev.conf:/etc/nginx/nginx.conf:ro
     depends_on:

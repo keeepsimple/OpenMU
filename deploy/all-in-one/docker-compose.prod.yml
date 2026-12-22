@@ -9,6 +9,9 @@ services:
 
   nginx-80:
     restart: "unless-stopped"
+    # Only answers the certbot challenge and redirects to HTTPS.
+    ports: !override
+      - "80:80"
     environment:
       DOMAIN_NAME: ${DOMAIN_NAME}
     volumes:

@@ -1,7 +1,7 @@
 services:
   database:
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
   otel-lgtm:
     ports:
       # OTLP endpoints for services which are started from the IDE, outside of docker.
@@ -10,7 +10,7 @@ services:
 
   redis-state:
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
   
   gameServer0:
     environment:

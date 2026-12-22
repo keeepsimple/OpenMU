@@ -12,6 +12,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.AdminAuth;
@@ -173,7 +174,7 @@ public sealed class WebsiteApiTests : System.IDisposable
     {
         await this.UseWebsiteKeyAsync(WebsitePermissions.Login + "," + WebsitePermissions.Register).ConfigureAwait(false);
         using var registration = await this._http.PostAsJsonAsync("/api/website/accounts", new { loginName = "visitor", password = "secret1" }).ConfigureAwait(false);
-        for (var i = 0; i < WebsiteLoginThrottle.MaximumFailures; i++)
+        for (var i = 0; i < LoginThrottle.MaximumFailures; i++)
         {
             using var failed = await this._http.PostAsJsonAsync("/api/website/login", new { loginName = "visitor", password = "wrong1" }).ConfigureAwait(false);
             Assert.That(failed.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
@@ -182,7 +183,7 @@ public sealed class WebsiteApiTests : System.IDisposable
         using var locked = await this._http.PostAsJsonAsync("/api/website/login", new { loginName = "visitor", password = "secret1" }).ConfigureAwait(false);
 
         Assert.That(locked.StatusCode, Is.EqualTo(HttpStatusCode.TooManyRequests));
-        Assert.That(locked.Headers.RetryAfter?.Delta, Is.GreaterThan(TimeSpan.Zero).And.LessThanOrEqualTo(WebsiteLoginThrottle.Window));
+        Assert.That(locked.Headers.RetryAfter?.Delta, Is.GreaterThan(TimeSpan.Zero).And.LessThanOrEqualTo(LoginThrottle.Window));
     }
 
     private static IEnumerable<string> GetPropertyNames(JsonElement element)
@@ -268,7 +269,7 @@ public sealed class WebsiteApiTests : System.IDisposable
     {
         await this.UseWebsiteKeyAsync(string.Join(',', WebsitePermissions.Register, WebsitePermissions.ChangePassword)).ConfigureAwait(false);
         using var registration = await this._http.PostAsJsonAsync("/api/website/accounts", new { loginName = "visitor", password = "secret1" }).ConfigureAwait(false);
-        for (var i = 0; i < WebsiteLoginThrottle.MaximumFailures; i++)
+        for (var i = 0; i < LoginThrottle.MaximumFailures; i++)
         {
             using var wrong = await this._http.PutAsJsonAsync("/api/website/accounts/visitor/password", new { currentPassword = "wrong1", newPassword = "changed1" }).ConfigureAwait(false);
             Assert.That(wrong.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
@@ -277,9 +278,9 @@ public sealed class WebsiteApiTests : System.IDisposable
         using var locked = await this._http.PutAsJsonAsync("/api/website/accounts/visitor/password", new { currentPassword = "secret1", newPassword = "changed1" }).ConfigureAwait(false);
 
         Assert.That(locked.StatusCode, Is.EqualTo(HttpStatusCode.TooManyRequests));
-        Assert.That(locked.Headers.RetryAfter?.Delta, Is.GreaterThan(TimeSpan.Zero).And.LessThanOrEqualTo(WebsiteLoginThrottle.Window));
+        Assert.That(locked.Headers.RetryAfter?.Delta, Is.GreaterThan(TimeSpan.Zero).And.LessThanOrEqualTo(LoginThrottle.Window));
         var audit = (await this._audit.ReadAsync(0, 100).ConfigureAwait(false)).Items.Where(e => e.Operation == WebsitePermissions.ChangePassword).ToList();
-        Assert.That(audit, Has.Count.EqualTo(WebsiteLoginThrottle.MaximumFailures));
+        Assert.That(audit, Has.Count.EqualTo(LoginThrottle.MaximumFailures));
     }
 
     /// <summary>The password of an online account can't be changed, because the game server would save the old one.</summary>

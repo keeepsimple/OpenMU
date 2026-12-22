@@ -14,6 +14,11 @@ using MUnique.OpenMU.Interfaces;
 /// </summary>
 public class LoginAction
 {
+    /// <summary>
+    /// Shared by all game servers of the process, so that switching the server doesn't give new attempts.
+    /// </summary>
+    private static readonly LoginThrottle Throttle = new();
+
     private static int _templateCounter;
 
     /// <summary>
@@ -153,9 +158,25 @@ public class LoginAction
 
     private async ValueTask<AccountState?> AuthenticateAsync(Player player, string username, string password)
     {
+        // The address is part of the key, so that nobody can lock out the owner of an account from elsewhere.
+        var throttleKey = player is IHasIpAddress { IpAddress: { } ipAddress } ? $"{ipAddress}|{username}" : null;
+        if (throttleKey is not null && !Throttle.TryBeginAttempt(throttleKey, DateTime.UtcNow))
+        {
+            player.Logger.LogInformation("Login refused after too many failed logins, username: [{Username}].", username);
+            await player.InvokeViewPlugInAsync<IShowLoginResultPlugIn>(p => p.ShowLoginResultAsync(LoginResult.TemporaryBlocked)).ConfigureAwait(false);
+            return null;
+        }
+
+        var isChecked = false;
         try
         {
             var state = await player.PersistenceContext.AuthenticateAsync(username, password).ConfigureAwait(false);
+            isChecked = true;
+            if (throttleKey is not null && Throttle.CompleteAttempt(throttleKey, state is not null, DateTime.UtcNow))
+            {
+                player.Logger.LogWarning("Logins to [{Username}] from {IpAddress} are locked out for {Window} after {Failures} failed logins.", username, ((IHasIpAddress)player).IpAddress, LoginThrottle.Window, LoginThrottle.MaximumFailures);
+            }
+
             if (state is null)
             {
                 player.Logger.LogInformation("Account not found or invalid password, username: [{Username}].", username);
@@ -166,6 +187,11 @@ public class LoginAction
         }
         catch (Exception ex)
         {
+            if (throttleKey is not null && !isChecked)
+            {
+                Throttle.CancelAttempt(throttleKey);
+            }
+
             player.Logger.LogError(ex, "Login Failed.");
             await player.InvokeViewPlugInAsync<IShowLoginResultPlugIn>(p => p.ShowLoginResultAsync(LoginResult.ConnectionError)).ConfigureAwait(false);
             return null;

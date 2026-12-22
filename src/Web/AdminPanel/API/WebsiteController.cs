@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.Web.AdminPanel.Auth;
 using MUnique.OpenMU.Web.AdminPanel.Operations;
 using MUnique.OpenMU.Web.AdminPanel.Operations.Website;
@@ -28,7 +29,7 @@ using MUnique.OpenMU.Web.AdminPanel.Services;
 [ApiController]
 [Route("api/website")]
 [Authorize(Policy = AdminPolicies.ApiKeyWebManager)]
-public sealed class WebsiteController(WebsiteOperations operations, WebsiteLoginThrottle loginThrottle) : ControllerBase
+public sealed class WebsiteController(WebsiteOperations operations, LoginThrottle loginThrottle) : ControllerBase
 {
     /// <summary>
     /// Gets the state of the game servers and the number of players.

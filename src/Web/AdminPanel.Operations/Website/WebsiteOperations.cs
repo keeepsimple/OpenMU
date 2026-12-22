@@ -48,7 +48,7 @@ public sealed class WebsiteOperations(
     WebsiteRankingCache rankingCache,
     MiniGameReadOperations miniGames,
     ILoginServer loginServer,
-    WebsiteLoginThrottle loginThrottle,
+    LoginThrottle loginThrottle,
     CashShopCoinService coins,
     ILogger<WebsiteOperations> logger,
     AdminOperationExecutor executor)
@@ -294,7 +294,7 @@ public sealed class WebsiteOperations(
     /// <returns>The result, with the account and its characters if the login succeeded.</returns>
     /// <remarks>
     /// A wrong login name and a wrong password give the same answer. After too many failed logins, the account is
-    /// locked out for the website for a while, see <see cref="WebsiteLoginThrottle"/>; the game itself is not affected.
+    /// locked out for the website for a while, see <see cref="LoginThrottle"/>; the game itself is not affected.
     /// The website keeps the login in its own session: this server doesn't issue a token, and the website must not store the password.
     /// </remarks>
     [AdminOperation("WebManager")]
@@ -331,7 +331,7 @@ public sealed class WebsiteOperations(
         var succeeded = state is not null && account is { IsTemplate: false };
         if (loginThrottle.CompleteAttempt(loginName, succeeded, DateTime.UtcNow))
         {
-            logger.LogWarning("The website login of account {LoginName} is locked out after {Failures} failed logins through API key {ApiKey}.", loginName, WebsiteLoginThrottle.MaximumFailures, actor.Name);
+            logger.LogWarning("The website login of account {LoginName} is locked out after {Failures} failed logins through API key {ApiKey}.", loginName, LoginThrottle.MaximumFailures, actor.Name);
         }
 
         if (!succeeded)
@@ -367,7 +367,7 @@ public sealed class WebsiteOperations(
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The result of the change.</returns>
     /// <remarks>
-    /// A wrong current password counts as a failed login of the <see cref="WebsiteLoginThrottle"/>. The change is audited with the name of the key,
+    /// A wrong current password counts as a failed login of the <see cref="LoginThrottle"/>. The change is audited with the name of the key,
     /// once the current password is checked; an invalid request or a locked out account isn't audited.
     /// The account has to be offline and none of its characters may be offline leveling, because the game server
     /// would overwrite the new password when it saves the account later. If a game server can't tell whether a character

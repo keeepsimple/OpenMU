@@ -146,6 +146,35 @@ public class LoginReservationTests
     }
 
     /// <summary>
+    /// After too many failed logins, the address can't try further passwords of the account, not even the right one.
+    /// Another address isn't affected, so that nobody can lock out the owner of an account.
+    /// </summary>
+    [Test]
+    public async ValueTask LocksOutTheAddressAfterTooManyFailedLoginsAsync()
+    {
+        this.SetupReservation(true);
+        this._playerContext
+            .Setup(c => c.AuthenticateAsync(LoginName, "wrong", It.IsAny<CancellationToken>()))
+            .ReturnsAsync((AccountState?)null);
+        var attacker = new RemoteLoginTestPlayer(this.CreateGameServer(), "192.0.2.1");
+        await attacker.PlayerState.TryAdvanceToAsync(PlayerState.LoginScreen).ConfigureAwait(false);
+        var owner = new RemoteLoginTestPlayer(this.CreateGameServer(), "192.0.2.2");
+        await owner.PlayerState.TryAdvanceToAsync(PlayerState.LoginScreen).ConfigureAwait(false);
+
+        for (var i = 0; i < LoginThrottle.MaximumFailures; i++)
+        {
+            await new LoginAction().LoginAsync(attacker, LoginName, "wrong").ConfigureAwait(false);
+        }
+
+        await new LoginAction().LoginAsync(attacker, LoginName, "pw").ConfigureAwait(false);
+        this.VerifyLoginResult(attacker, LoginResult.TemporaryBlocked);
+        Assert.That(attacker.Account, Is.Not.SameAs(this._account));
+
+        await new LoginAction().LoginAsync(owner, LoginName, "pw").ConfigureAwait(false);
+        this.VerifyLoginResult(owner, LoginResult.Ok);
+    }
+
+    /// <summary>
     /// A session which gave up its account doesn't save anymore.
     /// </summary>
     private void SetupReservation(bool result)
@@ -164,10 +193,20 @@ public class LoginReservationTests
 
     private async ValueTask<Player> CreatePlayerAtLoginScreenAsync()
     {
-        var gameServer = LoginTestSetup.CreateGameServerContext(LoginTestSetup.CreatePersistence(this._playerContext.Object), this._loginServer.Object, this._eventPublisher.Object);
-        this._contexts.Add(gameServer);
-        var player = new LoginTestPlayer(gameServer);
+        var player = new LoginTestPlayer(this.CreateGameServer());
         await player.PlayerState.TryAdvanceToAsync(PlayerState.LoginScreen).ConfigureAwait(false);
         return player;
+    }
+
+    private GameServerContext CreateGameServer()
+    {
+        var gameServer = LoginTestSetup.CreateGameServerContext(LoginTestSetup.CreatePersistence(this._playerContext.Object), this._loginServer.Object, this._eventPublisher.Object);
+        this._contexts.Add(gameServer);
+        return gameServer;
+    }
+
+    private sealed class RemoteLoginTestPlayer(IGameContext gameContext, string ipAddress) : LoginTestPlayer(gameContext), IHasIpAddress
+    {
+        public string? IpAddress => ipAddress;
     }
 }

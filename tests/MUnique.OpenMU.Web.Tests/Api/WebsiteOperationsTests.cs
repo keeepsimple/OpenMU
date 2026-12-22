@@ -10,6 +10,7 @@ using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.AdminAuth;
@@ -306,7 +307,7 @@ public class WebsiteOperationsTests
         Assert.That(success.Account.IsOnline, Is.False);
         Assert.That((await operations.LoginAsync("nobody", "right1", CancellationToken.None).ConfigureAwait(false)).Status, Is.EqualTo(WebsiteLoginStatus.Failed));
 
-        for (var i = 0; i < WebsiteLoginThrottle.MaximumFailures; i++)
+        for (var i = 0; i < LoginThrottle.MaximumFailures; i++)
         {
             Assert.That((await operations.LoginAsync("player", "wrong1", CancellationToken.None).ConfigureAwait(false)).Status, Is.EqualTo(WebsiteLoginStatus.Failed));
         }
@@ -409,19 +410,19 @@ public class WebsiteOperationsTests
     [Test]
     public void LoginThrottleLocksOutForWindowFromLockout()
     {
-        var throttle = new WebsiteLoginThrottle();
+        var throttle = new LoginThrottle();
         var start = new DateTime(2026, 11, 18, 12, 0, 0, DateTimeKind.Utc);
         var lockoutStart = start.AddMinutes(14);
-        for (var i = 0; i < WebsiteLoginThrottle.MaximumFailures; i++)
+        for (var i = 0; i < LoginThrottle.MaximumFailures; i++)
         {
-            var time = i == WebsiteLoginThrottle.MaximumFailures - 1 ? lockoutStart : start.AddMinutes(i);
+            var time = i == LoginThrottle.MaximumFailures - 1 ? lockoutStart : start.AddMinutes(i);
             Assert.That(throttle.TryBeginAttempt("Player", time), Is.True);
-            Assert.That(throttle.CompleteAttempt("Player", false, time), Is.EqualTo(i == WebsiteLoginThrottle.MaximumFailures - 1));
+            Assert.That(throttle.CompleteAttempt("Player", false, time), Is.EqualTo(i == LoginThrottle.MaximumFailures - 1));
         }
 
         Assert.That(throttle.TryBeginAttempt("player", start.AddMinutes(20)), Is.False, "Login names are compared case insensitive.");
         Assert.That(throttle.GetRetryAfter("player", start.AddMinutes(20)), Is.EqualTo(TimeSpan.FromMinutes(9)));
-        Assert.That(throttle.TryBeginAttempt("player", lockoutStart + WebsiteLoginThrottle.Window), Is.True);
+        Assert.That(throttle.TryBeginAttempt("player", lockoutStart + LoginThrottle.Window), Is.True);
 
         Assert.That(throttle.TryBeginAttempt("other", start), Is.True);
         throttle.CompleteAttempt("other", false, start);
@@ -436,15 +437,15 @@ public class WebsiteOperationsTests
     [Test]
     public void LoginThrottleCountsRunningAttempts()
     {
-        var throttle = new WebsiteLoginThrottle();
+        var throttle = new LoginThrottle();
         var now = new DateTime(2026, 11, 18, 12, 0, 0, DateTimeKind.Utc);
-        for (var i = 0; i < WebsiteLoginThrottle.MaximumFailures; i++)
+        for (var i = 0; i < LoginThrottle.MaximumFailures; i++)
         {
             Assert.That(throttle.TryBeginAttempt("player", now), Is.True);
         }
 
         Assert.That(throttle.TryBeginAttempt("player", now), Is.False);
-        Assert.That(throttle.GetRetryAfter("player", now), Is.EqualTo(WebsiteLoginThrottle.Window));
+        Assert.That(throttle.GetRetryAfter("player", now), Is.EqualTo(LoginThrottle.Window));
         throttle.CancelAttempt("player");
         Assert.That(throttle.TryBeginAttempt("player", now), Is.True);
     }
@@ -470,8 +471,8 @@ public class WebsiteOperationsTests
 
         var results = await Task.WhenAll(Enumerable.Range(0, requests).Select(_ => Task.Run(async () => (await operations.LoginAsync("player", "wrong1", CancellationToken.None).ConfigureAwait(false)).Status))).ConfigureAwait(false);
 
-        Assert.That(results.Count(status => status == WebsiteLoginStatus.Failed), Is.LessThanOrEqualTo(WebsiteLoginThrottle.MaximumFailures), "Each failed login is a checked password.");
-        Assert.That(results.Count(status => status == WebsiteLoginStatus.LockedOut), Is.GreaterThanOrEqualTo(requests - WebsiteLoginThrottle.MaximumFailures));
+        Assert.That(results.Count(status => status == WebsiteLoginStatus.Failed), Is.LessThanOrEqualTo(LoginThrottle.MaximumFailures), "Each failed login is a checked password.");
+        Assert.That(results.Count(status => status == WebsiteLoginStatus.LockedOut), Is.GreaterThanOrEqualTo(requests - LoginThrottle.MaximumFailures));
         Assert.That((await operations.LoginAsync("player", "right1", CancellationToken.None).ConfigureAwait(false)).Status, Is.EqualTo(WebsiteLoginStatus.LockedOut));
     }
 
@@ -532,6 +533,6 @@ public class WebsiteOperationsTests
         var miniGames = new MiniGameReadOperations(persistence, configurations.Object);
         var loginServer = new Mock<ILoginServer>();
         loginServer.Setup(l => l.GetSnapshotAsync()).ReturnsAsync(new Dictionary<string, byte>());
-        return new WebsiteOperations(serverProvider.Object, persistence, configurations.Object, accounts, rankingCache, miniGames, loginServer.Object, new WebsiteLoginThrottle(), new CashShopCoinService(persistence, configurations.Object), NullLogger<WebsiteOperations>.Instance, executor);
+        return new WebsiteOperations(serverProvider.Object, persistence, configurations.Object, accounts, rankingCache, miniGames, loginServer.Object, new LoginThrottle(), new CashShopCoinService(persistence, configurations.Object), NullLogger<WebsiteOperations>.Instance, executor);
     }
 }

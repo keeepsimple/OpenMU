@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Web.AdminPanel.Operations;
 using System.IO;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.Persistence.AdminAuth;
 using MUnique.OpenMU.Web.AdminPanel.Operations.ItemExchange;
 using MUnique.OpenMU.Web.AdminPanel.Operations.Website;
@@ -52,7 +53,7 @@ public static class AdminOperationsExtensions
         services.AddScoped<CashShopOperations>();
         services.AddScoped<WebsiteOperations>();
         services.AddSingleton<WebsiteRankingCache>();
-        services.AddSingleton<WebsiteLoginThrottle>();
+        services.AddSingleton<LoginThrottle>();
         services.AddScoped<CastleSiegeOperations>();
         services.AddScoped<LogOperations>();
         services.AddScoped<AuditReadOperations>();

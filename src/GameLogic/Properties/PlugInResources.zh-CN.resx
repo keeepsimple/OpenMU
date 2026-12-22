@@ -607,12 +607,6 @@
   <data name="HideChatCommandPlugIn_Description" xml:space="preserve">
     <value>处理 /hide，使其他玩家看不到自己。</value>
   </data>
-  <data name="ItemChatCommandPlugIn_Name" xml:space="preserve">
-    <value>生成物品命令</value>
-  </data>
-  <data name="ItemChatCommandPlugIn_Description" xml:space="preserve">
-    <value>处理 /item &lt;group&gt; &lt;number&gt; &lt;lvl?&gt; &lt;exc?&gt; &lt;sk?&gt; &lt;lu?&gt; &lt;opt?&gt; &lt;anc?&gt; &lt;ancBonuslvl?&gt;，在角色旁生成指定物品。</value>
-  </data>
   <data name="KillAllMonstersChatCommandPlugIn_Name" xml:space="preserve">
     <value>清除地图怪物命令</value>
   </data>

@@ -651,12 +651,6 @@
   <data name="HideChatCommandPlugIn_Description" xml:space="preserve">
     <value>Handles the chat command '/hide'. Hides the own player from others.</value>
   </data>
-  <data name="ItemChatCommandPlugIn_Name" xml:space="preserve">
-    <value>Item chat command</value>
-  </data>
-  <data name="ItemChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Handles the chat command '/item &lt;group&gt; &lt;number&gt; &lt;lvl?&gt; &lt;exc?&gt; &lt;sk?&gt; &lt;lu?&gt; &lt;opt?&gt; &lt;anc?&gt; &lt;ancBonuslvl?&gt;'. Drops a specific item next to the character.</value>
-  </data>
   <data name="KillAllMonstersChatCommandPlugIn_Name" xml:space="preserve">
     <value>Kill all monsters chat command</value>
   </data>

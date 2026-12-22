@@ -57,49 +57,29 @@ public class ChatCommandTypeExtensionsTest
     [Test]
     public void CommandInfoDescribesParameters()
     {
-        var info = ChatCommandTypeExtensions.TryCreateChatCommandInfo(typeof(ItemChatCommandPlugIn), CultureInfo.InvariantCulture);
+        var info = ChatCommandTypeExtensions.TryCreateChatCommandInfo(typeof(CreateMonsterChatCommand), CultureInfo.InvariantCulture);
 
         Assert.That(info, Is.Not.Null);
-        Assert.That(info!.Command, Is.EqualTo("/item"));
+        Assert.That(info!.Command, Is.EqualTo("/createmonster"));
         Assert.That(info.MinimumCharacterStatus, Is.EqualTo(CharacterStatus.GameMaster));
 
-        var group = info.Parameters.FirstOrDefault(parameter => parameter.Name == nameof(ItemChatCommandArgs.Group));
-        Assert.That(group, Is.Not.Null);
-        Assert.That(group!.ShortName, Is.EqualTo("group"));
-        Assert.That(group.IsRequired, Is.True);
+        var number = info.Parameters.FirstOrDefault(parameter => parameter.Name == nameof(CreateMonsterChatCommandArgs.MonsterNumber));
+        Assert.That(number, Is.Not.Null);
+        Assert.That(number!.ShortName, Is.EqualTo("number"));
+        Assert.That(number.IsRequired, Is.True);
+        Assert.That(number.ValueReference, Is.EqualTo(ChatCommandValueReference.MonsterNumber));
+        Assert.That(number.ValueReferenceGroupWith, Is.Null);
 
-        var level = info.Parameters.FirstOrDefault(parameter => parameter.Name == nameof(ItemChatCommandArgs.Level));
+        var intelligent = info.Parameters.FirstOrDefault(parameter => parameter.Name == nameof(CreateMonsterChatCommandArgs.IsIntelligent));
+        Assert.That(intelligent, Is.Not.Null);
+        Assert.That(intelligent!.ShortName, Is.EqualTo("intelligence"));
+        Assert.That(intelligent.IsRequired, Is.False);
+        Assert.That(intelligent.ValidValues, Is.EquivalentTo(new[] { "0", "1" }));
+
+        var pkInfo = ChatCommandTypeExtensions.TryCreateChatCommandInfo(typeof(PkChatCommandPlugIn), CultureInfo.InvariantCulture);
+        var level = pkInfo!.Parameters.FirstOrDefault(parameter => parameter.Name == nameof(PkChatCommandArgs.Level));
         Assert.That(level, Is.Not.Null);
-        Assert.That(level!.ShortName, Is.EqualTo("lvl"));
-        Assert.That(level.IsRequired, Is.False);
-
-        var ancient = info.Parameters.FirstOrDefault(parameter => parameter.Name == nameof(ItemChatCommandArgs.Ancient));
-        Assert.That(ancient, Is.Not.Null);
-        Assert.That(ancient!.ValidValues, Is.EquivalentTo(new[] { "0", "1", "2" }));
-
-        var skill = info.Parameters.FirstOrDefault(parameter => parameter.Name == nameof(ItemChatCommandArgs.Skill));
-        Assert.That(skill, Is.Not.Null);
-        Assert.That(skill!.ValidValues, Is.EquivalentTo(new[] { "0", "1" }));
-    }
-
-    /// <summary>
-    /// Tests that the item group and number are described as a composite item reference,
-    /// so that a user interface can offer one item picker for both of them.
-    /// </summary>
-    [Test]
-    public void CommandInfoDescribesItemReference()
-    {
-        var info = ChatCommandTypeExtensions.TryCreateChatCommandInfo(typeof(ItemChatCommandPlugIn), CultureInfo.InvariantCulture);
-
-        var group = info!.Parameters.Single(parameter => parameter.Name == nameof(ItemChatCommandArgs.Group));
-        var number = info.Parameters.Single(parameter => parameter.Name == nameof(ItemChatCommandArgs.Number));
-        var level = info.Parameters.Single(parameter => parameter.Name == nameof(ItemChatCommandArgs.Level));
-
-        Assert.That(group.ValueReference, Is.EqualTo(ChatCommandValueReference.ItemGroup));
-        Assert.That(number.ValueReference, Is.EqualTo(ChatCommandValueReference.ItemNumber));
-        Assert.That(number.ValueReferenceGroupWith, Is.EqualTo(nameof(ItemChatCommandArgs.Group)));
-        Assert.That(level.ValueReference, Is.EqualTo(ChatCommandValueReference.None));
-        Assert.That(level.ValueReferenceGroupWith, Is.Null);
+        Assert.That(level!.ValidValues, Is.EquivalentTo(new[] { "1", "2", "3" }));
     }
 
     /// <summary>
@@ -125,7 +105,6 @@ public class ChatCommandTypeExtensionsTest
     public void UsageShowsReferencesAndRanges()
     {
         Assert.That(CommandExtensions.CreateUsage(typeof(CreateMonsterChatCommandArgs), "/createmonster"), Does.StartWith("/createmonster {MonsterNumber} {IsIntelligent:0|1}"));
-        Assert.That(CommandExtensions.CreateUsage(typeof(ItemChatCommandArgs), "/item"), Does.StartWith("/item {Group:ItemGroup} {Number:ItemNumber} {Level:Byte}"));
         Assert.That(CommandExtensions.CreateUsage(typeof(RangeTestArguments), "/test"), Does.StartWith("/test {Plain:Byte} {Narrowed:1-5} {Clamped:UInt16}"));
     }
 
@@ -136,13 +115,13 @@ public class ChatCommandTypeExtensionsTest
     [Test]
     public void CommandInfoResolvesTextOfRequestedLanguage()
     {
-        var info = ChatCommandTypeExtensions.TryCreateChatCommandInfo(typeof(ItemChatCommandPlugIn), CultureInfo.InvariantCulture);
+        var info = ChatCommandTypeExtensions.TryCreateChatCommandInfo(typeof(CreateMonsterChatCommand), CultureInfo.InvariantCulture);
 
         Assert.That(info, Is.Not.Null);
         Assert.That(info!.Name, Is.Not.Empty);
-        Assert.That(info.Name, Does.Not.Contain("ItemChatCommandPlugIn_"));
+        Assert.That(info.Name, Does.Not.Contain("CreateMonsterChatCommand_"));
         Assert.That(info.Description, Is.Not.Empty);
-        Assert.That(info.Description, Does.Not.Contain("ItemChatCommandPlugIn_"));
+        Assert.That(info.Description, Does.Not.Contain("CreateMonsterChatCommand_"));
     }
 
     /// <summary>

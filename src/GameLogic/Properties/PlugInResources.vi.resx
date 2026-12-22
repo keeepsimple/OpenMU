@@ -642,12 +642,6 @@
   <data name="HideChatCommandPlugIn_Description" xml:space="preserve">
     <value>Xử lý lệnh chat '/hide'. Ẩn chính mình khỏi người khác.</value>
   </data>
-  <data name="ItemChatCommandPlugIn_Name" xml:space="preserve">
-    <value>Lệnh chat vật phẩm</value>
-  </data>
-  <data name="ItemChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Xử lý lệnh chat '/item &lt;group&gt; &lt;number&gt; &lt;lvl?&gt; &lt;exc?&gt; &lt;sk?&gt; &lt;lu?&gt; &lt;opt?&gt; &lt;anc?&gt; &lt;ancBonuslvl?&gt;'. Thả một vật phẩm cụ thể bên cạnh nhân vật.</value>
-  </data>
   <data name="KillAllMonstersChatCommandPlugIn_Name" xml:space="preserve">
     <value>Lệnh chat hạ mọi quái vật</value>
   </data>

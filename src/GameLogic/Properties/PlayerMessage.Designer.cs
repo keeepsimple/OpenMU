@@ -1328,15 +1328,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to [{0}] {1} created.
-        /// </summary>
-        public static string ItemCreatedResult {
-            get {
-                return ResourceManager.GetString("ItemCreatedResult", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to This item doesn&apos;t belong to you..
         /// </summary>
         public static string ItemDoesNotBelongToYou {
@@ -1355,15 +1346,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} {1} does not exist..
-        /// </summary>
-        public static string ItemGroupNumberNotExists {
-            get {
-                return ResourceManager.GetString("ItemGroupNumberNotExists", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to {0} has expired..
         /// </summary>
         public static string ItemHasExpired {
@@ -1378,15 +1360,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string ItemIsBoundToInventoryOfCharacter {
             get {
                 return ResourceManager.GetString("ItemIsBoundToInventoryOfCharacter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Level cannot be greater than {0}..
-        /// </summary>
-        public static string ItemLevelExceeded {
-            get {
-                return ResourceManager.GetString("ItemLevelExceeded", resourceCulture);
             }
         }
         

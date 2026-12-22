@@ -4975,24 +4975,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Handles the chat command &apos;/item &lt;group&gt; &lt;number&gt; &lt;lvl?&gt; &lt;exc?&gt; &lt;sk?&gt; &lt;lu?&gt; &lt;opt?&gt; &lt;anc?&gt; &lt;ancBonuslvl?&gt;&apos;. Drops a specific item next to the character..
-        /// </summary>
-        public static string ItemChatCommandPlugIn_Description {
-            get {
-                return ResourceManager.GetString("ItemChatCommandPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Item chat command.
-        /// </summary>
-        public static string ItemChatCommandPlugIn_Name {
-            get {
-                return ResourceManager.GetString("ItemChatCommandPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Tells the players when one of their time-limited items expired, e.g. a pet rented in the cash shop, removes its effect and shows it as expired in the client. An expired item stays in the inventory..
         /// </summary>
         public static string ItemExpirationPlugIn_Description {

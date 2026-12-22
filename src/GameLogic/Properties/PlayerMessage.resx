@@ -312,15 +312,6 @@
   <data name="MovedPlayerResult" xml:space="preserve">
     <value>[{0}] {1} has been moved to {2} at {3}, {4}</value>
   </data>
-  <data name="ItemCreatedResult" xml:space="preserve">
-    <value>[{0}] {1} created</value>
-  </data>
-  <data name="ItemGroupNumberNotExists" xml:space="preserve">
-    <value>{0} {1} does not exist.</value>
-  </data>
-  <data name="ItemLevelExceeded" xml:space="preserve">
-    <value>Level cannot be greater than {0}.</value>
-  </data>
   <data name="MonsterNotFoundById" xml:space="preserve">
     <value>Monster with id {0} not found.</value>
   </data>

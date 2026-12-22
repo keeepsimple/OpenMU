@@ -657,12 +657,6 @@
   <data name="HideChatCommandPlugIn_Description" xml:space="preserve">
     <value>Verarbeitet den Chatbefehl '/hide'. Versteckt den eigenen Spieler vor anderen.</value>
   </data>
-  <data name="ItemChatCommandPlugIn_Name" xml:space="preserve">
-    <value>Chatbefehl Gegenstand</value>
-  </data>
-  <data name="ItemChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Verarbeitet den Chatbefehl '/item &lt;group&gt; &lt;number&gt; &lt;lvl?&gt; &lt;exc?&gt; &lt;sk?&gt; &lt;lu?&gt; &lt;opt?&gt; &lt;anc?&gt; &lt;ancBonuslvl?&gt;'. Lässt einen bestimmten Gegenstand neben dem Charakter fallen.</value>
-  </data>
   <data name="KillAllMonstersChatCommandPlugIn_Name" xml:space="preserve">
     <value>Chatbefehl Alle Monster töten</value>
   </data>

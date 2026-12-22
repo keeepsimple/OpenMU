@@ -624,7 +624,7 @@ public class WorldBossRaidPlugInTest
         }
     }
 
-    private static (GameContext GameContext, WorldBossRaidPlugIn PlugIn) CreateRaidContext()
+    internal static (GameContext GameContext, WorldBossRaidPlugIn PlugIn) CreateRaidContext()
     {
         var gameContext = (GameContext)GameContextTestHelper.CreateGameContext(
             [new PlugInConfiguration { TypeId = typeof(WorldBossRaidPlugIn).GUID, IsActive = true }],
@@ -634,7 +634,7 @@ public class WorldBossRaidPlugInTest
         return (gameContext, plugIn);
     }
 
-    private static void AddBossMonsterDefinition(IGameContext gameContext, short monsterNumber, float baseMaxHealth)
+    internal static void AddBossMonsterDefinition(IGameContext gameContext, short monsterNumber, float baseMaxHealth)
     {
         var definition = new BasicMonsterDefinition
         {
@@ -691,7 +691,7 @@ public class WorldBossRaidPlugInTest
         return bot;
     }
 
-    private static async ValueTask<Player> CreateEnteredPlayerAsync(
+    internal static async ValueTask<Player> CreateEnteredPlayerAsync(
         GameContext gameContext,
         string name,
         int level,

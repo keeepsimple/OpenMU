@@ -9139,6 +9139,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         /// <summary>Gets the localized WorldBossDefinition_SpawnWeight_Name text.</summary>
         public static string WorldBossDefinition_SpawnWeight_Name => ResourceManager.GetString("WorldBossDefinition_SpawnWeight_Name", resourceCulture)!;
 
+        /// <summary>Gets the localized WorldBossItemReward_ItemGroup_Name text.</summary>
+        public static string WorldBossItemReward_ItemGroup_Name => ResourceManager.GetString("WorldBossItemReward_ItemGroup_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossItemReward_ItemNumber_Name text.</summary>
+        public static string WorldBossItemReward_ItemNumber_Name => ResourceManager.GetString("WorldBossItemReward_ItemNumber_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossItemReward_ItemLevel_Name text.</summary>
+        public static string WorldBossItemReward_ItemLevel_Name => ResourceManager.GetString("WorldBossItemReward_ItemLevel_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossItemReward_Chance_Name text.</summary>
+        public static string WorldBossItemReward_Chance_Name => ResourceManager.GetString("WorldBossItemReward_Chance_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossItemReward_MaximumRank_Name text.</summary>
+        public static string WorldBossItemReward_MaximumRank_Name => ResourceManager.GetString("WorldBossItemReward_MaximumRank_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized WorldBossDefinition_ItemRewards_Name text.</summary>
+        public static string WorldBossDefinition_ItemRewards_Name => ResourceManager.GetString("WorldBossDefinition_ItemRewards_Name", resourceCulture)!;
+
         /// <summary>Gets the localized WorldBossChatCommandPlugIn_Name text.</summary>
         public static string WorldBossChatCommandPlugIn_Name => ResourceManager.GetString("WorldBossChatCommandPlugIn_Name", resourceCulture)!;
 

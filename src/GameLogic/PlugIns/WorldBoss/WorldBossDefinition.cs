@@ -60,4 +60,10 @@ public class WorldBossDefinition
     /// </summary>
     [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossDefinition_SpawnWeight_Name), Order = 107)]
     public int SpawnWeight { get; set; } = 100;
+
+    /// <summary>
+    /// Gets or sets the items which top-ranked players may receive after a raid against this boss.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossDefinition_ItemRewards_Name), Order = 108)]
+    public IList<WorldBossItemReward> ItemRewards { get; set; } = [];
 }

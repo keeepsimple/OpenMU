@@ -2381,6 +2381,24 @@
   <data name="WorldBossDefinition_SpawnWeight_Name" xml:space="preserve">
     <value>Spawn weight (lower = rarer)</value>
   </data>
+  <data name="WorldBossItemReward_ItemGroup_Name" xml:space="preserve">
+    <value>Item group</value>
+  </data>
+  <data name="WorldBossItemReward_ItemNumber_Name" xml:space="preserve">
+    <value>Item number</value>
+  </data>
+  <data name="WorldBossItemReward_ItemLevel_Name" xml:space="preserve">
+    <value>Item level</value>
+  </data>
+  <data name="WorldBossItemReward_Chance_Name" xml:space="preserve">
+    <value>Chance (0-1)</value>
+  </data>
+  <data name="WorldBossItemReward_MaximumRank_Name" xml:space="preserve">
+    <value>Maximum rank eligible (1 = top damage dealer only)</value>
+  </data>
+  <data name="WorldBossDefinition_ItemRewards_Name" xml:space="preserve">
+    <value>Item rewards</value>
+  </data>
   <data name="WorldBossChatCommandPlugIn_Name" xml:space="preserve">
     <value>World Boss chat command</value>
   </data>

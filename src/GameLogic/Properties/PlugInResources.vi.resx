@@ -2369,6 +2369,24 @@
   <data name="WorldBossDefinition_MinimumLevel_Name" xml:space="preserve">
     <value>Cấp tối thiểu</value>
   </data>
+  <data name="WorldBossItemReward_ItemGroup_Name" xml:space="preserve">
+    <value>Nhóm vật phẩm</value>
+  </data>
+  <data name="WorldBossItemReward_ItemNumber_Name" xml:space="preserve">
+    <value>Số hiệu vật phẩm</value>
+  </data>
+  <data name="WorldBossItemReward_ItemLevel_Name" xml:space="preserve">
+    <value>Cấp vật phẩm</value>
+  </data>
+  <data name="WorldBossItemReward_Chance_Name" xml:space="preserve">
+    <value>Tỷ lệ (0-1)</value>
+  </data>
+  <data name="WorldBossItemReward_MaximumRank_Name" xml:space="preserve">
+    <value>Hạng tối đa được nhận (1 = chỉ người gây sát thương cao nhất)</value>
+  </data>
+  <data name="WorldBossDefinition_ItemRewards_Name" xml:space="preserve">
+    <value>Phần thưởng vật phẩm</value>
+  </data>
   <data name="WorldBossChatCommandPlugIn_Name" xml:space="preserve">
     <value>Lệnh chat World Boss</value>
   </data>

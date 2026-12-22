@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
 
+using MUnique.OpenMU.GameLogic.CustomItems;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 
 /// <summary>
@@ -119,6 +120,16 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             HealthMultiplier = 10.0f,
             MinimumLevel = 200,
             SpawnWeight = 5,
+            ItemRewards =
+            [
+                new() { ItemGroup = 7, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
+                new() { ItemGroup = 8, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
+                new() { ItemGroup = 9, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
+                new() { ItemGroup = 10, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
+                new() { ItemGroup = 11, ItemNumber = CustomItemNumbers.ArmorNumber, Chance = 0.06, MaximumRank = 3 },
+                new() { ItemGroup = 12, ItemNumber = CustomItemNumbers.WingNumber, Chance = 0.02, MaximumRank = 1 },
+                new() { ItemGroup = 13, ItemNumber = CustomItemNumbers.PetNumber, Chance = 0.02, MaximumRank = 1 },
+            ],
         },
     ];
 

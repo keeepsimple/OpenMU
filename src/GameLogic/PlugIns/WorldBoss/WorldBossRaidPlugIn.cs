@@ -10,6 +10,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Bots;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
+using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.PlugIns;
@@ -29,6 +30,11 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
     IPlayerStateChangedPlugIn,
     IDisabledByDefault
 {
+    /// <summary>
+    /// Gets or sets the random roll in [0, 1) used for the item rewards. Replaceable for tests.
+    /// </summary>
+    internal Func<double> ItemRewardRoll { get; set; } = Rand.NextDouble;
+
     /// <summary>
     /// Gets the active world boss raid plugin of the specified game context.
     /// </summary>
@@ -209,6 +215,30 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
         }
 
         return lastEnabled;
+    }
+
+    /// <summary>
+    /// Rolls the item rewards of the boss for a player: every reward whose maximum rank covers
+    /// <paramref name="playerRank"/> is rolled once, in list order.
+    /// </summary>
+    /// <param name="boss">The boss.</param>
+    /// <param name="playerRank">The 1-based damage rank of the player; zero or less means no rewards.</param>
+    /// <param name="roll">Gets a random value in [0, 1).</param>
+    /// <returns>The rewards which the player won.</returns>
+    internal static IEnumerable<WorldBossItemReward> RollItemRewards(WorldBossDefinition boss, int playerRank, Func<double> roll)
+    {
+        if (playerRank <= 0)
+        {
+            yield break;
+        }
+
+        foreach (var reward in boss.ItemRewards)
+        {
+            if (playerRank <= reward.MaximumRank && roll() < reward.Chance)
+            {
+                yield return reward;
+            }
+        }
     }
 
     /// <inheritdoc />
@@ -589,6 +619,34 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
         }).ConfigureAwait(false);
     }
 
+    private static async ValueTask GiveItemRewardAsync(Player player, WorldBossItemReward reward)
+    {
+        var definition = player.GameContext.Configuration.Items
+            .FirstOrDefault(i => i.Group == reward.ItemGroup && i.Number == reward.ItemNumber);
+        if (definition is null)
+        {
+            player.Logger.LogWarning("World boss item reward {Group}/{Number} skipped: no such item definition.", reward.ItemGroup, reward.ItemNumber);
+            return;
+        }
+
+        var item = player.PersistenceContext.CreateNew<Item>();
+        item.Definition = definition;
+        item.Level = reward.ItemLevel;
+        item.Durability = item.GetMaximumDurabilityOfOnePiece();
+        if (await player.Inventory!.AddItemAsync(item).ConfigureAwait(false))
+        {
+            await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
+        }
+        else if (player.CurrentMap is { } map)
+        {
+            await map.AddAsync(new DroppedItem(item, player.Position, map, player, player.GetAsEnumerable())).ConfigureAwait(false);
+        }
+        else
+        {
+            player.Logger.LogWarning("World boss reward item {Item} of player {Player} is lost: the inventory is full and the player is on no map.", item, player);
+        }
+    }
+
     private async ValueTask RewardAndSendResultsAsync(
         WorldBossRaidGameServerState state,
         WorldBossDefinition boss,
@@ -636,6 +694,12 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
                 if (reward.Zen > 0 || reward.Experience > 0)
                 {
                     await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.WorldBossRaidRewardMessage), reward.Zen, reward.Experience).ConfigureAwait(false);
+                }
+
+                var rank = state.DamageTracker.GetRank(player, includeBots: false);
+                foreach (var itemReward in RollItemRewards(boss, rank, this.ItemRewardRoll))
+                {
+                    await GiveItemRewardAsync(player, itemReward).ConfigureAwait(false);
                 }
             }
             catch (Exception ex)

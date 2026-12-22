@@ -211,7 +211,7 @@ public sealed class InventoryPlacementService
     /// <returns><c>true</c> when the item can be equipped; otherwise, <c>false</c>.</returns>
     public bool CanEquipItem(Item item, byte slot, IEnumerable<Item> existingItems)
     {
-        return slot < InventoryConstants.EquippableSlotsCount
+        return InventoryConstants.IsEquippedSlot(slot)
             && item.Definition?.ItemSlot?.ItemSlots.Contains(slot) == true
             && existingItems.All(existing => ReferenceEquals(existing, item) || existing.ItemSlot != slot);
     }

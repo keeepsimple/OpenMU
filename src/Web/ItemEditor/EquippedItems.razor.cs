@@ -98,6 +98,10 @@ public partial class EquippedItems
         return false;
     }
 
+    private static string GetClassName(byte slot) => slot == InventoryConstants.EarringLeftSlot
+        ? "slot-earring1"
+        : slot == InventoryConstants.EarringRightSlot ? "slot-earring2" : ClassNames[slot];
+
     private ItemViewModel? GetViewItemOfSlot(byte slot)
     {
         return this.Value?.Items.FirstOrDefault(item => item.ItemSlot == slot)?.AsViewModel();

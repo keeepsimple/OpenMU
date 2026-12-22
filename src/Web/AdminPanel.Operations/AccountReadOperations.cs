@@ -100,7 +100,7 @@ public sealed class AccountReadOperations(
             inventory = character.Inventory?.Items.Take(AdminReadResult.MaximumRows).Select(i => new
             {
                 i.ItemSlot,
-                equipped = i.ItemSlot < InventoryConstants.EquippableSlotsCount,
+                equipped = InventoryConstants.IsEquippedSlot(i.ItemSlot),
                 name = i.Definition?.Name,
                 i.Level,
                 i.Durability,

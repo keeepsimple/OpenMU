@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Updates;
 
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.PlugIns.WorldBoss;
 using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix;
 using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Items;
 using MUnique.OpenMU.PlugIns;
@@ -40,6 +41,28 @@ public class AddEarringsUpdatePlugIn : UpdatePlugInBase
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
         new Earrings(context, gameConfiguration).Initialize();
+
+        if (WorldBossRaidConfigurationAccess.Get(gameConfiguration) is { } stored)
+        {
+            var changed = false;
+            foreach (var boss in stored.Configuration.Bosses)
+            {
+                var missing = WorldBossRaidConfigurationAccess.OfExistingItems(gameConfiguration, WorldBossRaidConfiguration.CreateEarringRewards(boss.BossMonsterNumber))
+                    .Where(r => !boss.ItemRewards.Any(e => e.ItemGroup == r.ItemGroup && e.ItemNumber == r.ItemNumber))
+                    .ToList();
+                if (missing.Count > 0)
+                {
+                    boss.ItemRewards = [.. boss.ItemRewards, .. missing];
+                    changed = true;
+                }
+            }
+
+            if (changed)
+            {
+                WorldBossRaidConfigurationAccess.Set(stored.PlugInConfiguration, stored.Configuration);
+            }
+        }
+
         return ValueTask.CompletedTask;
     }
 }

@@ -35,7 +35,7 @@ internal class WorldBossRaidDefaultsUpdateTest
         var result = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!;
         Assert.That(result.Timetable, Is.EqualTo(WorldBossRaidConfiguration.CreateDefault().Timetable));
         Assert.That(result.Bosses.ToDictionary(b => b.BossMonsterNumber, b => b.SpawnWeight), Is.EqualTo(new Dictionary<ushort, int> { [44] = 40, [49] = 25, [59] = 20, [459] = 10, [275] = 5 }));
-        Assert.That(result.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards, Has.Count.EqualTo(44));
+        Assert.That(result.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards, Has.Count.EqualTo(43));
     }
 
     /// <summary>
@@ -85,7 +85,7 @@ internal class WorldBossRaidDefaultsUpdateTest
     }
 
     /// <summary>
-    /// Tests that batch 2 rewards are appended to Kundun when he only has batch 1 rewards.
+    /// Tests that batch 2 rewards (without the earrings, which have their own update) are appended to Kundun when he only has batch 1 rewards.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
@@ -102,7 +102,7 @@ internal class WorldBossRaidDefaultsUpdateTest
 
         var rewards = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards;
         Assert.That(batch1, Has.Count.EqualTo(7));
-        Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(CustomItemNumbers.AllCustomItems));
+        Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(KundunItems.Where(k => !CustomItemNumbers.EarringNumbers.Contains(k))));
         Assert.That(rewards.Single(r => r is { ItemGroup: 8, ItemNumber: CustomItemNumbers.DarkWizardArmorNumber }), Has.Property(nameof(WorldBossItemReward.Chance)).EqualTo(0.06));
         Assert.That(rewards.Single(r => r is { ItemGroup: 12, ItemNumber: CustomItemNumbers.DarkWizardWingNumber }), Has.Property(nameof(WorldBossItemReward.MaximumRank)).EqualTo(1));
     }
@@ -164,7 +164,7 @@ internal class WorldBossRaidDefaultsUpdateTest
         await new UpdateWorldBossRaidDefaultsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
 
         var rewards = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!.Bosses.Single(b => b.BossMonsterNumber == WorldBossRaidConfiguration.KundunMonsterNumber).ItemRewards;
-        Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(CustomItemNumbers.AllCustomItems));
+        Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(KundunItems));
     }
 
     /// <summary>
@@ -212,6 +212,57 @@ internal class WorldBossRaidDefaultsUpdateTest
         Assert.That(result.Timetable, Is.EqualTo(config.Timetable));
         Assert.That(result.Bosses, Has.Count.EqualTo(5));
     }
+
+    /// <summary>
+    /// Tests that the earrings update adds the earring rewards of the specification to the stored configuration, exactly once.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task EarringsUpdateAddsRewardsOnceAsync()
+    {
+        var (context, configuration, plugInConfiguration) = await CreateAsync().ConfigureAwait(false);
+        using var _ = context;
+        var old = WorldBossRaidConfiguration.CreateDefault();
+        foreach (var boss in old.Bosses)
+        {
+            boss.ItemRewards = boss.ItemRewards.Where(r => !CustomItemNumbers.EarringNumbers.Contains((r.ItemGroup, r.ItemNumber))).ToList();
+        }
+
+        var oldCounts = old.Bosses.ToDictionary(b => b.BossMonsterNumber, b => b.ItemRewards.Count);
+        Store(plugInConfiguration, old);
+        var update = new AddEarringsUpdatePlugIn();
+
+        await update.ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+        await update.ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var bosses = WorldBossRaidConfigurationAccess.Get(configuration)!.Value.Configuration.Bosses;
+        short[] Earrings(ushort monster) => bosses.Single(b => b.BossMonsterNumber == monster).ItemRewards
+            .Where(r => CustomItemNumbers.EarringNumbers.Contains((r.ItemGroup, r.ItemNumber))).Select(r => r.ItemNumber).ToArray();
+        Assert.That(Earrings(44), Is.EqualTo(new short[] { 191 }));
+        Assert.That(Earrings(49), Is.EqualTo(new short[] { 191 }));
+        Assert.That(Earrings(59), Is.EqualTo(new short[] { 191 }));
+        Assert.That(Earrings(459), Is.EqualTo(new short[] { 192 }));
+        Assert.That(Earrings(275), Is.EqualTo(new short[] { 192, 193 }));
+        Assert.That(bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards, Has.Count.EqualTo(oldCounts[275] + 2));
+        Assert.That(bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards.Single(r => r.ItemNumber == 193).Chance, Is.EqualTo(0.005));
+    }
+
+    /// <summary>
+    /// Tests that a missing raid configuration doesn't crash the earrings update.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task EarringsUpdateWithoutConfigurationDoesNotCrashAsync()
+    {
+        var (context, configuration, plugInConfiguration) = await CreateAsync().ConfigureAwait(false);
+        using var _ = context;
+        plugInConfiguration.CustomConfiguration = null;
+
+        Assert.DoesNotThrowAsync(async () => await new AddEarringsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false));
+    }
+
+    private static IEnumerable<(byte Group, short Number)> KundunItems
+        => CustomItemNumbers.AllCustomItems.Where(k => k != (13, CustomItemNumbers.EarringOfVitalityNumber));
 
     private static WorldBossRaidConfiguration CreateOldDefault()
     {

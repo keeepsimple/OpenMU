@@ -58,7 +58,8 @@ public class AddCustomItemsAllClassesUpdatePlugIn : UpdatePlugInBase
             var batch2 = CustomItemNumbers.AllCustomItems
                 .Where(key => !(key.Group is >= 7 and <= 11 && key.Number == CustomItemNumbers.ArmorNumber)
                     && key != (12, CustomItemNumbers.WingNumber)
-                    && key != (13, CustomItemNumbers.PetNumber))
+                    && key != (13, CustomItemNumbers.PetNumber)
+                    && !CustomItemNumbers.EarringNumbers.Contains(key))
                 .ToList();
             if (!boss.ItemRewards.Any(r => batch2.Contains((r.ItemGroup, r.ItemNumber))))
             {

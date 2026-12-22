@@ -261,7 +261,7 @@ public sealed class WebsiteOperations(
         }
 
         var equippedItems = (character.Inventory?.Items ?? [])
-            .Where(item => item.ItemSlot < InventoryConstants.EquippableSlotsCount && item.Definition is not null)
+            .Where(item => InventoryConstants.IsEquippedSlot(item.ItemSlot) && item.Definition is not null)
             .OrderBy(item => item.ItemSlot)
             .Select(item => new WebsiteItem(
                 item.ItemSlot,

@@ -41,7 +41,7 @@ public class WorldBossItemRewardTest
         var kundun = GetKundun();
 
         Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.5, _ => true), Is.Empty);
-        Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.01, _ => true).Count(), Is.EqualTo(44));
+        Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.001, _ => true).Count(), Is.EqualTo(43));
     }
 
     /// <summary>
@@ -54,14 +54,51 @@ public class WorldBossItemRewardTest
     }
 
     /// <summary>
-    /// Only Kundun has item rewards by default.
+    /// Only Kundun has non-earring item rewards by default; the other bosses only give their earring.
     /// </summary>
     [Test]
-    public void DefaultsOnlyKundunHasItemRewards()
+    public void DefaultsOnlyKundunHasNonEarringRewards()
     {
         var bosses = WorldBossRaidConfiguration.CreateDefault().Bosses;
 
-        Assert.That(bosses.Where(b => b.ItemRewards.Count > 0).Select(b => b.BossName), Is.EqualTo(new[] { "Kundun" }));
+        Assert.That(bosses.Where(b => b.ItemRewards.Any(r => !CustomItemNumbers.EarringNumbers.Contains((r.ItemGroup, r.ItemNumber)))).Select(b => b.BossName), Is.EqualTo(new[] { "Kundun" }));
+    }
+
+    /// <summary>
+    /// The earrings are given by the bosses of the specification, with a lower chance for the Celestial Earring.
+    /// </summary>
+    [Test]
+    public void DefaultsGiveEarringsFromTheSpecifiedBosses()
+    {
+        var bosses = WorldBossRaidConfiguration.CreateDefault().Bosses;
+        short[] Earrings(string name) => bosses.Single(b => b.BossName == name).ItemRewards
+            .Where(r => CustomItemNumbers.EarringNumbers.Contains((r.ItemGroup, r.ItemNumber))).Select(r => r.ItemNumber).ToArray();
+
+        Assert.That(Earrings("Red Dragon"), Is.EqualTo(new short[] { 191 }));
+        Assert.That(Earrings("Hydra"), Is.EqualTo(new short[] { 191 }));
+        Assert.That(Earrings("Zaikan"), Is.EqualTo(new short[] { 191 }));
+        Assert.That(Earrings("Selupan"), Is.EqualTo(new short[] { 192 }));
+        Assert.That(Earrings("Kundun"), Is.EqualTo(new short[] { 192, 193 }));
+
+        var kundun = GetKundun().ItemRewards;
+        var fury = kundun.Single(r => r.ItemNumber == 192);
+        var celestial = kundun.Single(r => r.ItemNumber == 193);
+        Assert.That(celestial.Chance, Is.LessThan(fury.Chance));
+        Assert.That(bosses.SelectMany(b => b.ItemRewards).All(r => r.Chance > 0 && r.MaximumRank >= 1), Is.True);
+    }
+
+    /// <summary>
+    /// Every earring reward can be rolled by a class which wears the earring (all classes).
+    /// </summary>
+    [Test]
+    public void EarringsAreRolledForAnyWearingClass()
+    {
+        foreach (var boss in WorldBossRaidConfiguration.CreateDefault().Bosses.Where(b => b.ItemRewards.Count > 0))
+        {
+            var expected = boss.ItemRewards.Where(r => r.ItemGroup == 13 && r.ItemNumber >= 191).Select(r => r.ItemNumber);
+            var result = WorldBossRaidPlugIn.RollItemRewards(boss, 1, () => 0, r => r.ItemGroup == 13 && r.ItemNumber >= 191).Select(r => r.ItemNumber);
+            Assert.That(result, Is.EqualTo(expected), boss.BossName);
+        }
     }
 
     /// <summary>
@@ -100,7 +137,7 @@ public class WorldBossItemRewardTest
     }
 
     /// <summary>
-    /// Kundun rewards every custom item by default.
+    /// Kundun rewards every custom item by default, except the Earring of Vitality.
     /// </summary>
     [Test]
     public void DefaultsCoverAllCustomItems()
@@ -108,11 +145,14 @@ public class WorldBossItemRewardTest
         var bosses = WorldBossRaidConfiguration.CreateDefault().Bosses;
         var rewards = GetKundun().ItemRewards;
 
-        Assert.That(rewards, Has.Count.EqualTo(44));
-        Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(CustomItemNumbers.AllCustomItems));
+        var all = bosses.SelectMany(b => b.ItemRewards).Select(r => (r.ItemGroup, r.ItemNumber)).ToList();
+
+        Assert.That(rewards, Has.Count.EqualTo(43));
+        Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(CustomItemNumbers.AllCustomItems.Where(k => k != (13, CustomItemNumbers.EarringOfVitalityNumber))));
+        Assert.That(all, Is.SupersetOf(CustomItemNumbers.AllCustomItems), "every custom item is reachable");
         Assert.That(rewards.Where(r => CustomItemNumbers.ArmorItems.Contains((r.ItemGroup, r.ItemNumber))).All(r => r.Chance == 0.06 && r.MaximumRank == 3), Is.True);
-        Assert.That(rewards.Where(r => !CustomItemNumbers.ArmorItems.Contains((r.ItemGroup, r.ItemNumber))).All(r => r.Chance == 0.02 && r.MaximumRank == 1), Is.True);
-        Assert.That(bosses.Where(b => b.BossName != "Kundun").All(b => b.ItemRewards.Count == 0), Is.True);
+        Assert.That(rewards.Where(r => !CustomItemNumbers.ArmorItems.Contains((r.ItemGroup, r.ItemNumber)) && r.ItemNumber != CustomItemNumbers.CelestialEarringNumber).All(r => r.Chance == 0.02 && r.MaximumRank == 1), Is.True);
+        Assert.That(rewards.Single(r => r.ItemNumber == CustomItemNumbers.CelestialEarringNumber).Chance, Is.EqualTo(0.005));
     }
 
     /// <summary>
@@ -128,7 +168,7 @@ public class WorldBossItemRewardTest
             WorldBossRaidPlugInTest.AddBossMonsterDefinition(gameContext, monsterNumber: 275, baseMaxHealth: 1000);
             var darkWizard = new BasicCharacterClass { Id = Guid.NewGuid(), Number = 0 };
             var darkKnight = new BasicCharacterClass { Id = Guid.NewGuid(), Number = 4 };
-            foreach (var (group, number) in CustomItemNumbers.AllCustomItems)
+            foreach (var (group, number) in CustomItemNumbers.AllCustomItems.Where(k => !CustomItemNumbers.EarringNumbers.Contains(k)))
             {
                 var wizardItem = number is CustomItemNumbers.DarkWizardArmorNumber or CustomItemNumbers.DarkWizardWingNumber or CustomItemNumbers.PetNumber;
                 var definition = new BasicItemDefinition { Group = group, Number = number, Width = 1, Height = 1, Durability = 1 };

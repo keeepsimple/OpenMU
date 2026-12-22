@@ -219,6 +219,37 @@ public class InventoryPlacementServiceTests
         Assert.That(this._placementService.CanEquipItem(item, InventoryConstants.HelmSlot, [item, equippedItem]), Is.False);
     }
 
+    /// <summary>
+    /// An earring can be equipped into both earring slots, but not into other slots.
+    /// </summary>
+    [Test]
+    public void EarringCanBeEquippedIntoEarringSlots()
+    {
+        var item = CreateEarring(12);
+        var other = CreateEarring(InventoryConstants.EarringLeftSlot);
+
+        Assert.That(this._placementService.CanEquipItem(item, InventoryConstants.EarringLeftSlot, [item]), Is.True);
+        Assert.That(this._placementService.CanEquipItem(item, InventoryConstants.EarringRightSlot, [item]), Is.True);
+        Assert.That(this._placementService.CanEquipItem(item, InventoryConstants.EarringLeftSlot, [item, other]), Is.False);
+        Assert.That(this._placementService.CanEquipItem(item, InventoryConstants.EarringRightSlot, [item, other]), Is.True);
+        Assert.That(this._placementService.CanEquipItem(item, InventoryConstants.PendantSlot, [item]), Is.False);
+        Assert.That(this._placementService.CanEquipItem(item, 238, [item]), Is.False);
+
+        Assert.That(this._placementService.TryEquipItem(item, InventoryConstants.EarringRightSlot, [item, other]), Is.True);
+        Assert.That(item.ItemSlot, Is.EqualTo(InventoryConstants.EarringRightSlot));
+    }
+
+    private static Item CreateEarring(byte slot)
+    {
+        var slotType = new Mock<ItemSlotType>();
+        slotType.SetupGet(type => type.ItemSlots).Returns(new List<int> { InventoryConstants.EarringLeftSlot, InventoryConstants.EarringRightSlot });
+        return new Item
+        {
+            ItemSlot = slot,
+            Definition = new ItemDefinition { Width = 1, Height = 1, ItemSlot = slotType.Object },
+        };
+    }
+
     private static Item CreateItem(byte slot, byte width, byte height)
     {
         return new Item

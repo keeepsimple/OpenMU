@@ -3,7 +3,8 @@
     --storageColumns: 8;
     background-image: url('/_content/MUnique.OpenMU.Web.ItemEditor/img/equipment_back.png');
     width: 325px;
-    height: 323px;
+    height: 375px;
+    background-repeat: no-repeat;
     display: flex;
     position: relative;
 }
@@ -144,4 +145,18 @@
     height: var(--boxSize);
     left: 203px;
     top: 231px;
+}
+
+.slot-earring1 {
+    width: var(--boxSize);
+    height: var(--boxSize);
+    left: 82px;
+    top: 330px;
+}
+
+.slot-earring2 {
+    width: var(--boxSize);
+    height: var(--boxSize);
+    left: 203px;
+    top: 330px;
 }

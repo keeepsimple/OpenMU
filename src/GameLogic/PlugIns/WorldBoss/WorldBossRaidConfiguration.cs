@@ -81,6 +81,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             HealthMultiplier = 8.0f,
             MinimumLevel = 1,
             SpawnWeight = 40,
+            ItemRewards = CreateEarringRewards(44),
         },
         new()
         {
@@ -92,6 +93,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             HealthMultiplier = 10.0f,
             MinimumLevel = 50,
             SpawnWeight = 25,
+            ItemRewards = CreateEarringRewards(49),
         },
         new()
         {
@@ -103,6 +105,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             HealthMultiplier = 12.0f,
             MinimumLevel = 100,
             SpawnWeight = 20,
+            ItemRewards = CreateEarringRewards(59),
         },
         new()
         {
@@ -114,6 +117,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             HealthMultiplier = 10.0f,
             MinimumLevel = 200,
             SpawnWeight = 10,
+            ItemRewards = CreateEarringRewards(459),
         },
         new()
         {
@@ -130,10 +134,27 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
     ];
 
     /// <summary>
-    /// Creates the default item rewards of Kundun: every custom item, which is only given to classes which can wear it.
+    /// Creates the default item rewards of Kundun: every custom item except the Earring of Vitality, which is only given to classes which can wear it.
     /// </summary>
     /// <returns>The item rewards.</returns>
-    public static List<WorldBossItemReward> CreateKundunItemRewards() => CreateItemRewards(CustomItemNumbers.AllCustomItems);
+    public static List<WorldBossItemReward> CreateKundunItemRewards()
+        => CreateItemRewards(CustomItemNumbers.AllCustomItems.Where(key => key != (13, CustomItemNumbers.EarringOfVitalityNumber)));
+
+    /// <summary>
+    /// Creates the default earring rewards of the boss with the given monster number.
+    /// Red Dragon, Hydra and Zaikan give the Earring of Vitality, Selupan the Earring of Fury,
+    /// Kundun the Earring of Fury and the (rare) Celestial Earring.
+    /// </summary>
+    /// <param name="bossMonsterNumber">The monster number of the boss.</param>
+    /// <returns>The earring rewards.</returns>
+    public static List<WorldBossItemReward> CreateEarringRewards(ushort bossMonsterNumber)
+        => CreateItemRewards(bossMonsterNumber switch
+        {
+            44 or 49 or 59 => [(13, CustomItemNumbers.EarringOfVitalityNumber)],
+            459 => [(13, CustomItemNumbers.EarringOfFuryNumber)],
+            KundunMonsterNumber => [(13, CustomItemNumbers.EarringOfFuryNumber), (13, CustomItemNumbers.CelestialEarringNumber)],
+            _ => Array.Empty<(byte Group, short Number)>(),
+        });
 
     /// <summary>
     /// Creates the default item rewards for the given custom items.
@@ -145,7 +166,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
         {
             ItemGroup = key.Group,
             ItemNumber = key.Number,
-            Chance = CustomItemNumbers.ArmorItems.Contains(key) ? 0.06 : 0.02,
+            Chance = CustomItemNumbers.ArmorItems.Contains(key) ? 0.06 : key == (13, CustomItemNumbers.CelestialEarringNumber) ? 0.005 : 0.02,
             MaximumRank = CustomItemNumbers.ArmorItems.Contains(key) ? 3 : 1,
         }).ToList();
 

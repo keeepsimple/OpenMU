@@ -37,7 +37,7 @@ public class AddCustomItemsDkUpdatePlugIn : UpdatePlugInBase
     /// <inheritdoc />
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
-        new CustomItemsDk(context, gameConfiguration).Initialize();
+        new CustomItems(context, gameConfiguration).InitializeBatch(1);
         return ValueTask.CompletedTask;
     }
 }

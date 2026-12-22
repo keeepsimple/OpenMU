@@ -448,6 +448,8 @@
   <data name="AddTalismanOfMobilityUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm Bùa Di Chuyển, lưu một vị trí và đưa nhân vật quay về đó. Các gói trong cửa hàng game chứa nó được mở bán.</value></data>
   <data name="AddCustomItemsDkUpdatePlugIn_Name" xml:space="preserve"><value>Thêm đồ custom DK (đợt 1)</value></data>
   <data name="AddCustomItemsDkUpdatePlugIn_Description" xml:space="preserve"><value>Thêm bộ giáp Celestial Dragon, cánh Wing of Celestial Dragon và pet Celestial Spirit cho DK.</value></data>
+  <data name="AddCustomItemsAllClassesUpdatePlugIn_Name" xml:space="preserve"><value>Thêm đồ custom cho mọi class (đợt 2)</value></data>
+  <data name="AddCustomItemsAllClassesUpdatePlugIn_Description" xml:space="preserve"><value>Thêm bộ giáp và cánh/áo choàng custom cho Dark Wizard, Fairy Elf, Magic Gladiator, Dark Lord, Summoner và Rage Fighter.</value></data>
   <data name="AdjustIceArrowFreezeDurationUpdatePlugIn_Name" xml:space="preserve"><value>Chỉnh thời gian đóng băng của Mũi Tên Băng</value></data>
   <data name="AdjustIceArrowFreezeDurationUpdatePlugIn_Description" xml:space="preserve"><value>Kéo dài thời gian đóng băng mặc định của Mũi Tên Băng và thêm việc giảm thời gian khi đánh trúng. Thời gian đã tùy chỉnh được giữ nguyên. Đồng thời căn chỉnh Cường hóa Mũi Tên Băng, Liên Hoàn Quyền, Đòn Hủy Diệt và Độc theo hiệu ứng phép của kỹ năng gốc.</value></data>
   <data name="FieldMonsterSpawnsUpdatePlugInSeason6_Name" xml:space="preserve"><value>Điểm xuất hiện quái ngoài bản đồ thường Season 6</value></data>

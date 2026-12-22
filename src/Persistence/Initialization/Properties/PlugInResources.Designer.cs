@@ -2982,6 +2982,12 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         /// <summary>Gets the localized AddTalismanOfMobilityUpdatePlugIn_Name text.</summary>
         public static string AddTalismanOfMobilityUpdatePlugIn_Name => ResourceManager.GetString("AddTalismanOfMobilityUpdatePlugIn_Name", resourceCulture)!;
 
+        /// <summary>Gets the localized AddCustomItemsAllClassesUpdatePlugIn_Description text.</summary>
+        public static string AddCustomItemsAllClassesUpdatePlugIn_Description => ResourceManager.GetString("AddCustomItemsAllClassesUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AddCustomItemsAllClassesUpdatePlugIn_Name text.</summary>
+        public static string AddCustomItemsAllClassesUpdatePlugIn_Name => ResourceManager.GetString("AddCustomItemsAllClassesUpdatePlugIn_Name", resourceCulture)!;
+
         /// <summary>Gets the localized AddCustomItemsDkUpdatePlugIn_Description text.</summary>
         public static string AddCustomItemsDkUpdatePlugIn_Description => ResourceManager.GetString("AddCustomItemsDkUpdatePlugIn_Description", resourceCulture)!;
 

@@ -2397,4 +2397,106 @@
   <data name="CelestialSpirit" xml:space="preserve">
     <value>天灵</value>
   </data>
+  <data name="CelestialArcaneHelm" xml:space="preserve">
+    <value>天奥术头盔</value>
+  </data>
+  <data name="CelestialArcaneArmor" xml:space="preserve">
+    <value>天奥术铠甲</value>
+  </data>
+  <data name="CelestialArcanePants" xml:space="preserve">
+    <value>天奥术护腿</value>
+  </data>
+  <data name="CelestialArcaneGloves" xml:space="preserve">
+    <value>天奥术手套</value>
+  </data>
+  <data name="CelestialArcaneBoots" xml:space="preserve">
+    <value>天奥术战靴</value>
+  </data>
+  <data name="WingOfCelestialArcane" xml:space="preserve">
+    <value>天奥术之翼</value>
+  </data>
+  <data name="CelestialSylphHelm" xml:space="preserve">
+    <value>天风灵头盔</value>
+  </data>
+  <data name="CelestialSylphArmor" xml:space="preserve">
+    <value>天风灵铠甲</value>
+  </data>
+  <data name="CelestialSylphPants" xml:space="preserve">
+    <value>天风灵护腿</value>
+  </data>
+  <data name="CelestialSylphGloves" xml:space="preserve">
+    <value>天风灵手套</value>
+  </data>
+  <data name="CelestialSylphBoots" xml:space="preserve">
+    <value>天风灵战靴</value>
+  </data>
+  <data name="WingOfCelestialSylph" xml:space="preserve">
+    <value>天风灵之翼</value>
+  </data>
+  <data name="CelestialMagmaArmor" xml:space="preserve">
+    <value>天熔岩铠甲</value>
+  </data>
+  <data name="CelestialMagmaPants" xml:space="preserve">
+    <value>天熔岩护腿</value>
+  </data>
+  <data name="CelestialMagmaGloves" xml:space="preserve">
+    <value>天熔岩手套</value>
+  </data>
+  <data name="CelestialMagmaBoots" xml:space="preserve">
+    <value>天熔岩战靴</value>
+  </data>
+  <data name="WingOfCelestialMagma" xml:space="preserve">
+    <value>天熔岩之翼</value>
+  </data>
+  <data name="CelestialSovereignMask" xml:space="preserve">
+    <value>天君王面具</value>
+  </data>
+  <data name="CelestialSovereignArmor" xml:space="preserve">
+    <value>天君王铠甲</value>
+  </data>
+  <data name="CelestialSovereignPants" xml:space="preserve">
+    <value>天君王护腿</value>
+  </data>
+  <data name="CelestialSovereignGloves" xml:space="preserve">
+    <value>天君王手套</value>
+  </data>
+  <data name="CelestialSovereignBoots" xml:space="preserve">
+    <value>天君王战靴</value>
+  </data>
+  <data name="CapeOfCelestialSovereign" xml:space="preserve">
+    <value>天君王披风</value>
+  </data>
+  <data name="CelestialAuraHelm" xml:space="preserve">
+    <value>天灵光头盔</value>
+  </data>
+  <data name="CelestialAuraArmor" xml:space="preserve">
+    <value>天灵光铠甲</value>
+  </data>
+  <data name="CelestialAuraPants" xml:space="preserve">
+    <value>天灵光护腿</value>
+  </data>
+  <data name="CelestialAuraGloves" xml:space="preserve">
+    <value>天灵光手套</value>
+  </data>
+  <data name="CelestialAuraBoots" xml:space="preserve">
+    <value>天灵光战靴</value>
+  </data>
+  <data name="WingOfCelestialAura" xml:space="preserve">
+    <value>天灵光之翼</value>
+  </data>
+  <data name="CelestialPhoenixHelm" xml:space="preserve">
+    <value>天凤凰头盔</value>
+  </data>
+  <data name="CelestialPhoenixArmor" xml:space="preserve">
+    <value>天凤凰铠甲</value>
+  </data>
+  <data name="CelestialPhoenixPants" xml:space="preserve">
+    <value>天凤凰护腿</value>
+  </data>
+  <data name="CelestialPhoenixBoots" xml:space="preserve">
+    <value>天凤凰战靴</value>
+  </data>
+  <data name="CapeOfCelestialPhoenix" xml:space="preserve">
+    <value>天凤凰披风</value>
+  </data>
 </root>

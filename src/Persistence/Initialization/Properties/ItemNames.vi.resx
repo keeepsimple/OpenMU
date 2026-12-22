@@ -2397,4 +2397,106 @@
   <data name="CelestialSpirit" xml:space="preserve">
     <value>Celestial Spirit</value>
   </data>
+  <data name="CelestialArcaneHelm" xml:space="preserve">
+    <value>Mũ Celestial Arcane</value>
+  </data>
+  <data name="CelestialArcaneArmor" xml:space="preserve">
+    <value>Giáp Celestial Arcane</value>
+  </data>
+  <data name="CelestialArcanePants" xml:space="preserve">
+    <value>Quần Celestial Arcane</value>
+  </data>
+  <data name="CelestialArcaneGloves" xml:space="preserve">
+    <value>Găng Celestial Arcane</value>
+  </data>
+  <data name="CelestialArcaneBoots" xml:space="preserve">
+    <value>Giày Celestial Arcane</value>
+  </data>
+  <data name="WingOfCelestialArcane" xml:space="preserve">
+    <value>Cánh Celestial Arcane</value>
+  </data>
+  <data name="CelestialSylphHelm" xml:space="preserve">
+    <value>Mũ Celestial Sylph</value>
+  </data>
+  <data name="CelestialSylphArmor" xml:space="preserve">
+    <value>Giáp Celestial Sylph</value>
+  </data>
+  <data name="CelestialSylphPants" xml:space="preserve">
+    <value>Quần Celestial Sylph</value>
+  </data>
+  <data name="CelestialSylphGloves" xml:space="preserve">
+    <value>Găng Celestial Sylph</value>
+  </data>
+  <data name="CelestialSylphBoots" xml:space="preserve">
+    <value>Giày Celestial Sylph</value>
+  </data>
+  <data name="WingOfCelestialSylph" xml:space="preserve">
+    <value>Cánh Celestial Sylph</value>
+  </data>
+  <data name="CelestialMagmaArmor" xml:space="preserve">
+    <value>Giáp Celestial Magma</value>
+  </data>
+  <data name="CelestialMagmaPants" xml:space="preserve">
+    <value>Quần Celestial Magma</value>
+  </data>
+  <data name="CelestialMagmaGloves" xml:space="preserve">
+    <value>Găng Celestial Magma</value>
+  </data>
+  <data name="CelestialMagmaBoots" xml:space="preserve">
+    <value>Giày Celestial Magma</value>
+  </data>
+  <data name="WingOfCelestialMagma" xml:space="preserve">
+    <value>Cánh Celestial Magma</value>
+  </data>
+  <data name="CelestialSovereignMask" xml:space="preserve">
+    <value>Mặt nạ Celestial Sovereign</value>
+  </data>
+  <data name="CelestialSovereignArmor" xml:space="preserve">
+    <value>Giáp Celestial Sovereign</value>
+  </data>
+  <data name="CelestialSovereignPants" xml:space="preserve">
+    <value>Quần Celestial Sovereign</value>
+  </data>
+  <data name="CelestialSovereignGloves" xml:space="preserve">
+    <value>Găng Celestial Sovereign</value>
+  </data>
+  <data name="CelestialSovereignBoots" xml:space="preserve">
+    <value>Giày Celestial Sovereign</value>
+  </data>
+  <data name="CapeOfCelestialSovereign" xml:space="preserve">
+    <value>Áo choàng Celestial Sovereign</value>
+  </data>
+  <data name="CelestialAuraHelm" xml:space="preserve">
+    <value>Mũ Celestial Aura</value>
+  </data>
+  <data name="CelestialAuraArmor" xml:space="preserve">
+    <value>Giáp Celestial Aura</value>
+  </data>
+  <data name="CelestialAuraPants" xml:space="preserve">
+    <value>Quần Celestial Aura</value>
+  </data>
+  <data name="CelestialAuraGloves" xml:space="preserve">
+    <value>Găng Celestial Aura</value>
+  </data>
+  <data name="CelestialAuraBoots" xml:space="preserve">
+    <value>Giày Celestial Aura</value>
+  </data>
+  <data name="WingOfCelestialAura" xml:space="preserve">
+    <value>Cánh Celestial Aura</value>
+  </data>
+  <data name="CelestialPhoenixHelm" xml:space="preserve">
+    <value>Mũ Celestial Phoenix</value>
+  </data>
+  <data name="CelestialPhoenixArmor" xml:space="preserve">
+    <value>Giáp Celestial Phoenix</value>
+  </data>
+  <data name="CelestialPhoenixPants" xml:space="preserve">
+    <value>Quần Celestial Phoenix</value>
+  </data>
+  <data name="CelestialPhoenixBoots" xml:space="preserve">
+    <value>Giày Celestial Phoenix</value>
+  </data>
+  <data name="CapeOfCelestialPhoenix" xml:space="preserve">
+    <value>Áo choàng Celestial Phoenix</value>
+  </data>
 </root>

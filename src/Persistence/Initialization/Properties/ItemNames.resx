@@ -2397,4 +2397,106 @@
   <data name="CelestialSpirit" xml:space="preserve">
     <value>Celestial Spirit</value>
   </data>
+  <data name="CelestialArcaneHelm" xml:space="preserve">
+    <value>Celestial Arcane Helm</value>
+  </data>
+  <data name="CelestialArcaneArmor" xml:space="preserve">
+    <value>Celestial Arcane Armor</value>
+  </data>
+  <data name="CelestialArcanePants" xml:space="preserve">
+    <value>Celestial Arcane Pants</value>
+  </data>
+  <data name="CelestialArcaneGloves" xml:space="preserve">
+    <value>Celestial Arcane Gloves</value>
+  </data>
+  <data name="CelestialArcaneBoots" xml:space="preserve">
+    <value>Celestial Arcane Boots</value>
+  </data>
+  <data name="WingOfCelestialArcane" xml:space="preserve">
+    <value>Wing of Celestial Arcane</value>
+  </data>
+  <data name="CelestialSylphHelm" xml:space="preserve">
+    <value>Celestial Sylph Helm</value>
+  </data>
+  <data name="CelestialSylphArmor" xml:space="preserve">
+    <value>Celestial Sylph Armor</value>
+  </data>
+  <data name="CelestialSylphPants" xml:space="preserve">
+    <value>Celestial Sylph Pants</value>
+  </data>
+  <data name="CelestialSylphGloves" xml:space="preserve">
+    <value>Celestial Sylph Gloves</value>
+  </data>
+  <data name="CelestialSylphBoots" xml:space="preserve">
+    <value>Celestial Sylph Boots</value>
+  </data>
+  <data name="WingOfCelestialSylph" xml:space="preserve">
+    <value>Wing of Celestial Sylph</value>
+  </data>
+  <data name="CelestialMagmaArmor" xml:space="preserve">
+    <value>Celestial Magma Armor</value>
+  </data>
+  <data name="CelestialMagmaPants" xml:space="preserve">
+    <value>Celestial Magma Pants</value>
+  </data>
+  <data name="CelestialMagmaGloves" xml:space="preserve">
+    <value>Celestial Magma Gloves</value>
+  </data>
+  <data name="CelestialMagmaBoots" xml:space="preserve">
+    <value>Celestial Magma Boots</value>
+  </data>
+  <data name="WingOfCelestialMagma" xml:space="preserve">
+    <value>Wing of Celestial Magma</value>
+  </data>
+  <data name="CelestialSovereignMask" xml:space="preserve">
+    <value>Celestial Sovereign Mask</value>
+  </data>
+  <data name="CelestialSovereignArmor" xml:space="preserve">
+    <value>Celestial Sovereign Armor</value>
+  </data>
+  <data name="CelestialSovereignPants" xml:space="preserve">
+    <value>Celestial Sovereign Pants</value>
+  </data>
+  <data name="CelestialSovereignGloves" xml:space="preserve">
+    <value>Celestial Sovereign Gloves</value>
+  </data>
+  <data name="CelestialSovereignBoots" xml:space="preserve">
+    <value>Celestial Sovereign Boots</value>
+  </data>
+  <data name="CapeOfCelestialSovereign" xml:space="preserve">
+    <value>Cape of Celestial Sovereign</value>
+  </data>
+  <data name="CelestialAuraHelm" xml:space="preserve">
+    <value>Celestial Aura Helm</value>
+  </data>
+  <data name="CelestialAuraArmor" xml:space="preserve">
+    <value>Celestial Aura Armor</value>
+  </data>
+  <data name="CelestialAuraPants" xml:space="preserve">
+    <value>Celestial Aura Pants</value>
+  </data>
+  <data name="CelestialAuraGloves" xml:space="preserve">
+    <value>Celestial Aura Gloves</value>
+  </data>
+  <data name="CelestialAuraBoots" xml:space="preserve">
+    <value>Celestial Aura Boots</value>
+  </data>
+  <data name="WingOfCelestialAura" xml:space="preserve">
+    <value>Wing of Celestial Aura</value>
+  </data>
+  <data name="CelestialPhoenixHelm" xml:space="preserve">
+    <value>Celestial Phoenix Helm</value>
+  </data>
+  <data name="CelestialPhoenixArmor" xml:space="preserve">
+    <value>Celestial Phoenix Armor</value>
+  </data>
+  <data name="CelestialPhoenixPants" xml:space="preserve">
+    <value>Celestial Phoenix Pants</value>
+  </data>
+  <data name="CelestialPhoenixBoots" xml:space="preserve">
+    <value>Celestial Phoenix Boots</value>
+  </data>
+  <data name="CapeOfCelestialPhoenix" xml:space="preserve">
+    <value>Cape of Celestial Phoenix</value>
+  </data>
 </root>

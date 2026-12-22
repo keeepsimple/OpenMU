@@ -456,6 +456,8 @@
   <data name="AddTalismanOfMobilityUpdatePlugIn_Description" xml:space="preserve"><value>This update adds the Talisman of Mobility, which saves a place and warps the character back to it. The packages of the in-game shop which contain it are put on sale.</value></data>
   <data name="AddCustomItemsDkUpdatePlugIn_Name" xml:space="preserve"><value>Add custom DK items (batch 1)</value></data>
   <data name="AddCustomItemsDkUpdatePlugIn_Description" xml:space="preserve"><value>Adds the Celestial Dragon armor set, the Wing of Celestial Dragon and the Celestial Spirit pet for Dragon Knights.</value></data>
+  <data name="AddCustomItemsAllClassesUpdatePlugIn_Name" xml:space="preserve"><value>Add custom items (batch 2, all classes)</value></data>
+  <data name="AddCustomItemsAllClassesUpdatePlugIn_Description" xml:space="preserve"><value>Adds the custom armor sets and wings of the Dark Wizard, Fairy Elf, Magic Gladiator, Dark Lord, Summoner and Rage Fighter. Requires the update for the custom Dragon Knight items.</value></data>
   <data name="AdjustIceArrowFreezeDurationUpdatePlugIn_Name" xml:space="preserve"><value>Adjust Ice Arrow freeze duration</value></data>
   <data name="AdjustIceArrowFreezeDurationUpdatePlugIn_Description" xml:space="preserve"><value>Extends the default Ice Arrow freeze duration, and adds its reduction on successful hits. Customized durations are left unchanged. Also aligns Ice Arrow Str, Chain Drive Str, Strike of Destruction Str and Poison Str with their base skills magic effects.</value></data>
   <data name="FieldMonsterSpawnsUpdatePlugInSeason6_Name" xml:space="preserve"><value>Season 6 monster spawns of the field maps</value></data>

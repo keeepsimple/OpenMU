@@ -5609,5 +5609,243 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("CelestialSpirit", resourceCulture);
             }
         }
+
+        /// <summary>Gets CelestialArcaneHelm from the configuration name resources.</summary>
+        public static string CelestialArcaneHelm {
+            get {
+                return ResourceManager.GetString("CelestialArcaneHelm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialArcaneArmor from the configuration name resources.</summary>
+        public static string CelestialArcaneArmor {
+            get {
+                return ResourceManager.GetString("CelestialArcaneArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialArcanePants from the configuration name resources.</summary>
+        public static string CelestialArcanePants {
+            get {
+                return ResourceManager.GetString("CelestialArcanePants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialArcaneGloves from the configuration name resources.</summary>
+        public static string CelestialArcaneGloves {
+            get {
+                return ResourceManager.GetString("CelestialArcaneGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialArcaneBoots from the configuration name resources.</summary>
+        public static string CelestialArcaneBoots {
+            get {
+                return ResourceManager.GetString("CelestialArcaneBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets WingOfCelestialArcane from the configuration name resources.</summary>
+        public static string WingOfCelestialArcane {
+            get {
+                return ResourceManager.GetString("WingOfCelestialArcane", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSylphHelm from the configuration name resources.</summary>
+        public static string CelestialSylphHelm {
+            get {
+                return ResourceManager.GetString("CelestialSylphHelm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSylphArmor from the configuration name resources.</summary>
+        public static string CelestialSylphArmor {
+            get {
+                return ResourceManager.GetString("CelestialSylphArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSylphPants from the configuration name resources.</summary>
+        public static string CelestialSylphPants {
+            get {
+                return ResourceManager.GetString("CelestialSylphPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSylphGloves from the configuration name resources.</summary>
+        public static string CelestialSylphGloves {
+            get {
+                return ResourceManager.GetString("CelestialSylphGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSylphBoots from the configuration name resources.</summary>
+        public static string CelestialSylphBoots {
+            get {
+                return ResourceManager.GetString("CelestialSylphBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets WingOfCelestialSylph from the configuration name resources.</summary>
+        public static string WingOfCelestialSylph {
+            get {
+                return ResourceManager.GetString("WingOfCelestialSylph", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialMagmaArmor from the configuration name resources.</summary>
+        public static string CelestialMagmaArmor {
+            get {
+                return ResourceManager.GetString("CelestialMagmaArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialMagmaPants from the configuration name resources.</summary>
+        public static string CelestialMagmaPants {
+            get {
+                return ResourceManager.GetString("CelestialMagmaPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialMagmaGloves from the configuration name resources.</summary>
+        public static string CelestialMagmaGloves {
+            get {
+                return ResourceManager.GetString("CelestialMagmaGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialMagmaBoots from the configuration name resources.</summary>
+        public static string CelestialMagmaBoots {
+            get {
+                return ResourceManager.GetString("CelestialMagmaBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets WingOfCelestialMagma from the configuration name resources.</summary>
+        public static string WingOfCelestialMagma {
+            get {
+                return ResourceManager.GetString("WingOfCelestialMagma", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSovereignMask from the configuration name resources.</summary>
+        public static string CelestialSovereignMask {
+            get {
+                return ResourceManager.GetString("CelestialSovereignMask", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSovereignArmor from the configuration name resources.</summary>
+        public static string CelestialSovereignArmor {
+            get {
+                return ResourceManager.GetString("CelestialSovereignArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSovereignPants from the configuration name resources.</summary>
+        public static string CelestialSovereignPants {
+            get {
+                return ResourceManager.GetString("CelestialSovereignPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSovereignGloves from the configuration name resources.</summary>
+        public static string CelestialSovereignGloves {
+            get {
+                return ResourceManager.GetString("CelestialSovereignGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSovereignBoots from the configuration name resources.</summary>
+        public static string CelestialSovereignBoots {
+            get {
+                return ResourceManager.GetString("CelestialSovereignBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CapeOfCelestialSovereign from the configuration name resources.</summary>
+        public static string CapeOfCelestialSovereign {
+            get {
+                return ResourceManager.GetString("CapeOfCelestialSovereign", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialAuraHelm from the configuration name resources.</summary>
+        public static string CelestialAuraHelm {
+            get {
+                return ResourceManager.GetString("CelestialAuraHelm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialAuraArmor from the configuration name resources.</summary>
+        public static string CelestialAuraArmor {
+            get {
+                return ResourceManager.GetString("CelestialAuraArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialAuraPants from the configuration name resources.</summary>
+        public static string CelestialAuraPants {
+            get {
+                return ResourceManager.GetString("CelestialAuraPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialAuraGloves from the configuration name resources.</summary>
+        public static string CelestialAuraGloves {
+            get {
+                return ResourceManager.GetString("CelestialAuraGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialAuraBoots from the configuration name resources.</summary>
+        public static string CelestialAuraBoots {
+            get {
+                return ResourceManager.GetString("CelestialAuraBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets WingOfCelestialAura from the configuration name resources.</summary>
+        public static string WingOfCelestialAura {
+            get {
+                return ResourceManager.GetString("WingOfCelestialAura", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialPhoenixHelm from the configuration name resources.</summary>
+        public static string CelestialPhoenixHelm {
+            get {
+                return ResourceManager.GetString("CelestialPhoenixHelm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialPhoenixArmor from the configuration name resources.</summary>
+        public static string CelestialPhoenixArmor {
+            get {
+                return ResourceManager.GetString("CelestialPhoenixArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialPhoenixPants from the configuration name resources.</summary>
+        public static string CelestialPhoenixPants {
+            get {
+                return ResourceManager.GetString("CelestialPhoenixPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialPhoenixBoots from the configuration name resources.</summary>
+        public static string CelestialPhoenixBoots {
+            get {
+                return ResourceManager.GetString("CelestialPhoenixBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CapeOfCelestialPhoenix from the configuration name resources.</summary>
+        public static string CapeOfCelestialPhoenix {
+            get {
+                return ResourceManager.GetString("CapeOfCelestialPhoenix", resourceCulture);
+            }
+        }
     }
 }

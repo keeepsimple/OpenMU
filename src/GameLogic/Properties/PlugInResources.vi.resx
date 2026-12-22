@@ -2369,6 +2369,9 @@
   <data name="WorldBossDefinition_MinimumLevel_Name" xml:space="preserve">
     <value>Cấp tối thiểu</value>
   </data>
+  <data name="WorldBossDefinition_SpawnWeight_Name" xml:space="preserve">
+    <value>Trọng số xuất hiện (thấp = hiếm hơn)</value>
+  </data>
   <data name="WorldBossItemReward_ItemGroup_Name" xml:space="preserve">
     <value>Nhóm vật phẩm</value>
   </data>

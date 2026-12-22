@@ -65,7 +65,7 @@ public sealed class ItemCatalogOperations(IDataSource<GameConfiguration> configu
 
         return $"{item.Group}/{item.Number}" == text
             || item.Name.GetTranslations().Any(t => t.Value.Contains(text, StringComparison.OrdinalIgnoreCase))
-            || (item.Name.Value?.Contains(text, StringComparison.OrdinalIgnoreCase) ?? false);
+            || item.Name.ValueInNeutralLanguage.Contains(text, StringComparison.OrdinalIgnoreCase);
     }
 
     private static object Project(ItemDefinition item)

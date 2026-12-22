@@ -4,12 +4,14 @@
 
 namespace MUnique.OpenMU.Web.Tests.Api;
 
+using System.Globalization;
 using System.Net;
 using System.Net.Http;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Web.Tests.Mcp;
 
@@ -30,6 +32,9 @@ public sealed class ItemCatalogApiTests : System.IDisposable
         var configuration = await this._host.App.Services.GetRequiredService<IDataSource<GameConfiguration>>().GetOwnerAsync().ConfigureAwait(false);
         using var context = this._host.App.Services.GetRequiredService<IPersistenceContextProvider>().CreateNewContext();
         AddItem(context, configuration, 13, 191, "Earring of Vitality");
+        AddItem(context, configuration, 13, 192, "Localized Ring");
+        var localized = configuration.Items.Single(i => i.Number == 192);
+        localized.Name = new LocalizedString("Localized Ring").WithTranslation(new CultureInfo("vi"), "Nhan Viet").WithSourceKey("ring.key").WithSourceStamp();
         for (short i = 1; i <= 60; i++)
         {
             AddItem(context, configuration, 14, i, $"Bulk {i}");
@@ -88,9 +93,25 @@ public sealed class ItemCatalogApiTests : System.IDisposable
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync().ConfigureAwait(false));
         var items = json.RootElement.GetProperty("items");
         Assert.That(items.GetArrayLength(), Is.EqualTo(50));
-        Assert.That(json.RootElement.GetProperty("total").GetInt32(), Is.EqualTo(62));
+        Assert.That(json.RootElement.GetProperty("total").GetInt32(), Is.EqualTo(63));
         Assert.That(items[0].GetProperty("group").GetInt32(), Is.EqualTo(0));
         Assert.That(items[1].GetProperty("group").GetInt32(), Is.EqualTo(13));
+    }
+
+    /// <summary>The names are searched without their localization metadata.</summary>
+    /// <param name="search">The search text.</param>
+    /// <param name="found">Whether the localized item is expected.</param>
+    [TestCase("localized ring", true)]
+    [TestCase("nhan viet", true)]
+    [TestCase("@src", false)]
+    [TestCase("||", false)]
+    [TestCase("ring.key", false)]
+    public async Task SearchIgnoresLocalizationMetadataAsync(string search, bool found)
+    {
+        using var response = await this._http.GetAsync("/api/items?search=" + Uri.EscapeDataString(search)).ConfigureAwait(false);
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync().ConfigureAwait(false));
+        var numbers = json.RootElement.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("number").GetInt32());
+        Assert.That(numbers.Contains(192), Is.EqualTo(found));
     }
 
     /// <summary>A request without a key is refused.</summary>

@@ -39,4 +39,13 @@ internal static class WorldBossRaidConfigurationAccess
     /// <param name="configuration">The raid configuration.</param>
     public static void Set(PlugInConfiguration plugInConfiguration, WorldBossRaidConfiguration configuration)
         => plugInConfiguration.SetConfiguration(configuration, ReferenceHandler);
+
+    /// <summary>
+    /// Filters the rewards to those whose item definition exists in the game configuration.
+    /// </summary>
+    /// <param name="gameConfiguration">The game configuration.</param>
+    /// <param name="rewards">The rewards.</param>
+    /// <returns>The rewards of existing items.</returns>
+    public static List<WorldBossItemReward> OfExistingItems(GameConfiguration gameConfiguration, IEnumerable<WorldBossItemReward> rewards)
+        => rewards.Where(r => gameConfiguration.Items.Any(i => i.Group == r.ItemGroup && i.Number == r.ItemNumber)).ToList();
 }

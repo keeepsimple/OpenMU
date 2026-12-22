@@ -70,7 +70,7 @@ public class UpdateWorldBossRaidDefaultsUpdatePlugIn : UpdatePlugInBase
 
             if (boss.ItemRewards.Count == 0)
             {
-                boss.ItemRewards = defaultBoss.ItemRewards;
+                boss.ItemRewards = WorldBossRaidConfigurationAccess.OfExistingItems(gameConfiguration, defaultBoss.ItemRewards);
             }
         }
 

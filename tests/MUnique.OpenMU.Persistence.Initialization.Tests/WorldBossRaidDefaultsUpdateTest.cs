@@ -149,6 +149,33 @@ internal class WorldBossRaidDefaultsUpdateTest
         Assert.DoesNotThrowAsync(async () => await update.ApplyUpdateAsync(context, configuration).ConfigureAwait(false));
     }
 
+    /// <summary>
+    /// Tests that rewards are only added for items which exist in the configuration.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task RewardsOnlyForExistingItemsAsync()
+    {
+        var (context, configuration, plugInConfiguration) = await CreateAsync().ConfigureAwait(false);
+        using var _ = context;
+        var batch2 = CustomItemNumbers.AllCustomItems
+            .Where(key => !(key.Group is >= 7 and <= 11 && key.Number == CustomItemNumbers.ArmorNumber)
+                && key != (12, CustomItemNumbers.WingNumber)
+                && key != (13, CustomItemNumbers.PetNumber))
+            .ToList();
+        foreach (var item in configuration.Items.Where(i => batch2.Contains((i.Group, i.Number))).ToList())
+        {
+            configuration.Items.Remove(item);
+        }
+
+        Store(plugInConfiguration, CreateOldDefault());
+
+        await new UpdateWorldBossRaidDefaultsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var rewards = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!.Bosses.Single(b => b.BossMonsterNumber == WorldBossRaidConfiguration.KundunMonsterNumber).ItemRewards;
+        Assert.That(rewards, Has.Count.EqualTo(7));
+    }
+
     private static WorldBossRaidConfiguration CreateOldDefault()
     {
         var old = WorldBossRaidConfiguration.CreateDefault();

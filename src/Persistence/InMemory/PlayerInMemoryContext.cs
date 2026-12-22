@@ -384,6 +384,7 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
         string tokenHash,
         CancellationToken cancellationToken = default)
     {
+        using var l = await LinkLocks.GetValue(this.Provider, _ => new AsyncLock()).LockAsync(cancellationToken).ConfigureAwait(false);
         var tickets = await this.Provider.GetRepository<LoginTicket>()
             .GetAllAsync(cancellationToken)
             .ConfigureAwait(false);
@@ -441,6 +442,7 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
         DateTime nowUtc,
         CancellationToken cancellationToken = default)
     {
+        using var l = await LinkLocks.GetValue(this.Provider, _ => new AsyncLock()).LockAsync(cancellationToken).ConfigureAwait(false);
         var repository = this.Provider.GetRepository<LoginTicket>();
         var tickets = await repository.GetAllAsync(cancellationToken).ConfigureAwait(false);
         foreach (var expired in tickets.Where(ticket => ticket.ExpiresAt <= nowUtc).ToList())

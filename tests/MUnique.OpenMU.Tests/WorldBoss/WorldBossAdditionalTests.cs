@@ -780,7 +780,7 @@ public class WorldBossAdditionalTests
             (nameof(PlayerMessage.WorldBossRaidForceStartUnavailable), []),
         };
 
-        foreach (var cultureName in new[] { "en", "de", "es", "pt", "zh-CN" })
+        foreach (var cultureName in new[] { "en", "de", "es", "pt", "zh-CN", "vi" })
         {
             var culture = CultureInfo.GetCultureInfo(cultureName);
             foreach (var (key, args) in templates)

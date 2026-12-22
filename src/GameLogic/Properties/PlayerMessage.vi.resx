@@ -1,0 +1,1285 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PlayerEnteredGameMessage" xml:space="preserve">
+    <value>{0} đã vào game.</value>
+  </data>
+  <data name="CommandNeedsArguments" xml:space="preserve">
+    <value>Lệnh cần {0} tham số nhưng nhận được {1}.</value>
+  </data>
+  <data name="RequiredArgumentNotUsed" xml:space="preserve">
+    <value>Chưa dùng tham số bắt buộc {0}.</value>
+  </data>
+  <data name="ArgumentInvalidType" xml:space="preserve">
+    <value>Tham số {0} có kiểu không hợp lệ, cần giá trị kiểu {1}.</value>
+  </data>
+  <data name="CharacterNameRequired" xml:space="preserve">
+    <value>Cần nhập tên nhân vật.</value>
+  </data>
+  <data name="CharacterNotFound" xml:space="preserve">
+    <value>Không tìm thấy nhân vật '{0}'.</value>
+  </data>
+  <data name="GuildNotFound" xml:space="preserve">
+    <value>Không tìm thấy bang hội {0}.</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Cần nhập tên.</value>
+  </data>
+  <data name="LoginNameRequired" xml:space="preserve">
+    <value>Cần nhập tên đăng nhập.</value>
+  </data>
+  <data name="AccountNotFound" xml:space="preserve">
+    <value>Không tìm thấy tài khoản.</value>
+  </data>
+  <data name="AccountPropertyNotFound" xml:space="preserve">
+    <value>Không tìm thấy thuộc tính tài khoản.</value>
+  </data>
+  <data name="CommandDoesNotExist" xml:space="preserve">
+    <value>Lệnh '{0}' không tồn tại.</value>
+  </data>
+  <data name="MapNotFound" xml:space="preserve">
+    <value>Không tìm thấy bản đồ {0}.</value>
+  </data>
+  <data name="CharacterNameAlreadyExists" xml:space="preserve">
+    <value>Đã có nhân vật trùng tên.</value>
+  </data>
+  <data name="AwardMoneyFailByFullInventory" xml:space="preserve">
+    <value>Không thể nhận tiền thưởng, hòm đồ đã đầy.</value>
+  </data>
+  <data name="CantEnterEventWithItem" xml:space="preserve">
+    <value>Không thể vào sự kiện khi đang trang bị '{0}'.</value>
+  </data>
+  <data name="MuHelperAlreadyRunning" xml:space="preserve">
+    <value>MU Helper đang chạy rồi.</value>
+  </data>
+  <data name="MuHelperMinimumLevel" xml:space="preserve">
+    <value>Có thể dùng MU Helper từ cấp {0}.</value>
+  </data>
+  <data name="MuHelperMaximumLevel" xml:space="preserve">
+    <value>Không thể dùng MU Helper sau cấp {0}.</value>
+  </data>
+  <data name="MuHelperRequiresMoney" xml:space="preserve">
+    <value>MU Helper cần {0} zen.</value>
+  </data>
+  <data name="AlreadyInDuel" xml:space="preserve">
+    <value>Bạn đang trong một trận đấu tay đôi.</value>
+  </data>
+  <data name="OtherPlayerAlreadyInDuel" xml:space="preserve">
+    <value>Người chơi kia đang trong một trận đấu tay đôi.</value>
+  </data>
+  <data name="DuelChannelIsFull" xml:space="preserve">
+    <value>Kênh đấu tay đôi đã đầy.</value>
+  </data>
+  <data name="DuelRequestMustBeOnSameMap" xml:space="preserve">
+    <value>Chỉ có thể đấu tay đôi với người chơi cùng bản đồ.</value>
+  </data>
+  <data name="NoDuelDuringMiniGame" xml:space="preserve">
+    <value>Không thể đấu tay đôi khi đang tham gia mini game.</value>
+  </data>
+  <data name="NoDuelWhileBeingPlayerKiller" xml:space="preserve">
+    <value>Không thể đấu tay đôi khi bạn đang là sát thủ (PK).</value>
+  </data>
+  <data name="NoDuelWithPlayerKiller" xml:space="preserve">
+    <value>Không thể đấu tay đôi với sát thủ (PK).</value>
+  </data>
+  <data name="NoDuelDuringGuildWar" xml:space="preserve">
+    <value>Không thể đấu tay đôi khi đang chiến tranh bang hội.</value>
+  </data>
+  <data name="NoDuelDuringSelfDefense" xml:space="preserve">
+    <value>Không thể đấu tay đôi khi đang tự vệ.</value>
+  </data>
+  <data name="NoDuelWithOpenedNpcDialog" xml:space="preserve">
+    <value>Không thể đấu tay đôi khi đang mở hộp thoại NPC.</value>
+  </data>
+  <data name="NoDuelWithWrongState" xml:space="preserve">
+    <value>Không thể đấu tay đôi khi một trong hai người chơi ở trạng thái không phù hợp.</value>
+  </data>
+  <data name="ItemEffectNotFound" xml:space="preserve">
+    <value>Không tìm thấy hiệu ứng của vật phẩm.</value>
+  </data>
+  <data name="InvalidLostMap" xml:space="preserve">
+    <value>Bản đồ bị mất không hợp lệ.</value>
+  </data>
+  <data name="NoKalimaGateOnEventMap" xml:space="preserve">
+    <value>Không thể tạo cổng Kalima trên bản đồ sự kiện.</value>
+  </data>
+  <data name="NoKalimaGateInKalima" xml:space="preserve">
+    <value>Không thể tạo cổng Kalima trong Kalima.</value>
+  </data>
+  <data name="NoKalimaGateInSafezone" xml:space="preserve">
+    <value>Không thể tạo cổng Kalima trong vùng an toàn.</value>
+  </data>
+  <data name="UndefinedGateNpc" xml:space="preserve">
+    <value>Chưa định nghĩa NPC cổng.</value>
+  </data>
+  <data name="KalimaEntranceNotFound" xml:space="preserve">
+    <value>Không tìm thấy lối vào Kalima.</value>
+  </data>
+  <data name="EventMapCreatedOnEntranceWithoutTimetable" xml:space="preserve">
+    <value>Bản đồ sự kiện được tạo khi vào. Không có lịch cố định.</value>
+  </data>
+  <data name="EventNotImplementedYet" xml:space="preserve">
+    <value>Sự kiện này chưa được hỗ trợ.</value>
+  </data>
+  <data name="AddingMultiplePointsWhileMiniGameNotAllowed" xml:space="preserve">
+    <value>Không được cộng nhiều điểm khi đang chơi mini game.</value>
+  </data>
+  <data name="LoginAttemptWarning" xml:space="preserve">
+    <value>Có người khác vừa đăng nhập vào tài khoản này. Nếu không phải bạn, hãy đổi mật khẩu.</value>
+  </data>
+  <data name="RequestedLanguageNotFound" xml:space="preserve">
+    <value>Không tìm thấy ngôn ngữ '{0}'.</value>
+  </data>
+  <data name="LanguageChanged" xml:space="preserve">
+    <value>Đã đổi ngôn ngữ sang '{0}' ({1}).</value>
+  </data>
+  <data name="AvailableLanguagesCaption" xml:space="preserve">
+    <value>Các ngôn ngữ có sẵn:</value>
+  </data>
+  <data name="AccountHasBeenBanned" xml:space="preserve">
+    <value>[{0}] Tài khoản {1} đã bị khóa.</value>
+  </data>
+  <data name="AccountOfHasBeenBanned" xml:space="preserve">
+    <value>[{0}] Tài khoản của {1} đã bị khóa.</value>
+  </data>
+  <data name="AccountChatBannedResult" xml:space="preserve">
+    <value>[{0}] Tài khoản của {1} bị cấm chat {2} phút</value>
+  </data>
+  <data name="YouAreChatBanned" xml:space="preserve">
+    <value>Bạn bị cấm chat {0} phút</value>
+  </data>
+  <data name="YourChatBanRemovedByGameMaster" xml:space="preserve">
+    <value>GM đã gỡ lệnh cấm chat của bạn.</value>
+  </data>
+  <data name="ChatBanRemoved" xml:space="preserve">
+    <value>[{0}] Đã gỡ lệnh cấm chat cho tài khoản của {1}.</value>
+  </data>
+  <data name="MonsterNotFoundByNumber" xml:space="preserve">
+    <value>Không tìm thấy quái vật số {0}.</value>
+  </data>
+  <data name="MonsterCreatedByGameMaster" xml:space="preserve">
+    <value>Đã tạo quái vật số {0}, id: {1}.</value>
+  </data>
+  <data name="CommandResultPlayerDisconnected" xml:space="preserve">
+    <value>[{0}] {1} đã bị ngắt kết nối.</value>
+  </data>
+  <data name="LevelInformation" xml:space="preserve">
+    <value>Cấp của '{0}': {1}.</value>
+  </data>
+  <data name="LevelUpPointsInfo" xml:space="preserve">
+    <value>Điểm lên cấp của '{0}': {1}.</value>
+  </data>
+  <data name="MasterLevelInfo" xml:space="preserve">
+    <value>Cấp Master của '{0}': {1}.</value>
+  </data>
+  <data name="MasterLevelUpPointsInfo" xml:space="preserve">
+    <value>Điểm Master của '{0}': {1}.</value>
+  </data>
+  <data name="MoneyInfo" xml:space="preserve">
+    <value>Tiền của '{0}': {1}.</value>
+  </data>
+  <data name="ResetsInfo" xml:space="preserve">
+    <value>Số lần reset của '{0}': {1}.</value>
+  </data>
+  <data name="ResetSystemInactive" xml:space="preserve">
+    <value>Máy chủ này chưa bật hệ thống reset.</value>
+  </data>
+  <data name="StatPointInfo" xml:space="preserve">
+    <value>Chỉ số của '{0}': {1}.</value>
+  </data>
+  <data name="GuildDisconnectResult" xml:space="preserve">
+    <value>[{0}] {1} đã bị ngắt kết nối.</value>
+  </data>
+  <data name="MovedByGameMaster" xml:space="preserve">
+    <value>Bạn đã được GM di chuyển.</value>
+  </data>
+  <data name="MovedPlayerResult" xml:space="preserve">
+    <value>[{0}] Đã chuyển {1} đến {2} tại {3}, {4}</value>
+  </data>
+  <data name="ItemCreatedResult" xml:space="preserve">
+    <value>[{0}] Đã tạo {1}</value>
+  </data>
+  <data name="ItemGroupNumberNotExists" xml:space="preserve">
+    <value>{0} {1} không tồn tại.</value>
+  </data>
+  <data name="ItemLevelExceeded" xml:space="preserve">
+    <value>Cấp không được lớn hơn {0}.</value>
+  </data>
+  <data name="MonsterNotFoundById" xml:space="preserve">
+    <value>Không tìm thấy quái vật có id {0}.</value>
+  </data>
+  <data name="InvalidMerchantId" xml:space="preserve">
+    <value>ID NPC "{0}" không hợp lệ. Hãy nhập ID của một NPC bán hàng.</value>
+  </data>
+  <data name="NpcIsNotMerchant" xml:space="preserve">
+    <value>Không phải NPC bán hàng hợp lệ.</value>
+  </data>
+  <data name="OnlineCountInfo" xml:space="preserve">
+    <value>[{0}] {1} GM và {2} người chơi đang online</value>
+  </data>
+  <data name="NoWarehouseNpcFound" xml:space="preserve">
+    <value>Không tìm thấy NPC thủ kho</value>
+  </data>
+  <data name="PlayerKillLevelRangeError" xml:space="preserve">
+    <value>Cấp PK phải từ {0} đến {1}.</value>
+  </data>
+  <data name="PlayerKillCountMustBePositive" xml:space="preserve">
+    <value>Số lần PK phải lớn hơn 0.</value>
+  </data>
+  <data name="PlayerKillStateChangeResult" xml:space="preserve">
+    <value>[{0}] Đã đổi trạng thái của {1} thành {2} với {3} lần giết người trong {4} phút</value>
+  </data>
+  <data name="PkStatusClearedByGameMaster" xml:space="preserve">
+    <value>GM đã xóa trạng thái PK của bạn.</value>
+  </data>
+  <data name="PkClearedResult" xml:space="preserve">
+    <value>[{0}] Đã xóa số lần giết người của {1}.</value>
+  </data>
+  <data name="NpcNotFoundById" xml:space="preserve">
+    <value>Không tìm thấy NPC có id {0}.</value>
+  </data>
+  <data name="NpcRemovedById" xml:space="preserve">
+    <value>Đã xóa NPC có id {0}.</value>
+  </data>
+  <data name="InvalidCharacterLevel" xml:space="preserve">
+    <value>Cấp không hợp lệ - phải từ 1 đến {0}.</value>
+  </data>
+  <data name="SetLevelResult" xml:space="preserve">
+    <value>Đã đặt cấp thành {0}.</value>
+  </data>
+  <data name="InvalidLevelUpPoints" xml:space="preserve">
+    <value>Điểm lên cấp không hợp lệ - phải lớn hơn hoặc bằng 0.</value>
+  </data>
+  <data name="SetLevelUpPointsResult" xml:space="preserve">
+    <value>Đã đặt điểm lên cấp thành {0}.</value>
+  </data>
+  <data name="SetMasterLevelResult" xml:space="preserve">
+    <value>Đã đặt cấp Master thành {0}.</value>
+  </data>
+  <data name="InvalidMasterLevelUpPoints" xml:space="preserve">
+    <value>Điểm Master không hợp lệ - phải lớn hơn hoặc bằng 0.</value>
+  </data>
+  <data name="SetMasterLevelUpPointsResult" xml:space="preserve">
+    <value>Đã đặt điểm Master thành {0}.</value>
+  </data>
+  <data name="InvalidMoneyAmount" xml:space="preserve">
+    <value>Số tiền không hợp lệ - phải từ 0 đến {0}.</value>
+  </data>
+  <data name="SetMoneyResult" xml:space="preserve">
+    <value>Đã đặt tiền thành {0}.</value>
+  </data>
+  <data name="InvalidResetsAmount" xml:space="preserve">
+    <value>Số lần reset không hợp lệ - phải lớn hơn 0.</value>
+  </data>
+  <data name="InvalidResetsWithLimits" xml:space="preserve">
+    <value>Số lần reset không hợp lệ - phải từ 0 đến {0}.</value>
+  </data>
+  <data name="SetResetsResult" xml:space="preserve">
+    <value>Đã đặt số lần reset thành {0}.</value>
+  </data>
+  <data name="InvalidStatValue" xml:space="preserve">
+    <value>{0} không hợp lệ - phải lớn hơn 1.</value>
+  </data>
+  <data name="InvalidStatValueRange" xml:space="preserve">
+    <value>{0} không hợp lệ - phải từ 0 đến {1}.</value>
+  </data>
+  <data name="SetStatResult" xml:space="preserve">
+    <value>Đã đặt {0} thành {1} cho người chơi {2}.</value>
+  </data>
+  <data name="UnbanAccountResult" xml:space="preserve">
+    <value>[{0}] Đã mở khóa tài khoản {1}.</value>
+  </data>
+  <data name="UnbanAccountOfCharacterResult" xml:space="preserve">
+    <value>[{0}] Đã mở khóa tài khoản của {1}.</value>
+  </data>
+  <data name="KanturuMayaRises" xml:space="preserve">
+    <value>Maya trỗi dậy từ đáy Tháp Tinh Luyện!</value>
+  </data>
+  <data name="KanturuPhase1Start" xml:space="preserve">
+    <value>Giai đoạn 1: Tiêu diệt quái vật để phá phong ấn sức mạnh của Maya!</value>
+  </data>
+  <data name="KanturuMayaLeftHandAppeared" xml:space="preserve">
+    <value>Maya (Tay Trái) đã xuất hiện! Hãy tiêu diệt nó!</value>
+  </data>
+  <data name="KanturuPhase1Cleared" xml:space="preserve">
+    <value>Đã qua giai đoạn 1! Giai đoạn 2 bắt đầu sau 2 phút...</value>
+  </data>
+  <data name="KanturuPhase2Start" xml:space="preserve">
+    <value>Giai đoạn 2: Thêm thuộc hạ của Maya đã đến!</value>
+  </data>
+  <data name="KanturuMayaRightHandAppeared" xml:space="preserve">
+    <value>Maya (Tay Phải) đã xuất hiện! Hãy tiêu diệt nó!</value>
+  </data>
+  <data name="KanturuPhase2Cleared" xml:space="preserve">
+    <value>Đã qua giai đoạn 2! Giai đoạn 3 bắt đầu sau 2 phút...</value>
+  </data>
+  <data name="KanturuPhase3Start" xml:space="preserve">
+    <value>Giai đoạn 3: Đợt tấn công cuối cùng đang đến!</value>
+  </data>
+  <data name="KanturuBothMayaHandsAppeared" xml:space="preserve">
+    <value>Cả hai tay của Maya đã xuất hiện! Hãy tiêu diệt cả hai!</value>
+  </data>
+  <data name="KanturuMayaHandsFallen" xml:space="preserve">
+    <value>Hai tay của Maya đã gục ngã! Nhặt chiến lợi phẩm đi — Nightmare sẽ thức tỉnh sau 10 giây...</value>
+  </data>
+  <data name="KanturuNightmareGuardiansAppeared" xml:space="preserve">
+    <value>Hộ vệ của Nightmare đã xuất hiện! NIGHTMARE thức tỉnh sau 3 giây!</value>
+  </data>
+  <data name="KanturuNightmareAppeared" xml:space="preserve">
+    <value>NIGHTMARE đã xuất hiện! Hạ gục hắn để giành chiến thắng!</value>
+  </data>
+  <data name="KanturuNightmareTeleport2" xml:space="preserve">
+    <value>Nightmare đã dịch chuyển! Đừng để hắn trốn thoát!</value>
+  </data>
+  <data name="KanturuNightmareTeleport3" xml:space="preserve">
+    <value>Nightmare lại dịch chuyển! Tiếp tục tấn công!</value>
+  </data>
+  <data name="KanturuNightmareTeleport4" xml:space="preserve">
+    <value>Nightmare đang ở thế cùng! Kết liễu hắn đi!</value>
+  </data>
+  <data name="KanturuVictory" xml:space="preserve">
+    <value>Nightmare đã bị đánh bại! Tháp Tinh Luyện Kanturu thuộc về các bạn!</value>
+  </data>
+  <data name="KanturuRequiredItemDestroyed" xml:space="preserve">
+    <value>{0} của bạn đã bị phá hủy! Bạn bị đẩy ra khỏi Tháp Tinh Luyện Kanturu.</value>
+  </data>
+  <data name="KanturuBarrierOpening" xml:space="preserve">
+    <value>Kết giới đã mở — tòa tháp đang chờ!</value>
+  </data>
+  <data name="KanturuTowerConquered" xml:space="preserve">
+    <value>Đã chinh phục Tháp Tinh Luyện Kanturu! Tòa tháp đã mở.</value>
+  </data>
+  <data name="KanturuTowerClosingWarning" xml:space="preserve">
+    <value>Tháp Kanturu sẽ đóng sau 5 phút!</value>
+  </data>
+  <data name="KanturuTowerClosed" xml:space="preserve">
+    <value>Tháp Kanturu đã đóng.</value>
+  </data>
+  <data name="KanturuDefeat" xml:space="preserve">
+    <value>Sự kiện Kanturu đã kết thúc. Chúc may mắn lần sau!</value>
+  </data>
+  <data name="BloodCastleArchangelAquiredMessageFormat" xml:space="preserve">
+    <value>{0} đã lấy được {1}</value>
+  </data>
+  <data name="PickupLimitReached" xml:space="preserve">
+    <value>Đã đạt giới hạn nhặt '{0}'.</value>
+  </data>
+  <data name="MoneyPickupLimitReached" xml:space="preserve">
+    <value>Bạn không thể mang thêm zen.</value>
+  </data>
+  <data name="NotEnoughMoneyToEnter" xml:space="preserve">
+    <value>Không đủ zen để vào {0}.</value>
+  </data>
+  <data name="MiniGameStartsInMinutesFormat" xml:space="preserve">
+    <value>{0} bắt đầu sau {1} phút.</value>
+  </data>
+  <data name="MiniGameCantStartWithLessThanPlayers" xml:space="preserve">
+    <value>Không thể bắt đầu khi có ít hơn {0} người chơi.</value>
+  </data>
+  <data name="SkipWaitNotInMiniGame" xml:space="preserve">
+    <value>Bạn cần ở trong sự kiện mini game để bỏ qua thời gian chờ.</value>
+  </data>
+  <data name="SkipWaitRequested" xml:space="preserve">
+    <value>Đã bỏ qua thời gian chờ hiện tại.</value>
+  </data>
+  <data name="SkipWaitAnnouncedFormat" xml:space="preserve">
+    <value>{0} đã bỏ qua thời gian chờ. Sự kiện tiếp tục!</value>
+  </data>
+  <data name="SkipWaitNothingToSkip" xml:space="preserve">
+    <value>Hiện không có thời gian chờ để bỏ qua. Sự kiện đang diễn ra.</value>
+  </data>
+  <data name="MiniGameForceRestartFormat" xml:space="preserve">
+    <value>Sự kiện {0} đang chạy đã bị dừng. Lượt mới sẽ sớm bắt đầu.</value>
+  </data>
+  <data name="MiniGameForceStartInitiatedFormat" xml:space="preserve">
+    <value>{0} sẽ sớm bắt đầu.</value>
+  </data>
+  <data name="MiniGameForceStartUnavailableFormat" xml:space="preserve">
+    <value>Sự kiện {0} không có trên máy chủ game này.</value>
+  </data>
+  <data name="KillAllMonstersFormat" xml:space="preserve">
+    <value>Đã tiêu diệt {0} quái vật.</value>
+  </data>
+  <data name="TalkingNotImplementedFormat" xml:space="preserve">
+    <value>Chưa hỗ trợ nói chuyện với NPC này ({0}, {1}).</value>
+  </data>
+  <data name="BloodCastleCrystalStatusDestroyed" xml:space="preserve">
+    <value>{0} đã phá hủy Tượng Pha Lê!</value>
+  </data>
+  <data name="CharacterWithNameAlreadyExists" xml:space="preserve">
+    <value>Đã có nhân vật trùng tên.</value>
+  </data>
+  <data name="CantDeleteGuildMember" xml:space="preserve">
+    <value>Không thể xóa thành viên bang hội. Hãy cho nhân vật rời bang trước.</value>
+  </data>
+  <data name="NotEnoughLevelUpPointsAvailable" xml:space="preserve">
+    <value>Không đủ điểm lên cấp.</value>
+  </data>
+  <data name="MaximumAttributeValueReachedFormat" xml:space="preserve">
+    <value>Đã đạt tối đa {0} {1}.</value>
+  </data>
+  <data name="AttributeNotAvailable" xml:space="preserve">
+    <value>Thuộc tính không khả dụng.</value>
+  </data>
+  <data name="ChatBanMinutesRemaining" xml:space="preserve">
+    <value>Cấm chat: còn {0} phút.</value>
+  </data>
+  <data name="ChatBanSecondsRemaining" xml:space="preserve">
+    <value>Cấm chat: còn {0} giây.</value>
+  </data>
+  <data name="WrongSecurityCode" xml:space="preserve">
+    <value>Sai mã bảo mật.</value>
+  </data>
+  <data name="UsingThisItemNotImplemented" xml:space="preserve">
+    <value>Chưa hỗ trợ dùng vật phẩm này.</value>
+  </data>
+  <data name="ItemUnknown" xml:space="preserve">
+    <value>Vật phẩm không xác định</value>
+  </data>
+  <data name="InventoryFull" xml:space="preserve">
+    <value>Hòm đồ đã đầy</value>
+  </data>
+  <data name="NotEnoughMoney" xml:space="preserve">
+    <value>Bạn không đủ tiền</value>
+  </data>
+  <data name="NoItemToRepair" xml:space="preserve">
+    <value>Không có vật phẩm để sửa.</value>
+  </data>
+  <data name="NotEnoughMoneyToRepair" xml:space="preserve">
+    <value>Bạn không đủ tiền để sửa.</value>
+  </data>
+  <data name="YouLackOfJewels" xml:space="preserve">
+    <value>Bạn không đủ ngọc.</value>
+  </data>
+  <data name="StackedJewelNotFound" xml:space="preserve">
+    <value>Không tìm thấy ngọc đã gộp.</value>
+  </data>
+  <data name="SelectedItemIsNotStackedJewel" xml:space="preserve">
+    <value>Vật phẩm được chọn không phải ngọc đã gộp.</value>
+  </data>
+  <data name="InventoryNotEnoughSpace" xml:space="preserve">
+    <value>Hòm đồ không đủ chỗ.</value>
+  </data>
+  <data name="TheVaultIsLocked" xml:space="preserve">
+    <value>Rương đồ đang bị khóa.</value>
+  </data>
+  <data name="CantEquipItemDuringEvent" xml:space="preserve">
+    <value>Không thể trang bị vật phẩm này trong sự kiện.</value>
+  </data>
+  <data name="YouCantWearThisItem" xml:space="preserve">
+    <value>Bạn không thể mặc vật phẩm này.</value>
+  </data>
+  <data name="ItemIsBoundToInventoryOfCharacter" xml:space="preserve">
+    <value>Vật phẩm này bị khóa vào hòm đồ của nhân vật này.</value>
+  </data>
+  <data name="ItemCannotBeDropped" xml:space="preserve">
+    <value>Không thể vứt vật phẩm này.</value>
+  </data>
+  <data name="ItemCannotBeRepaired" xml:space="preserve">
+    <value>Không thể sửa vật phẩm này.</value>
+  </data>
+  <data name="ItemCannotBeSoldInPersonalStore" xml:space="preserve">
+    <value>Không thể bán vật phẩm này ở cửa hàng cá nhân.</value>
+  </data>
+  <data name="ItemCannotBeSoldToNpc" xml:space="preserve">
+    <value>Không thể bán vật phẩm này.</value>
+  </data>
+  <data name="ItemCannotBeStored" xml:space="preserve">
+    <value>Không thể cất vật phẩm này vào rương đồ.</value>
+  </data>
+  <data name="ItemCannotBeTraded" xml:space="preserve">
+    <value>Không thể giao dịch vật phẩm này.</value>
+  </data>
+  <data name="NotEnoughMoneyToSendLetter" xml:space="preserve">
+    <value>Không đủ zen để gửi thư.</value>
+  </data>
+  <data name="ErrorDuringSendingLetter" xml:space="preserve">
+    <value>Rất tiếc, đã có lỗi khi gửi thư.</value>
+  </data>
+  <data name="MuHelperIsDisabled" xml:space="preserve">
+    <value>MU Helper đã bị tắt</value>
+  </data>
+  <data name="MuHelperCantHandleStatus" xml:space="preserve">
+    <value>MU Helper không xử lý được trạng thái: {0}</value>
+  </data>
+  <data name="PartyNotPossibleDuringEvent" xml:space="preserve">
+    <value>Không thể lập nhóm trong sự kiện này.</value>
+  </data>
+  <data name="PlayerIsAlreadyInParty" xml:space="preserve">
+    <value>{0} đã ở trong một nhóm.</value>
+  </data>
+  <data name="YouAreNotPartyMaster" xml:space="preserve">
+    <value>Bạn không phải trưởng nhóm.</value>
+  </data>
+  <data name="RequestedPlayerForParty" xml:space="preserve">
+    <value>Đã mời {0} vào nhóm.</value>
+  </data>
+  <data name="SellerInventoryFull" xml:space="preserve">
+    <value>Hòm đồ của người bán đã đầy.</value>
+  </data>
+  <data name="PlayerStoreNotOpen" xml:space="preserve">
+    <value>Cửa hàng của người chơi chưa mở.</value>
+  </data>
+  <data name="CharacterTooStrongMessage" xml:space="preserve">
+    <value>Bạn đã đủ mạnh để tự mình chiến đấu.</value>
+  </data>
+  <data name="NotEnoughMoneyToProceed" xml:space="preserve">
+    <value>Không đủ tiền để tiếp tục</value>
+  </data>
+  <data name="MissingMapRequirement" xml:space="preserve">
+    <value>Thiếu điều kiện để vào bản đồ: {0}</value>
+  </data>
+  <data name="UnexpectedErrorDuringClosingTrade" xml:space="preserve">
+    <value>Đã có lỗi bất ngờ khi kết thúc giao dịch.</value>
+  </data>
+  <data name="UncheckTradeAcceptButtonFirst" xml:space="preserve">
+    <value>Hãy bỏ chọn nút đồng ý giao dịch trước</value>
+  </data>
+  <data name="LevelTooLowToEnterMap" xml:space="preserve">
+    <value>Cấp của bạn quá thấp để vào bản đồ này.</value>
+  </data>
+  <data name="HappyHourEventHasBeenStarted" xml:space="preserve">
+    <value>Sự kiện Happy Hour đã bắt đầu!</value>
+  </data>
+  <data name="SelfDefenseInitiatedFormat" xml:space="preserve">
+    <value>Tự vệ được kích hoạt do {0} tấn công {1}!</value>
+  </data>
+  <data name="SelfDefenseDiminishesFormat" xml:space="preserve">
+    <value>Tự vệ của {0} đối với {1} đã hết.</value>
+  </data>
+  <data name="ResetNotEnabled" xml:space="preserve">
+    <value>Chưa bật reset.</value>
+  </data>
+  <data name="CantResetWithOpenedWindows" xml:space="preserve">
+    <value>Không thể reset khi đang mở cửa sổ.</value>
+  </data>
+  <data name="NotEnteredTheGame" xml:space="preserve">
+    <value>Chưa vào game.</value>
+  </data>
+  <data name="ResetNotConfigured" xml:space="preserve">
+    <value>Chưa cấu hình reset.</value>
+  </data>
+  <data name="NextResetInfoCompactWithItem" xml:space="preserve">
+    <value>Reset #{0}: cần cấp {1}, zen {2}, {3} x {4}; nhận {5} điểm, tổng {6}</value>
+  </data>
+  <data name="NextResetInfoCompactNoItem" xml:space="preserve">
+    <value>Reset #{0}: cần cấp {1}, zen {2}; nhận {3} điểm, tổng {4}</value>
+  </data>
+  <data name="RequiredLevelForReset" xml:space="preserve">
+    <value>Cấp cần để reset là {0}.</value>
+  </data>
+  <data name="MaximumResetsReached" xml:space="preserve">
+    <value>Đã đạt số lần reset tối đa {0}.</value>
+  </data>
+  <data name="NotEnoughItemsForReset" xml:space="preserve">
+    <value>Bạn không đủ vật phẩm để reset, cần {0} x {1}.</value>
+  </data>
+  <data name="NotEnoughMoneyForReset" xml:space="preserve">
+    <value>Bạn không đủ tiền để reset, cần {0} zen.</value>
+  </data>
+  <data name="DuelBattleBeginsInSecondsFormat" xml:space="preserve">
+    <value>Trận đấu bắt đầu sau {0} giây</value>
+  </data>
+  <data name="LetterInvalid" xml:space="preserve">
+    <value>Thư không hợp lệ.</value>
+  </data>
+  <data name="OpenStorePlayerNotFound" xml:space="preserve">
+    <value>Mở cửa hàng: không tìm thấy người chơi.</value>
+  </data>
+  <data name="PlayerNamesDontMatch" xml:space="preserve">
+    <value>Tên người chơi không khớp. {0} &lt;&gt; {1}</value>
+  </data>
+  <data name="TradePartnerNotFound" xml:space="preserve">
+    <value>Không tìm thấy đối tác giao dịch.</value>
+  </data>
+  <data name="UnknownWarpIndex" xml:space="preserve">
+    <value>Không rõ điểm dịch chuyển {0}</value>
+  </data>
+  <data name="LevelUpCongrats" xml:space="preserve">
+    <value>Chúc mừng, bạn đã lên cấp {0}.</value>
+  </data>
+  <data name="MasterLevelUpCongrats" xml:space="preserve">
+    <value>Chúc mừng, bạn đã lên cấp Master {0}.</value>
+  </data>
+  <data name="YouGotKilledBy" xml:space="preserve">
+    <value>Bạn đã bị {0} hạ gục</value>
+  </data>
+  <data name="DisconnectedByGameMaster" xml:space="preserve">
+    <value>Bạn đã bị GM ngắt kết nối.</value>
+  </data>
+  <data name="DisconnectedByAdmin" xml:space="preserve">
+    <value>Bạn đã bị quản trị viên ngắt kết nối.</value>
+  </data>
+  <data name="TemporaryBanByGameMaster" xml:space="preserve">
+    <value>Tài khoản của bạn đã bị GM khóa tạm thời.</value>
+  </data>
+  <data name="CommandExtensions_RequiredArgumentMissing" xml:space="preserve">
+    <value>Chưa dùng tham số bắt buộc {0}.</value>
+  </data>
+  <data name="CommandExtensionsArgumentInvalidType" xml:space="preserve">
+    <value>Tham số {0} có kiểu không hợp lệ, cần giá trị kiểu {1}.</value>
+  </data>
+  <data name="CommandExtensionsInvalidArgumentCount" xml:space="preserve">
+    <value>Lệnh cần {0} tham số nhưng nhận được {1}.</value>
+  </data>
+  <data name="CharacterNameIsRequired" xml:space="preserve">
+    <value>Cần nhập tên nhân vật.</value>
+  </data>
+  <data name="DurationMustBeLongerThan0" xml:space="preserve">
+    <value>Thời lượng phải lớn hơn 0 phút.</value>
+  </data>
+  <data name="UnknownAttribute" xml:space="preserve">
+    <value>Thuộc tính không xác định: '{0}'.</value>
+  </data>
+  <data name="CharacterHasNoStatAttribute" xml:space="preserve">
+    <value>Nhân vật không có chỉ số '{0}'.</value>
+  </data>
+  <data name="OfflineLevelingStarted" xml:space="preserve">
+    <value>Đã bắt đầu treo máy offline. Bạn có thể đăng nhập lại bất cứ lúc nào để dừng.</value>
+  </data>
+  <data name="OfflineLevelingFailed" xml:space="preserve">
+    <value>Không thể bắt đầu treo máy offline. Hãy thử lại ở chỗ an toàn.</value>
+  </data>
+  <data name="OfflineLevelingAlreadyActive" xml:space="preserve">
+    <value>Tài khoản này đang treo máy offline rồi.</value>
+  </data>
+  <data name="OfflineLevelingMustBeAlive" xml:space="preserve">
+    <value>Bạn phải còn sống để bắt đầu treo máy offline.</value>
+  </data>
+  <data name="OfflineLevelingNotOnMap" xml:space="preserve">
+    <value>Bạn phải ở trên bản đồ để bắt đầu treo máy offline.</value>
+  </data>
+  <data name="OfflineLevelingInMiniGame" xml:space="preserve">
+    <value>Không thể treo máy offline trong sự kiện.</value>
+  </data>
+  <data name="OfflineLevelingNoCharacterSelected" xml:space="preserve">
+    <value>Chưa chọn nhân vật.</value>
+  </data>
+  <data name="OfflineLevelingMuHelperNotRunning" xml:space="preserve">
+    <value>MU Helper phải đang chạy để bắt đầu treo máy offline.</value>
+  </data>
+  <data name="StatResetNotEnabled" xml:space="preserve">
+    <value>Chưa bật reset chỉ số.</value>
+  </data>
+  <data name="StatResetNotConfigured" xml:space="preserve">
+    <value>Chưa cấu hình reset chỉ số.</value>
+  </data>
+  <data name="RequiredLevelForStatReset" xml:space="preserve">
+    <value>Cấp cần để reset chỉ số là {0}.</value>
+  </data>
+  <data name="NotEnoughMoneyForStatReset" xml:space="preserve">
+    <value>Bạn không đủ tiền để reset chỉ số, cần {0} zen.</value>
+  </data>
+  <data name="NotEnoughItemsForStatReset" xml:space="preserve">
+    <value>Bạn không đủ vật phẩm để reset chỉ số, cần {0} x {1}.</value>
+  </data>
+  <data name="CantResetStatsNotInSafezone" xml:space="preserve">
+    <value>Chỉ có thể reset chỉ số trong vùng an toàn.</value>
+  </data>
+  <data name="CantResetStatsWithOpenedWindows" xml:space="preserve">
+    <value>Không thể reset chỉ số khi đang mở cửa sổ.</value>
+  </data>
+  <data name="StatResetChatCommandDisabled" xml:space="preserve">
+    <value>Lệnh /resetstats đã bị tắt.</value>
+  </data>
+  <data name="StatsResetSuccessfully" xml:space="preserve">
+    <value>Đã reset chỉ số. Bạn có {0} điểm lên cấp.</value>
+  </data>
+  <data name="InvasionMonsterDefeated" xml:space="preserve">
+    <value>{0} đã đánh bại {1} {2}!</value>
+  </data>
+  <data name="PkClearCommandOnlyForGameMasters" xml:space="preserve">
+    <value>Lệnh này chỉ dành cho GM.</value>
+  </data>
+  <data name="PkClearOnlyClearOwnPk" xml:space="preserve">
+    <value>Bạn chỉ có thể xóa trạng thái PK của chính mình.</value>
+  </data>
+  <data name="PkClearTargetNotPlayerKiller" xml:space="preserve">
+    <value>{0} không phải sát thủ.</value>
+  </data>
+  <data name="PkClearYouAreNotPlayerKiller" xml:space="preserve">
+    <value>Bạn không phải sát thủ.</value>
+  </data>
+  <data name="ItemDoesNotBelongToYou" xml:space="preserve">
+    <value>Vật phẩm này không thuộc về bạn.</value>
+  </data>
+  <data name="CharacterNotStrongEnoughMessage" xml:space="preserve">
+    <value>Bạn chưa đủ mạnh cho việc này.</value>
+  </data>
+  <data name="DoppelgangerIceWalkerAppeared" xml:space="preserve">
+    <value>Ice Walker đã xuất hiện! Hãy tiêu diệt nó trong một phút, nếu không quái vật tiếp theo sẽ mạnh hơn.</value>
+  </data>
+  <data name="DoppelgangerIceWalkerEscaped" xml:space="preserve">
+    <value>Ice Walker đã trốn thoát! Quái vật tiếp theo sẽ mạnh hơn.</value>
+  </data>
+  <data name="DoppelgangerIceWalkerKilled" xml:space="preserve">
+    <value>Ice Walker đã bị đánh bại!</value>
+  </data>
+  <data name="RaklionSelupanAppeared" xml:space="preserve">
+    <value>Selupan đã xuất hiện. Cổng Ổ Trứng sẽ đóng sau {0} phút.</value>
+  </data>
+  <data name="RaklionHatcheryClosed" xml:space="preserve">
+    <value>Cổng Ổ Trứng đã đóng.</value>
+  </data>
+  <data name="RaklionHatcheryOpensIn" xml:space="preserve">
+    <value>Cổng Ổ Trứng sẽ mở sau {0}.</value>
+  </data>
+  <data name="RaklionHatcheryIsClosed" xml:space="preserve">
+    <value>Cổng Ổ Trứng đã đóng, bạn không thể vào.</value>
+  </data>
+  <data name="RaklionHatcheryOpened" xml:space="preserve">
+    <value>Cổng Ổ Trứng đã mở.</value>
+  </data>
+  <data name="RaklionSelupanDefeated" xml:space="preserve">
+    <value>{0} đã đánh bại Selupan! Cổng Ổ Trứng sẽ mở sau {1}.</value>
+  </data>
+  <data name="RaklionBattleFailed" xml:space="preserve">
+    <value>Trận chiến với Selupan đã thất bại. Cổng Ổ Trứng sẽ mở sau {0}.</value>
+  </data>
+  <data name="RaklionDurationHoursMinutes" xml:space="preserve">
+    <value>{0} giờ {1} phút</value>
+  </data>
+  <data name="RaklionDurationMinutes" xml:space="preserve">
+    <value>{0} phút</value>
+  </data>
+  <data name="ImperialGuardianLevelTooLow" xml:space="preserve">
+    <value>Cần tối thiểu cấp {0} để vào Pháo Đài Hộ Vệ Hoàng Gia.</value>
+  </data>
+  <data name="GensBattleZoneMembersOnly" xml:space="preserve">
+    <value>Chỉ thành viên gia tộc Gens mới được vào khu chiến.</value>
+  </data>
+  <data name="GensContributionGainedFormat" xml:space="preserve">
+    <value>Bạn nhận được {0} điểm cống hiến.</value>
+  </data>
+  <data name="GensContributionLostFormat" xml:space="preserve">
+    <value>Bạn mất {0} điểm cống hiến.</value>
+  </data>
+  <data name="GensKillAbuseWarningFormat" xml:space="preserve">
+    <value>Gần đây bạn đã giết {0} {1} lần. Từ lần giết thứ {2}, bạn sẽ không nhận điểm cống hiến từ {0} nữa.</value>
+  </data>
+  <data name="GensKillAbuseLimitFormat" xml:space="preserve">
+    <value>Gần đây bạn đã giết {0} quá nhiều lần nên không nhận điểm cống hiến.</value>
+  </data>
+  <data name="GensNoPartyWithOtherGens" xml:space="preserve">
+    <value>Không thể lập nhóm với thành viên Gens đối địch.</value>
+  </data>
+  <data name="GensNoPartyInBattleZone" xml:space="preserve">
+    <value>Không thể lập nhóm trong khu chiến.</value>
+  </data>
+  <data name="GensPartyLeftInBattleZone" xml:space="preserve">
+    <value>Khu chiến không cho phép lập nhóm nên bạn đã rời nhóm.</value>
+  </data>
+  <data name="GensRequiredToCreateGuild" xml:space="preserve">
+    <value>Bạn phải là thành viên Gens mới được lập bang hội.</value>
+  </data>
+  <data name="EquipmentHasChangedMessage" xml:space="preserve">
+    <value>Trang bị đã thay đổi.</value>
+  </data>
+  <data name="SpeedHackWarning" xml:space="preserve">
+    <value>Cảnh báo: phát hiện hoạt động bất thường (kiểm tra tốc độ). Vi phạm nhiều lần sẽ bị hạn chế tài khoản.</value>
+  </data>
+  <data name="SummonPartyCountdownFormat" xml:space="preserve">
+    <value>Triệu hồi sau {0} giây...</value>
+  </data>
+  <data name="SummonPartyCanceled" xml:space="preserve">
+    <value>Đã hủy triệu hồi.</value>
+  </data>
+  <data name="CharacterInfoAccountNameFormat" xml:space="preserve">
+    <value>Tên tài khoản: {0}</value>
+  </data>
+  <data name="CharacterInfoFormat" xml:space="preserve">
+    <value>Id: {0}
+Tên: {1}
+Lớp: {2}
+Ô: {3}
+Ngày tạo: {4}
+Kinh nghiệm: {5}
+Điểm lên cấp: {6}
+Kinh nghiệm Master: {7}
+Điểm Master: {8}
+Vị trí: {9}({10}, {11})
+Số lần giết: {12}
+Số giây trạng thái còn lại: {13}
+Trạng thái: {14}
+Tình trạng: {15}
+Điểm quả đã dùng: {16}
+Điểm quả giảm đã dùng: {17}
+Mở rộng hòm đồ: {18}</value>
+  </data>
+  <data name="CrywolfNotify1" xml:space="preserve">
+    <value>Balgass đã liên minh với quân đội của Kundun và chuẩn bị tấn công Pháo Đài Crywolf.</value>
+  </data>
+  <data name="CrywolfNotify2" xml:space="preserve">
+    <value>Quân đội của Balgass đã sẵn sàng tấn công Pháo Đài Crywolf.</value>
+  </data>
+  <data name="CrywolfReady" xml:space="preserve">
+    <value>Quân đội của Balgass đang tiến về Pháo Đài Crywolf.</value>
+  </data>
+  <data name="CrywolfStart" xml:space="preserve">
+    <value>Quân đội của Balgass tấn công Pháo Đài Crywolf!</value>
+  </data>
+  <data name="CrywolfContractsStartInMinutes" xml:space="preserve">
+    <value>Giao ước với các tế đàn sói bắt đầu sau {0} phút.</value>
+  </data>
+  <data name="CrywolfContractsStartInSeconds" xml:space="preserve">
+    <value>Giao ước với các tế đàn sói bắt đầu sau {0} giây.</value>
+  </data>
+  <data name="CrywolfAttackStartsInMinutes" xml:space="preserve">
+    <value>Quân đội của Balgass tấn công sau {0} phút.</value>
+  </data>
+  <data name="CrywolfAttackStartsInSeconds" xml:space="preserve">
+    <value>Quân đội của Balgass tấn công sau {0} giây.</value>
+  </data>
+  <data name="CrywolfNoAltarContracted" xml:space="preserve">
+    <value>Không có sự bảo vệ của các Nữ Thần, tượng sói thần sẽ bị cướp mất.</value>
+  </data>
+  <data name="CrywolfStatueAttack" xml:space="preserve">
+    <value>Quân đội của Balgass bắt đầu tấn công tượng sói thần!</value>
+  </data>
+  <data name="CrywolfBalgassAppeared" xml:space="preserve">
+    <value>Balgass đang đến! Hãy bảo vệ tượng sói thần!</value>
+  </data>
+  <data name="CrywolfBalgassDefeated" xml:space="preserve">
+    <value>Balgass đã bị đánh bại nhờ sự giúp đỡ của các anh hùng!</value>
+  </data>
+  <data name="CrywolfBalgassAlive" xml:space="preserve">
+    <value>Balgass vẫn sống sót đến cuối trận.</value>
+  </data>
+  <data name="CrywolfDefenseSucceeded" xml:space="preserve">
+    <value>Phòng thủ thành công! Tượng sói thần đã được bảo vệ.</value>
+  </data>
+  <data name="CrywolfDefenseFailed" xml:space="preserve">
+    <value>Phòng thủ thất bại! Tượng sói thần đã bị Balgass chiếm.</value>
+  </data>
+  <data name="CrywolfRankResult" xml:space="preserve">
+    <value>Hạng MvP của bạn là {0}. Bạn nhận được {1} điểm kinh nghiệm.</value>
+  </data>
+  <data name="CrywolfCurrentScore" xml:space="preserve">
+    <value>Điểm MvP hiện tại của bạn là {0}.</value>
+  </data>
+  <data name="CrywolfBalgassKilled" xml:space="preserve">
+    <value>Balgass đã bị {0} tiêu diệt!</value>
+  </data>
+  <data name="CrywolfDarkElfKilled" xml:space="preserve">
+    <value>Thủ lĩnh Dark Elf ({0}) của quân đội Balgass đã bị {1} tiêu diệt!</value>
+  </data>
+  <data name="CrywolfContractAttempt" xml:space="preserve">
+    <value>{0} đang cố giao ước với tế đàn ({1})!</value>
+  </data>
+  <data name="CrywolfContractAttemptInfo" xml:space="preserve">
+    <value>Giao ước có hiệu lực sau {0} giây. Đừng di chuyển cho đến khi hoàn tất.</value>
+  </data>
+  <data name="CrywolfContractValid" xml:space="preserve">
+    <value>Bạn đã kết nối với tế đàn ({0}) của sói thần.</value>
+  </data>
+  <data name="CrywolfContractValidToOthers" xml:space="preserve">
+    <value>{0} đã kết nối Nữ Thần với tế đàn ({1}) của sói thần.</value>
+  </data>
+  <data name="CrywolfContractCancelled" xml:space="preserve">
+    <value>Kết nối với tế đàn ({0}) đã bị hủy.</value>
+  </data>
+  <data name="CrywolfAltarCooldown" xml:space="preserve">
+    <value>Chưa thể giao ước với tế đàn ({0}) của sói thần.</value>
+  </data>
+  <data name="CrywolfContractWrongPosition" xml:space="preserve">
+    <value>Bạn phải đứng trên tế đàn ({0}) của sói thần để giao ước.</value>
+  </data>
+  <data name="CrywolfContractRequirement" xml:space="preserve">
+    <value>Giao ước với tế đàn cần một Nữ Thần cấp {0} trở lên.</value>
+  </data>
+  <data name="CrywolfBarrierCreated" xml:space="preserve">
+    <value>Kết giới của tượng sói thần đã được tạo.</value>
+  </data>
+  <data name="CrywolfBarrierDisappeared" xml:space="preserve">
+    <value>Kết giới của tượng sói thần đã biến mất.</value>
+  </data>
+  <data name="CrywolfBarrierStatus" xml:space="preserve">
+    <value>Nữ Thần đang bảo vệ tượng sói thần: {0}, kết giới: {1}%.</value>
+  </data>
+  <data name="CrywolfBattleOnOtherServer" xml:space="preserve">
+    <value>Trận chiến Pháo Đài Crywolf diễn ra trên máy chủ khác.</value>
+  </data>
+  <data name="CrywolfRunsOnOtherServer" xml:space="preserve">
+    <value>Sự kiện Crywolf chạy trên máy chủ game {0}.</value>
+  </data>
+  <data name="CrywolfNotActive" xml:space="preserve">
+    <value>Sự kiện Crywolf chưa diễn ra.</value>
+  </data>
+  <data name="CrywolfProceeds" xml:space="preserve">
+    <value>Sự kiện Crywolf tiếp tục từ trạng thái {0}.</value>
+  </data>
+  <data name="CrywolfAltarNotAvailable" xml:space="preserve">
+    <value>Hiện không thể giao ước với tế đàn ({0}) của sói thần.</value>
+  </data>
+  <data name="CrywolfContractMounted" xml:space="preserve">
+    <value>Không thể giao ước với tế đàn khi đang cưỡi thú.</value>
+  </data>
+  <data name="GoblinPointsForPlayTime" xml:space="preserve">
+    <value>Bạn nhận được {0} Goblin Points nhờ thời gian chơi.</value>
+  </data>
+  <data name="CashShopVaultExtended" xml:space="preserve">
+    <value>Rương đồ của bạn đã được mở rộng.</value>
+  </data>
+  <data name="CashShopInventoryExtended" xml:space="preserve">
+    <value>Hòm đồ của bạn đã được mở rộng. Hãy chọn lại nhân vật để dùng chỗ mới.</value>
+  </data>
+  <data name="CashShopCharacterClassUnlocked" xml:space="preserve">
+    <value>Giờ bạn có thể tạo nhân vật lớp {0}.</value>
+  </data>
+  <data name="ShopCurrencyZen" xml:space="preserve">
+    <value>Zen</value>
+  </data>
+  <data name="ShopCurrencyWCoinC" xml:space="preserve">
+    <value>WCoin (C)</value>
+  </data>
+  <data name="ShopCurrencyWCoinP" xml:space="preserve">
+    <value>WCoin (P)</value>
+  </data>
+  <data name="ShopCurrencyGoblinPoints" xml:space="preserve">
+    <value>Goblin Points</value>
+  </data>
+  <data name="PlayerShopCurrencyNotAllowed" xml:space="preserve">
+    <value>Không được đặt giá bằng {0} ở cửa hàng cá nhân.</value>
+  </data>
+  <data name="PlayerShopPriceTooHigh" xml:space="preserve">
+    <value>Giá tối đa là {0} {1}.</value>
+  </data>
+  <data name="PlayerShopNotEnoughCurrency" xml:space="preserve">
+    <value>Bạn cần {0} {1} để mua vật phẩm này.</value>
+  </data>
+  <data name="PlayerShopItemPriceNotPayableExactly" xml:space="preserve">
+    <value>Vật phẩm của bạn không trả đúng được {0} {1}. Gói không bị tách và không có tiền thối.</value>
+  </data>
+  <data name="PlayerShopCoinsReceived" xml:space="preserve">
+    <value>Bạn nhận được {0} {1} cho một vật phẩm trong cửa hàng.</value>
+  </data>
+  <data name="PlayerShopCoinsPaid" xml:space="preserve">
+    <value>Bạn đã trả {0} {1}.</value>
+  </data>
+  <data name="PlayerShopPriceCommandUsage" xml:space="preserve">
+    <value>Cách dùng: {0} [vị trí 1-32] [số lượng] [loại tiền]. Không có tham số sẽ liệt kê giá trong cửa hàng của bạn.</value>
+  </data>
+  <data name="PlayerShopUnknownCurrency" xml:space="preserve">
+    <value>Loại tiền không xác định '{0}'. Có sẵn: {1}.</value>
+  </data>
+  <data name="PlayerShopCloseToChangePrices" xml:space="preserve">
+    <value>Hãy đóng cửa hàng để đổi giá.</value>
+  </data>
+  <data name="PlayerShopPriceSet" xml:space="preserve">
+    <value>Giá vật phẩm ở vị trí {0} giờ là {1} {2}.</value>
+  </data>
+  <data name="PlayerShopPriceRemoved" xml:space="preserve">
+    <value>Đã xóa giá vật phẩm ở vị trí {0}.</value>
+  </data>
+  <data name="PlayerShopPriceItemNotFound" xml:space="preserve">
+    <value>Không có vật phẩm ở vị trí {0} trong cửa hàng của bạn.</value>
+  </data>
+  <data name="PlayerShopPriceLevelTooLow" xml:space="preserve">
+    <value>Cấp nhân vật quá thấp để bán đồ ở cửa hàng cá nhân.</value>
+  </data>
+  <data name="PlayerShopIsEmpty" xml:space="preserve">
+    <value>Cửa hàng của bạn đang trống.</value>
+  </data>
+  <data name="PlayerShopPriceListEntry" xml:space="preserve">
+    <value>#{0} {1} - {2} {3}</value>
+  </data>
+  <data name="PlayerShopPriceListEntryWithoutPrice" xml:space="preserve">
+    <value>#{0} {1} - chưa có giá</value>
+  </data>
+  <data name="ItemBoxRequiresLevel" xml:space="preserve">
+    <value>Bạn cần đạt cấp {0} để mở hộp này.</value>
+  </data>
+  <data name="DiscordLinkCode" xml:space="preserve">
+    <value>Mã liên kết Discord của bạn là {0}. Trong Discord, chọn lệnh /link của bot trong danh sách và nhập mã trong vòng {1} phút.</value>
+  </data>
+  <data name="DiscordLinked" xml:space="preserve">
+    <value>Tài khoản của bạn đã liên kết với người dùng Discord {0}, hiển thị là {1}. Dùng /discord unlink để gỡ liên kết.</value>
+  </data>
+  <data name="DiscordNotLinked" xml:space="preserve">
+    <value>Tài khoản của bạn chưa liên kết Discord. Dùng /discord link để lấy mã liên kết.</value>
+  </data>
+  <data name="DiscordUnlinked" xml:space="preserve">
+    <value>Tài khoản của bạn đã gỡ liên kết Discord.</value>
+  </data>
+  <data name="WorldChatMessage" xml:space="preserve">
+    <value>[Thế giới] {0}: {1}</value>
+  </data>
+  <data name="GuildChatMirrored" xml:space="preserve">
+    <value>Kênh chat bang hội của bạn được đồng bộ sang Discord. Thành viên đã liên kết Discord có thể đọc và chat ở đó.</value>
+  </data>
+  <data name="AllianceChatMirrored" xml:space="preserve">
+    <value>Kênh chat liên minh của bạn được đồng bộ sang Discord. Thành viên đã liên kết Discord có thể đọc và chat ở đó.</value>
+  </data>
+  <data name="DiscordNotifications" xml:space="preserve">
+    <value>Tin nhắn riêng trên Discord về: {0}. Bật hoặc tắt bằng /discord notify login, letter hoặc friend.</value>
+  </data>
+  <data name="MapIsNotActive" xml:space="preserve">
+    <value>Bản đồ này không khả dụng.</value>
+  </data>
+  <data name="IllusionTempleBattleStartedMessage" xml:space="preserve">
+    <value>Trận chiến đã bắt đầu!</value>
+  </data>
+  <data name="IllusionTempleRelicDroppedFormat" xml:space="preserve">
+    <value>{0} đã đánh rơi thánh vật!</value>
+  </data>
+  <data name="IllusionTempleRelicPickedUpFormat" xml:space="preserve">
+    <value>{0} đã lấy được thánh vật!</value>
+  </data>
+  <data name="IllusionTempleScoreFormat" xml:space="preserve">
+    <value>Điểm - Quân Đồng Minh: {0} | Quân Ảo Ảnh: {1}</value>
+  </data>
+  <data name="IllusionTempleStatueSpawnedMessage" xml:space="preserve">
+    <value>Một thánh vật mới đã xuất hiện!</value>
+  </data>
+  <data name="MiniGameCharacterLevelTooHighFormat" xml:space="preserve">
+    <value>Cấp của bạn quá cao. Chỉ được tối đa cấp {0} để vào sự kiện này.</value>
+  </data>
+  <data name="MiniGameCharacterLevelTooLowFormat" xml:space="preserve">
+    <value>Cấp của bạn quá thấp. Cần tối thiểu cấp {0} để vào sự kiện này.</value>
+  </data>
+  <data name="MiniGameEnterFailed" xml:space="preserve">
+    <value>Bạn không thể vào sự kiện này.</value>
+  </data>
+  <data name="MiniGameEntranceFeeRequiredFormat" xml:space="preserve">
+    <value>Bạn cần {0} zen để vào sự kiện này.</value>
+  </data>
+  <data name="MiniGameNotConfigured" xml:space="preserve">
+    <value>Sự kiện này chưa được cấu hình trên máy chủ nên không thể bắt đầu.</value>
+  </data>
+  <data name="MiniGameNotDuringGuildWar" xml:space="preserve">
+    <value>Không thể vào sự kiện này khi đang chiến tranh bang hội.</value>
+  </data>
+  <data name="MiniGameNotOpenFormat" xml:space="preserve">
+    <value>{0} hiện chưa mở.</value>
+  </data>
+  <data name="MiniGamePlayerKillersCantEnter" xml:space="preserve">
+    <value>Sát thủ không được vào!</value>
+  </data>
+  <data name="MiniGameTicketRequired" xml:space="preserve">
+    <value>Bạn cần vé để vào sự kiện này.</value>
+  </data>
+  <data name="WarpOnlyForGameMasters" xml:space="preserve">
+    <value>Điểm dịch chuyển này chỉ dành cho GM.</value>
+  </data>
+  <data name="ItemCantBeUsedOnThisMap" xml:space="preserve">
+    <value>Không thể dùng vật phẩm này trên bản đồ này.</value>
+  </data>
+  <data name="ItemsWaitForSpace" xml:space="preserve">
+    <value>{0} vật phẩm đang chờ chỗ trống trong hòm đồ. Chúng sẽ được cho vào ngay khi vừa chỗ:</value>
+  </data>
+  <data name="NoWaitingItems" xml:space="preserve">
+    <value>Không có vật phẩm nào đang chờ chỗ trống trong hòm đồ.</value>
+  </data>
+  <data name="WaitingItemDelivered" xml:space="preserve">
+    <value>Đã cho {0} vào hòm đồ của bạn.</value>
+  </data>
+  <data name="MoreWaitingItems" xml:space="preserve">
+    <value>... và {0} vật phẩm nữa. Dùng /waiting để xem thêm.</value>
+  </data>
+  <data name="CantDeleteCharacterWithWaitingItems" xml:space="preserve">
+    <value>Không thể xóa nhân vật khi còn vật phẩm chờ chỗ trong hòm đồ. Hãy vào game bằng nhân vật đó và dọn chỗ trước.</value>
+  </data>
+  <data name="MoreWaitingItemsNotNamed" xml:space="preserve">
+    <value>... và {0} vật phẩm nữa.</value>
+  </data>
+  <data name="CantDeleteCharacterWithUndeliverableWaitingItems" xml:space="preserve">
+    <value>Không thể xóa nhân vật khi còn vật phẩm chờ mà loại vật phẩm không còn tồn tại. Hãy liên hệ quản trị viên.</value>
+  </data>
+  <data name="MissingWarpRequirement" xml:space="preserve">
+    <value>Thiếu điều kiện để dịch chuyển: {0}</value>
+  </data>
+  <data name="QuestZenLimitReached" xml:space="preserve">
+    <value>Bạn đã đạt giới hạn zen. Không thể hoàn thành nhiệm vụ.</value>
+  </data>
+  <data name="SameItemAlreadyInUse" xml:space="preserve">
+    <value>Đang dùng một vật phẩm cùng loại. Hãy ngừng dùng nó trước rồi thử lại.</value>
+  </data>
+  <data name="ItemHasExpired" xml:space="preserve">
+    <value>{0} đã hết hạn.</value>
+  </data>
+  <data name="TimeLimitedItemCannotBeMixed" xml:space="preserve">
+    <value>Không thể dùng vật phẩm có thời hạn ở đây.</value>
+  </data>
+  <data name="LordsMixOnlyForCastleOwner" xml:space="preserve">
+    <value>Chỉ chủ bang hội sở hữu thành mới được dùng Lord's Mix.</value>
+  </data>
+  <data name="LordsMixLimitReached" xml:space="preserve">
+    <value>Đã đạt giới hạn Lord's Mix; có thể dùng lại ở kỳ sau.</value>
+  </data>
+  <data name="CastleSiegeWarpNotPossible" xml:space="preserve">
+    <value>Không thể dịch chuyển vào bản đồ công thành khi trận chiến đang diễn ra.</value>
+  </data>
+  <data name="LandOfTrialsClosed" xml:space="preserve">
+    <value>Vùng Đất Thử Thách chỉ mở cho liên minh của chủ thành.</value>
+  </data>
+  <data name="MobilityTalismanNoPlaceSaved" xml:space="preserve">
+    <value>Chưa lưu vị trí nào bằng Bùa Di Chuyển.</value>
+  </data>
+  <data name="MobilityTalismanPlaceSaved" xml:space="preserve">
+    <value>Đã lưu vị trí. Dùng lại bùa để quay về đó.</value>
+  </data>
+  <data name="MobilityTalismanReturnBlocked" xml:space="preserve">
+    <value>Đường về vị trí đã lưu bị chặn bởi cổng đang đóng.</value>
+  </data>
+  <data name="MobilityTalismanReturnPending" xml:space="preserve">
+    <value>Một Bùa Di Chuyển khác vẫn chưa quay về vị trí đã lưu. Hãy dùng nó trước.</value>
+  </data>
+  <data name="WorldBossRaidUnavailable" xml:space="preserve">
+    <value>Máy chủ này không có World Boss Raid.</value>
+  </data>
+  <data name="WorldBossRaidNotActive" xml:space="preserve">
+    <value>Hiện không có World Boss Raid nào đang diễn ra.</value>
+  </data>
+  <data name="WorldBossRaidStatusMessage" xml:space="preserve">
+    <value>World Boss {0} tại {1} ({2},{3}) - HP {4}/{5} ({6}%) - còn {7} giây - {8} người tham gia.</value>
+  </data>
+  <data name="WorldBossRaidNextScheduleMessage" xml:space="preserve">
+    <value>World Boss Raid tiếp theo bắt đầu lúc {0}.</value>
+  </data>
+  <data name="WorldBossRaidNoScheduleMessage" xml:space="preserve">
+    <value>Chưa có lịch World Boss Raid.</value>
+  </data>
+  <data name="WorldBossRaidLevelRequired" xml:space="preserve">
+    <value>Cần tối thiểu cấp {0} để tham gia World Boss Raid.</value>
+  </data>
+  <data name="WorldBossRaidWarpUnavailable" xml:space="preserve">
+    <value>Bản đồ World Boss Raid hiện không khả dụng.</value>
+  </data>
+  <data name="WorldBossRaidRewardMessage" xml:space="preserve">
+    <value>Phần thưởng World Boss Raid: {0} zen và {1} kinh nghiệm.</value>
+  </data>
+  <data name="WorldBossRaidCountdownNotice" xml:space="preserve">
+    <value>World Boss {0} sẽ xuất hiện tại {1} sau {2} giây! Dùng /worldboss go để tham chiến.</value>
+  </data>
+  <data name="WorldBossRaidStartedNotice" xml:space="preserve">
+    <value>World Boss {0} đã xuất hiện tại {1} ({2},{3})! Tham gia ngay!</value>
+  </data>
+  <data name="WorldBossRaidDefeatedNotice" xml:space="preserve">
+    <value>World Boss {0} đã bị đánh bại! Đòn kết liễu: {1}.</value>
+  </data>
+  <data name="WorldBossRaidEscapedNotice" xml:space="preserve">
+    <value>World Boss {0} đã trốn thoát trước khi bị đánh bại.</value>
+  </data>
+  <data name="WorldBossRaidForceStartInitiated" xml:space="preserve">
+    <value>Đã kích hoạt bắt đầu ngay World Boss Raid.</value>
+  </data>
+  <data name="WorldBossRaidForceStartUnavailable" xml:space="preserve">
+    <value>World Boss Raid chưa được bật trên máy chủ game này.</value>
+  </data>
+</root>

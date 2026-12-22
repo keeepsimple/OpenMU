@@ -82,7 +82,7 @@ internal class CustomItemsDkTest
         Assert.That(BaseValue(wing, Stats.DamageReceiveDecrement), Is.EqualTo(0.53f).Within(0.0001f));
         Assert.That(wing.MaximumItemLevel, Is.EqualTo(15));
         Assert.That(wing.PossibleItemOptions, Is.EquivalentTo(source.PossibleItemOptions));
-        AssertKnightsOnly(wing);
+        Assert.That(wing.QualifiedCharacters.Select(c => c.Name.ValueInNeutralLanguage).ToList(), Is.EqualTo(new[] { "Blade Master" }));
     }
 
     /// <summary>

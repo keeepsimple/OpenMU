@@ -64,7 +64,8 @@ internal class CustomItemsDk : InitializerBase
             return;
         }
 
-        var wing = this.Clone(source, CustomItemNumbers.WingNumber, LocalizedString.FromResource(() => ItemNames.WingOfCelestialDragon));
+        // Like the Wing of Storm, the client only lets the 3rd class wear it.
+        var wing = this.Clone(source, CustomItemNumbers.WingNumber, LocalizedString.FromResource(() => ItemNames.WingOfCelestialDragon), CharacterClasses.BladeMaster);
         ScaleBaseValue(wing, Stats.DefenseBase, round: true);
 
         // Multiplicative values: the bonus (above 1) grows, the received damage (below 1) shrinks; rounded to the percent: 1.39 -> 1.47, 0.61 -> 0.53.
@@ -120,7 +121,7 @@ internal class CustomItemsDk : InitializerBase
     /// Creates a copy of the source item for knights, which doesn't drop from monsters.
     /// The owned objects (power-ups, requirements) are created anew, so that they're not shared with the source.
     /// </summary>
-    private ItemDefinition Clone(ItemDefinition source, short number, LocalizedString name)
+    private ItemDefinition Clone(ItemDefinition source, short number, LocalizedString name, CharacterClasses qualifiedClasses = CharacterClasses.AllKnights)
     {
         var item = this.Context.CreateNew<ItemDefinition>();
         item.AssignValuesOf(source, this.GameConfiguration);
@@ -154,7 +155,7 @@ internal class CustomItemsDk : InitializerBase
         }
 
         item.QualifiedCharacters.Clear();
-        foreach (var characterClass in this.GameConfiguration.DetermineCharacterClasses(CharacterClasses.AllKnights))
+        foreach (var characterClass in this.GameConfiguration.DetermineCharacterClasses(qualifiedClasses))
         {
             item.QualifiedCharacters.Add(characterClass);
         }

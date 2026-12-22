@@ -530,4 +530,6 @@
   <data name="DevilSquareRewardTiersUpdatePlugIn_Description" xml:space="preserve">
     <value>Configures the Devil Square rewards by tiers, so that every ranked player gets a reward instead of only the ranks 1 to 4: up to six players by rank, with more players by rank percentage. The amounts of the ranks 1 to 4 are kept as the amounts of the tiers 1 to 4.</value>
   </data>
+  <data name="UpdateWorldBossRaidDefaultsUpdatePlugIn_Name" xml:space="preserve"><value>Update World Boss defaults (24h timetable, rare bosses, custom rewards)</value></data>
+  <data name="UpdateWorldBossRaidDefaultsUpdatePlugIn_Description" xml:space="preserve"><value>Sets the new World Boss raid defaults on databases which still have the old ones: an hourly timetable instead of every 4 hours, rarer spawns for the higher bosses and the custom item rewards of Kundun. Values which were customized in the admin panel are left untouched.</value></data>
 </root>

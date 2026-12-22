@@ -2987,5 +2987,11 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
 
         /// <summary>Gets the localized AddCustomItemsDkUpdatePlugIn_Name text.</summary>
         public static string AddCustomItemsDkUpdatePlugIn_Name => ResourceManager.GetString("AddCustomItemsDkUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized UpdateWorldBossRaidDefaultsUpdatePlugIn_Description text.</summary>
+        public static string UpdateWorldBossRaidDefaultsUpdatePlugIn_Description => ResourceManager.GetString("UpdateWorldBossRaidDefaultsUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized UpdateWorldBossRaidDefaultsUpdatePlugIn_Name text.</summary>
+        public static string UpdateWorldBossRaidDefaultsUpdatePlugIn_Name => ResourceManager.GetString("UpdateWorldBossRaidDefaultsUpdatePlugIn_Name", resourceCulture)!;
     }
 }

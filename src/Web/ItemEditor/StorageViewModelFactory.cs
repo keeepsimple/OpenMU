@@ -58,7 +58,7 @@ internal static class StorageViewModelFactory
                     storageType,
                     InventoryConstants.StoreRows,
                     InventoryConstants.FirstStoreItemSlotIndex,
-                    (byte)(InventoryConstants.FirstStoreItemSlotIndex + InventoryConstants.StoreSize),
+                    (byte)(InventoryConstants.FirstStoreItemSlotIndex + InventoryConstants.StoreSize - 1),
                     null,
                     emptyRowsToInventory);
             case StorageType.VaultExtension:

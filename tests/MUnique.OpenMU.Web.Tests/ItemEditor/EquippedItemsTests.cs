@@ -42,7 +42,12 @@ public class EquippedItemsTests
         Assert.That(cut.FindAll(".slot-earring1 .mu-item-selector"), Has.Count.EqualTo(1));
         Assert.That(cut.FindAll(".slot-earring2 .mu-item-selector"), Has.Count.EqualTo(1));
         Assert.That(cut.FindAll(".equipped-container > div"), Has.Count.EqualTo(14));
-        Assert.That(new StorageViewModel(storage, StorageType.Inventory, InventoryConstants.InventoryRows, InventoryConstants.EquippableSlotsCount, (byte)(InventoryConstants.GetInventorySize(0) - 1)).Items, Is.Empty);
+        foreach (var storageType in new[] { StorageType.Inventory, StorageType.PersonalStore })
+        {
+            var grid = context.Render<MuItemStorage>(parameters => parameters.Add(p => p.Value, storage).Add(p => p.ValueExpression, () => storage).Add(p => p.StorageType, storageType));
+            Assert.That(grid.FindAll(".mu-item-selector"), Is.Empty, storageType.ToString());
+        }
+
         Assert.That(InventoryConstants.IsEquippedSlot(InventoryConstants.EarringLeftSlot), Is.True);
     }
 }

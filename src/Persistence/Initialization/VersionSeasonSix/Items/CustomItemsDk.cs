@@ -101,6 +101,12 @@ internal class CustomItemsDk : InitializerBase
             (Stats.AttackSpeedAny, 12f, AggregateType.AddRaw),
             (Stats.DamageReceiveDecrement, 0.655f, AggregateType.Multiplicate),
             (Stats.MaximumHealth, 58f, AggregateType.AddRaw));
+
+        // Databases which get the pet through the update don't run ItemStatProfiles.Apply afterwards.
+        if (this.Find(13, CustomItemNumbers.PetNumber) is { } pet)
+        {
+            pet.StatProfile ??= this.Find(13, 64)?.StatProfile;
+        }
     }
 
     private static void ScaleBaseValue(ItemDefinition item, AttributeDefinition attribute, bool round)

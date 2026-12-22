@@ -144,6 +144,29 @@ internal class CustomItemsDkTest
     }
 
     /// <summary>
+    /// Tests that items added through the update path carry the stat profile of their source (pet: the Demon's).
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task UpdatedItemsHaveStatProfilesAsync()
+    {
+        var (context, configuration) = await CreateConfigurationAsync().ConfigureAwait(false);
+        using var _ = context;
+        configuration.Items.Where(CustomItemNumbers.IsCustom).ToList().ForEach(i => configuration.Items.Remove(i));
+
+        await new AddCustomItemsDkUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var demonProfile = Find(configuration, 13, 64)!.StatProfile;
+        Assert.That(demonProfile, Is.Not.Null);
+        Assert.That(Find(configuration, 13, CustomItemNumbers.PetNumber)!.StatProfile, Is.SameAs(demonProfile));
+        Assert.That(Find(configuration, 12, CustomItemNumbers.WingNumber)!.StatProfile, Is.SameAs(Find(configuration, 12, 36)!.StatProfile).And.Not.Null);
+        foreach (var group in ArmorGroups)
+        {
+            Assert.That(Find(configuration, group, CustomItemNumbers.ArmorNumber)!.StatProfile, Is.SameAs(Find(configuration, group, 29)!.StatProfile).And.Not.Null, $"group {group}");
+        }
+    }
+
+    /// <summary>
     /// Tests that the custom items don't share owned objects with their source items.
     /// </summary>
     /// <returns>The task.</returns>

@@ -1691,6 +1691,13 @@
             "ancientBonusLevel": {
               "type": "integer",
               "default": 1
+            },
+            "socketCount": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": null
             }
           },
           "required": [

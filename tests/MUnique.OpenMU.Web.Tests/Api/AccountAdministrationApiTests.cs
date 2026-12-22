@@ -99,16 +99,18 @@ public sealed class AccountAdministrationApiTests : System.IDisposable
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.InternalServerError));
     }
 
-    /// <summary>New mutations reject an authenticated operator cookie without a token but accept an API key.</summary>
+    /// <summary>Mutations accept an authenticated operator cookie from the GM tool session and an API key.</summary>
     [TestCase("disconnect", "POST")]
     [TestCase("state", "PUT")]
     [TestCase("password", "PUT")]
-    public async Task MutationsRequireApiKeyAsync(string operation, string method)
+    public async Task MutationsAcceptOperatorCookieAsync(string operation, string method)
     {
         this._http.DefaultRequestHeaders.Clear();
         this._http.DefaultRequestHeaders.Host = "admin.example.test";
         var options = this._host.App.Services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>().Get(CookieAuthenticationDefaults.AuthenticationScheme);
-        var identity = new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "test-operator"), new Claim(ClaimTypes.Name, "admin"), new Claim(ClaimTypes.Role, AdminRoles.Viewer), new Claim(ClaimTypes.Role, AdminRoles.Operator)], CookieAuthenticationDefaults.AuthenticationScheme);
+        var identity = new ClaimsIdentity(
+            [new Claim(ClaimTypes.NameIdentifier, "test-operator"), new Claim(ClaimTypes.Name, "admin"), new Claim(ClaimTypes.Role, AdminRoles.Viewer), new Claim(ClaimTypes.Role, AdminRoles.Operator)],
+            CookieAuthenticationDefaults.AuthenticationScheme);
         var ticket = new AuthenticationTicket(new ClaimsPrincipal(identity), CookieAuthenticationDefaults.AuthenticationScheme);
         this._http.DefaultRequestHeaders.Add("Cookie", $"{options.Cookie.Name}={options.TicketDataFormat.Protect(ticket)}");
         using var read = await this._http.GetAsync("/api/accounts/tester").ConfigureAwait(false);
@@ -128,18 +130,32 @@ public sealed class AccountAdministrationApiTests : System.IDisposable
             Content = operation == "disconnect" ? new FormUrlEncodedContent([]) : JsonContent.Create(new { password = "secret2", state = "Banned", reason = "Test" }),
         };
         request.Headers.Add("Origin", "https://community.example.test");
-        using var refused = await this._http.SendAsync(request).ConfigureAwait(false);
-        Assert.That(refused.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
-        Assert.That((await this._audit.ReadAsync(0, 100).ConfigureAwait(false)).Total, Is.Zero);
-        this._http.DefaultRequestHeaders.Clear();
-        this._http.DefaultRequestHeaders.Add("X-Api-Key", "omu_mcp-admin-test");
-        using var acceptedRequest = new HttpRequestMessage(new HttpMethod(method), path)
-        {
-            Content = operation == "disconnect" ? new FormUrlEncodedContent([]) : JsonContent.Create(new { password = "secret2", state = "Banned", reason = "Test" }),
-        };
-        using var accepted = await this._http.SendAsync(acceptedRequest).ConfigureAwait(false);
+        using var accepted = await this._http.SendAsync(request).ConfigureAwait(false);
         Assert.That(accepted.StatusCode, Is.EqualTo(HttpStatusCode.OK));
-        Assert.That((await this._audit.ReadAsync(0, 100).ConfigureAwait(false)).Items.Single().Outcome, Is.EqualTo("Succeeded"));
+        var audit = (await this._audit.ReadAsync(0, 100).ConfigureAwait(false)).Items.Single();
+        Assert.That(audit.Outcome, Is.EqualTo("Succeeded"));
+        Assert.That(audit.PrincipalName, Is.EqualTo("admin"));
+    }
+
+    /// <summary>A viewer cookie is still refused for mutations.</summary>
+    [TestCase("state", "PUT")]
+    public async Task ViewerCookieCannotWriteAsync(string operation, string method)
+    {
+        this._http.DefaultRequestHeaders.Clear();
+        this._http.DefaultRequestHeaders.Host = "admin.example.test";
+        var options = this._host.App.Services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>().Get(CookieAuthenticationDefaults.AuthenticationScheme);
+        var identity = new ClaimsIdentity(
+            [new Claim(ClaimTypes.NameIdentifier, "test-viewer"), new Claim(ClaimTypes.Name, "viewer"), new Claim(ClaimTypes.Role, AdminRoles.Viewer)],
+            CookieAuthenticationDefaults.AuthenticationScheme);
+        var ticket = new AuthenticationTicket(new ClaimsPrincipal(identity), CookieAuthenticationDefaults.AuthenticationScheme);
+        this._http.DefaultRequestHeaders.Add("Cookie", $"{options.Cookie.Name}={options.TicketDataFormat.Protect(ticket)}");
+        using var request = new HttpRequestMessage(new HttpMethod(method), $"/api/accounts/tester/{operation}")
+        {
+            Content = JsonContent.Create(new { password = "secret2", state = "Banned", reason = "Test" }),
+        };
+        using var refused = await this._http.SendAsync(request).ConfigureAwait(false);
+        Assert.That(refused.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        Assert.That((await this._audit.ReadAsync(0, 100).ConfigureAwait(false)).Total, Is.Zero);
     }
 
     /// <summary>Viewer keys cannot invoke writes or register an account.</summary>

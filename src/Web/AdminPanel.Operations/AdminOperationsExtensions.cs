@@ -31,6 +31,7 @@ public static class AdminOperationsExtensions
         services.AddScoped<AccountReadOperations>();
         services.AddScoped<ServerReadOperations>();
         services.AddScoped<GuildReadOperations>();
+        services.AddScoped<CatalogReadOperations>();
         services.AddScoped<ConfigurationReadOperations>();
         services.AddScoped<PluginReadOperations>();
         services.AddScoped<MiniGameReadOperations>();
@@ -55,6 +56,7 @@ public static class AdminOperationsExtensions
         services.AddScoped<CastleSiegeOperations>();
         services.AddScoped<LogOperations>();
         services.AddScoped<AuditReadOperations>();
+        services.AddScoped<AdminUserOperations>();
         services.AddScoped<CashShopCoinService>();
         services.AddScoped<CastleSiegeManagementService>();
         return services;

@@ -64,6 +64,8 @@ public static class AdminPanelAuthExtensions
 
         services.AddSingleton<ApiKeyRegistry>();
         services.AddScoped<ApiKeyManagementService>();
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<ApiTwoFactorChallengeStore>();
 
         services.AddSingleton(ConfigureDataProtection(services, configuration));
 
@@ -128,6 +130,7 @@ public static class AdminPanelAuthExtensions
         services.AddSingleton<IAuthorizationHandler, AdminAccessRequirementHandler>();
         services.AddAuthorizationBuilder()
             .SetDefaultPolicy(new AuthorizationPolicyBuilder().AddRequirements(new AdminAccessRequirement()).Build())
+            .AddPolicy(AdminPolicies.AuthenticatedViewer, policy => policy.RequireAuthenticatedUser().RequireRole(AdminRoles.Viewer))
             .AddPolicy(AdminPolicies.AuthenticatedOperator, policy => policy.RequireAuthenticatedUser().RequireRole(AdminRoles.Operator))
             .AddPolicy(AdminPolicies.AuthenticatedCashShop, policy => policy.RequireAuthenticatedUser().RequireRole(AdminRoles.CashShop))
             .AddPolicy(AdminPolicies.AuthenticatedLoginTicket, policy => policy.RequireAuthenticatedUser().RequireRole(AdminRoles.LoginTicket))

@@ -53,7 +53,7 @@ public sealed class PlayerWriteOperations(IServerProvider servers, ILoginServer 
                 AccountWriteOperations.ValidateReason(reason);
                 using var context = persistence.CreateNewPlayerContext(await configurations.GetOwnerAsync(cancellationToken: cancellationToken).ConfigureAwait(false));
                 var account = await context.GetAccountByCharacterNameAsync(characterName, cancellationToken).ConfigureAwait(false)
-                    ?? throw new ArgumentException("Character not found.", nameof(characterName));
+                    ?? throw new AdminOperationException("Character not found.", AdminOperationErrorKind.InvalidInput);
                 if (account.State is not (MUnique.OpenMU.DataModel.Entities.AccountState.Normal or MUnique.OpenMU.DataModel.Entities.AccountState.Banned or MUnique.OpenMU.DataModel.Entities.AccountState.TemporarilyBanned))
                 {
                     await executor.RequireAsync(AdminRoles.Administrator, cancellationToken).ConfigureAwait(false);

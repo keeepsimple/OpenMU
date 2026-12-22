@@ -48,6 +48,7 @@ public sealed class McpIntegrationTests : System.IDisposable
     private WebApplication _app = null!;
     private HttpClient _http = null!;
     private InMemoryApiKeyRepository _keys = null!;
+    private InMemoryAdminUserRepository _users = null!;
     private Guid _configurationId;
     private Guid _guildId;
 
@@ -56,6 +57,9 @@ public sealed class McpIntegrationTests : System.IDisposable
 
     /// <summary>Gets the running host for operational integration tests.</summary>
     internal WebApplication App => this._app;
+
+    /// <summary>Gets the in-memory admin user repository of the test host.</summary>
+    internal InMemoryAdminUserRepository Users => this._users;
 
     /// <summary>Starts a minimal admin host with real in-memory persistence.</summary>
     [SetUp]
@@ -76,6 +80,8 @@ public sealed class McpIntegrationTests : System.IDisposable
         await this._keys.AddAsync(new ApiKey { Id = Guid.NewGuid(), Name = "test-admin", KeyHash = ApiKeyGenerator.Hash("omu_mcp-admin-test"), Roles = AdminRoles.Administrator }).ConfigureAwait(false);
         await this._keys.AddAsync(new ApiKey { Id = Guid.NewGuid(), Name = "unrelated", KeyHash = ApiKeyGenerator.Hash("omu_unrelated-role"), Roles = "Unrelated" }).ConfigureAwait(false);
         builder.Services.AddSingleton<IApiKeyRepository>(this._keys);
+        this._users = new InMemoryAdminUserRepository(detached: true);
+        builder.Services.AddSingleton<IAdminUserRepository>(this._users);
         builder.Services.AddSingleton(Mock.Of<IModalService>());
         builder.Services.AddSingleton(Mock.Of<IToastService>());
         builder.Services.AddAdminPanelAuth(builder.Configuration);
@@ -125,6 +131,7 @@ public sealed class McpIntegrationTests : System.IDisposable
         var servers = new Mock<IServerProvider>();
         servers.SetupGet(s => s.Servers).Returns(new List<IManageableServer>());
         builder.Services.AddSingleton(servers.Object);
+        builder.Services.AddTransient<IDictionary<int, IGameServer>>(s => s.GetRequiredService<IServerProvider>().Servers.OfType<IGameServer>().ToDictionary(server => server.Id));
         builder.Services.AddSingleton<IAdminReadModel, TestReadModel>();
         builder.Services.AddSingleton(services => new PlugInManager([], Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory.Instance, null, new ByDataSourceReferenceHandler(services.GetRequiredService<IDataSource<GameConfiguration>>())));
         this._app = builder.Build();

@@ -360,6 +360,40 @@ public sealed class ConfigurationChangeIntegrationTests
         Assert.That(character.Inventory.Money, Is.EqualTo(100));
     }
 
+    /// <summary>Plain offline item insertion preserves the requested item level and rejects levels above the definition maximum.</summary>
+    [Test]
+    public async Task CharactersAddItemPreservesLevelAndEnforcesMaximumLevelAsync()
+    {
+        var login = Mock.Get(this._host.App.Services.GetRequiredService<ILoginServer>());
+        login.Setup(l => l.TryReserveAccountAsync("tester", It.IsAny<int>())).ReturnsAsync(true);
+        using (var setupContext = this._persistence.CreateNewPlayerContext(this._config))
+        {
+            var account = await setupContext.GetAccountByLoginNameAsync("tester").ConfigureAwait(false);
+            account!.Characters.Single().Inventory = setupContext.CreateNew<ItemStorage>();
+            await setupContext.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        var item = this._config.Items.First();
+        item.Width = 1;
+        item.Height = 1;
+        item.MaximumItemLevel = 15;
+        item.Durability = 20;
+
+        var excessive = new Dictionary<string, object?> { ["characterName"] = "Hero", ["itemId"] = item.GetId(), ["level"] = 16 };
+        Assert.That((await this._client.CallToolAsync("characters_add_item", excessive).ConfigureAwait(false)).IsError, Is.True);
+
+        var add = new Dictionary<string, object?> { ["characterName"] = "Hero", ["itemId"] = item.GetId(), ["level"] = 7 };
+        var preview = await this.CallAsync("characters_add_item", add).ConfigureAwait(false);
+        Assert.That(preview["change"]!["after"]!["addItem"]!["level"]!.GetValue<int>(), Is.EqualTo(7));
+        Confirm(add, preview);
+        await this.CallAsync("characters_add_item", add).ConfigureAwait(false);
+
+        using var verifyContext = this._persistence.CreateNewPlayerContext(this._config);
+        var storedAccount = await verifyContext.GetAccountByCharacterNameAsync("Hero").ConfigureAwait(false);
+        var storedItem = storedAccount!.Characters.Single().Inventory!.Items.Single();
+        Assert.That(storedItem.Level, Is.EqualTo(7));
+    }
+
     /// <summary>Drop edits can add one item and deletion refuses another object's reference.</summary>
     [Test]
     public async Task DropReferencesAreValidatedAsync()

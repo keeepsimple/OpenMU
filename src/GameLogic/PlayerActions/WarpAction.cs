@@ -35,10 +35,33 @@ public class WarpAction
             return;
         }
 
-        // Reserve the warp cost before entry plug-ins can charge additional fees.
-        if (!player.TryRemoveMoney(warpInfo.Costs))
+        await this.WarpToGateAsync(player, warpInfo.Gate!, warpInfo.Costs).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Warps the player to the gate and charges the costs, unless the player trades,
+    /// can't afford it or an <see cref="IWarpGateEnteringPlugIn"/> cancels the warp.
+    /// The requirements of the target have to be checked before.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="gate">The target gate.</param>
+    /// <param name="costs">The costs of the warp.</param>
+    public async ValueTask WarpToGateAsync(Player player, ExitGate gate, int costs)
+    {
+        // There is no valid transition from a trade to a map change, so the trade would stay
+        // open while the player is taken off the map. It has to be finished or cancelled first.
+        if (player.PlayerState.CurrentState == PlayerState.TradeRequested
+            || player.PlayerState.CurrentState == PlayerState.TradeOpened
+            || player.PlayerState.CurrentState == PlayerState.TradeButtonPressed)
         {
-            await player.ShowBlueMessageAsync($"You need {warpInfo.Costs} in order to warp").ConfigureAwait(false);
+            player.Logger.LogInformation("Warp of player {Player} refused, because a trade is open.", player);
+            return;
+        }
+
+        // Reserve the warp cost before entry plug-ins can charge additional fees.
+        if (!player.TryRemoveMoney(costs))
+        {
+            await player.ShowBlueMessageAsync($"You need {costs} in order to warp").ConfigureAwait(false);
             return;
         }
 
@@ -48,7 +71,7 @@ public class WarpAction
             if (player.GameContext.PlugInManager.GetPlugInPoint<IWarpGateEnteringPlugIn>() is { } plugInPoint)
             {
                 var eventArgs = new CancelEventArgs();
-                await plugInPoint.WarpGateEnteringAsync(player, warpInfo.Gate!, eventArgs).ConfigureAwait(false);
+                await plugInPoint.WarpGateEnteringAsync(player, gate, eventArgs).ConfigureAwait(false);
                 if (eventArgs.Cancel)
                 {
                     return;
@@ -63,11 +86,11 @@ public class WarpAction
             {
                 // Restored unconditionally, because TryAddMoney refuses it at the money limit.
                 // It never exceeds the limit, as it was part of the money before.
-                player.Money = checked(player.Money + warpInfo.Costs);
+                player.Money = checked(player.Money + costs);
             }
         }
 
-        await player.WarpToAsync(warpInfo.Gate!).ConfigureAwait(false);
+        await player.WarpToAsync(gate).ConfigureAwait(false);
     }
 
     private static bool CheckRequirements(Player player, WarpInfo warpInfo, [MaybeNullWhen(true)] out string errorMessage)

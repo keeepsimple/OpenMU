@@ -174,6 +174,8 @@ public class WorldBossChatCommandsTest
                 Y2 = 70,
             });
             gameContext.Configuration.Maps.Add(raidMap);
+            gameContext.Configuration.WarpList.Add(new MUnique.OpenMU.Persistence.BasicModel.WarpInfo { Gate = raidMap.ExitGates.First(), Costs = 8000, IsWarpable = true });
+            gameContext.Configuration.WarpList.Add(new MUnique.OpenMU.Persistence.BasicModel.WarpInfo { Gate = raidMap.ExitGates.First(), Costs = 8500, IsWarpable = true });
 
             var bossDefinition = new BasicMonsterDefinition
             {
@@ -229,10 +231,27 @@ public class WorldBossChatCommandsTest
             Assert.That(player.SelectedCharacter!.CurrentMap?.Number, Is.Zero);
             mapChangeView.Verify(v => v.MapChangeAsync(), Times.Never);
 
-            // 3. Player reaches level 100 -> warped to raid map (map 8) at safezone spawn gate (60, 70).
+            // 3. Player reaches level 100, but can't pay the fare of the regular warp -> rejected.
             player.Attributes[Stats.Level] = 100;
+            player.Money = 7999;
+            await command.HandleCommandAsync(player, "/worldboss go").ConfigureAwait(false);
+            mapChangeView.Verify(v => v.MapChangeAsync(), Times.Never);
+            Assert.That(player.Money, Is.EqualTo(7999));
+
+            // 4. An open trade has to be finished first.
+            player.Money = 10000;
+            await player.PlayerState.TryAdvanceToAsync(PlayerState.TradeRequested).ConfigureAwait(false);
+            await player.PlayerState.TryAdvanceToAsync(PlayerState.TradeOpened).ConfigureAwait(false);
+            await command.HandleCommandAsync(player, "/worldboss go").ConfigureAwait(false);
+            mapChangeView.Verify(v => v.MapChangeAsync(), Times.Never);
+            Assert.That(player.Money, Is.EqualTo(10000));
+            Assert.That(player.CurrentMap, Is.Not.Null);
+            await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+
+            // 5. Otherwise it pays the cheapest fare and is warped to raid map (map 8) at safezone spawn gate (60, 70).
             await command.HandleCommandAsync(player, "  /worldboss   GO  ").ConfigureAwait(false);
 
+            Assert.That(player.Money, Is.EqualTo(2000));
             Assert.That(player.SelectedCharacter.CurrentMap, Is.SameAs(raidMap));
             Assert.That(player.SelectedCharacter.PositionX, Is.EqualTo(60));
             Assert.That(player.SelectedCharacter.PositionY, Is.EqualTo(70));

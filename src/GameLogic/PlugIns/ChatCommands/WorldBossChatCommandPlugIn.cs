@@ -24,6 +24,8 @@ public class WorldBossChatCommandPlugIn : IChatCommandPlugIn
     private const string Command = "/worldboss";
     private const string GoArgument = "go";
 
+    private readonly WarpAction _warpAction = new();
+
     /// <inheritdoc />
     public string Key => Command;
 
@@ -143,6 +145,13 @@ public class WorldBossChatCommandPlugIn : IChatCommandPlugIn
             Y1 = spawnGate?.Y1 ?? boss.PosY,
             Y2 = spawnGate?.Y2 ?? boss.PosY,
         };
-        await player.WarpToAsync(gate).ConfigureAwait(false);
+
+        // The fare is the one of the cheapest regular warp to this map. Maps which aren't in the warp list are free.
+        var costs = player.GameContext.Configuration.WarpList?
+            .Where(info => info.IsWarpable && info.Gate?.Map == mapDefinition)
+            .Select(info => info.Costs)
+            .DefaultIfEmpty(0)
+            .Min() ?? 0;
+        await this._warpAction.WarpToGateAsync(player, gate, costs).ConfigureAwait(false);
     }
 }

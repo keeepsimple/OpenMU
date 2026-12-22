@@ -680,51 +680,12 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
                 continue;
             }
 
-            var reward = state.DamageTracker.CalculateReward(player, configuration);
+            var reward = default(WorldBossRaidReward);
             try
             {
-                if (reward.Zen > 0)
-                {
-                    player.TryAddMoney((int)Math.Min((uint)int.MaxValue, reward.Zen));
-                }
-
-                if (reward.Experience > 0)
-                {
-                    await player.AddExperienceAsync((int)Math.Min((uint)int.MaxValue, reward.Experience), state.BossMonster).ConfigureAwait(false);
-                }
-
-                if (reward.Zen > 0 || reward.Experience > 0)
-                {
-                    await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.WorldBossRaidRewardMessage), reward.Zen, reward.Experience).ConfigureAwait(false);
-                }
-
-                if (outcome == WorldBossRaidOutcome.Defeated)
-                {
-                    var rank = state.DamageTracker.GetRank(player, includeBots: false);
-                    var missingDefinitions = 0;
-                    var characterClass = player.SelectedCharacter?.CharacterClass;
-                    bool CanWear(WorldBossItemReward r)
-                    {
-                        var definition = player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == r.ItemGroup && i.Number == r.ItemNumber);
-                        if (definition is null)
-                        {
-                            missingDefinitions++;
-                            return false;
-                        }
-
-                        return characterClass is not null && definition.QualifiedCharacters.Contains(characterClass);
-                    }
-
-                    foreach (var itemReward in RollItemRewards(boss, rank, this.ItemRewardRoll, CanWear))
-                    {
-                        await GiveItemRewardAsync(player, itemReward).ConfigureAwait(false);
-                    }
-
-                    if (missingDefinitions > 0)
-                    {
-                        player.Logger.LogWarning("{Count} world boss item rewards skipped for player {Player}: no such item definitions.", missingDefinitions, player.Name);
-                    }
-                }
+                // This runs on the flow of the periodic task, so the changes have to be serialized
+                // against the packet handlers and the progress saves of the player.
+                await player.RunPersistenceExclusiveAsync(async () => reward = await this.GiveRewardAsync(state, boss, outcome, player, configuration).ConfigureAwait(false)).ConfigureAwait(false);
             }
             catch (Exception ex)
             {
@@ -744,5 +705,72 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
                 state.DamageTracker.GetTopEntries(5, player));
             await player.InvokeViewPlugInAsync<IWorldBossRaidViewPlugIn>(plugIn => plugIn.ShowRaidResultAsync(result)).ConfigureAwait(false);
         }
+    }
+
+    /// <summary>
+    /// Gives the rewards to the player. The caller has to hold the persistence lock of the player.
+    /// </summary>
+    /// <returns>The reward which the player actually got.</returns>
+    private async ValueTask<WorldBossRaidReward> GiveRewardAsync(
+        WorldBossRaidGameServerState state,
+        WorldBossDefinition boss,
+        WorldBossRaidOutcome outcome,
+        Player player,
+        WorldBossRaidConfiguration configuration)
+    {
+        // The player may have left while we were waiting for the lock.
+        if (player.SelectedCharacter is null || player.PlayerState.CurrentState.IsDisconnectedOrFinished())
+        {
+            return default;
+        }
+
+        var reward = state.DamageTracker.CalculateReward(player, configuration);
+
+        // Only the zen which still fits into the inventory is given, and only that is reported.
+        var freeMoney = Math.Max(0, player.GameContext.Configuration.MaximumInventoryMoney - player.Money);
+        var zen = (int)Math.Min((uint)freeMoney, reward.Zen);
+        reward = reward with { Zen = zen > 0 && player.TryAddMoney(zen) ? (uint)zen : 0 };
+
+        if (reward.Experience > 0)
+        {
+            await player.AddExperienceAsync((int)Math.Min((uint)int.MaxValue, reward.Experience), state.BossMonster).ConfigureAwait(false);
+        }
+
+        if (reward.Zen > 0 || reward.Experience > 0)
+        {
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.WorldBossRaidRewardMessage), reward.Zen, reward.Experience).ConfigureAwait(false);
+        }
+
+        if (outcome != WorldBossRaidOutcome.Defeated)
+        {
+            return reward;
+        }
+
+        var rank = state.DamageTracker.GetRank(player, includeBots: false);
+        var missingDefinitions = 0;
+        var characterClass = player.SelectedCharacter.CharacterClass;
+        bool CanWear(WorldBossItemReward r)
+        {
+            var definition = player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == r.ItemGroup && i.Number == r.ItemNumber);
+            if (definition is null)
+            {
+                missingDefinitions++;
+                return false;
+            }
+
+            return characterClass is not null && definition.QualifiedCharacters.Contains(characterClass);
+        }
+
+        foreach (var itemReward in RollItemRewards(boss, rank, this.ItemRewardRoll, CanWear))
+        {
+            await GiveItemRewardAsync(player, itemReward).ConfigureAwait(false);
+        }
+
+        if (missingDefinitions > 0)
+        {
+            player.Logger.LogWarning("{Count} world boss item rewards skipped for player {Player}: no such item definitions.", missingDefinitions, player.Name);
+        }
+
+        return reward;
     }
 }

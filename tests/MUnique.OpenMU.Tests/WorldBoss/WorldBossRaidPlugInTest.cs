@@ -186,7 +186,18 @@ public class WorldBossRaidPlugInTest
             Assert.That(state.KillerName, Is.EqualTo("Hero"));
 
             // 4. Next periodic tick finishes immediately, hides HUD, rewards human players by human-only rank and sends results.
-            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            // The rewards wait for a running operation (e.g. a save) of the player.
+            // The second human has only space for a part of the zen, which is what it gets and sees.
+            secondHuman.Money = gameContext.Configuration.MaximumInventoryMoney - 100;
+            var operationEnd = new TaskCompletionSource();
+            var runningOperation = hero.RunPersistenceExclusiveAsync(async () => await operationEnd.Task.ConfigureAwait(false)).AsTask();
+            var finish = plugIn.ExecuteTaskAsync(gameContext).AsTask();
+            await Task.Delay(100).ConfigureAwait(false);
+            Assert.That(finish.IsCompleted, Is.False);
+            Assert.That(hero.Money, Is.Zero);
+            operationEnd.SetResult();
+            await runningOperation.ConfigureAwait(false);
+            await finish.ConfigureAwait(false);
 
             Assert.That(state.State, Is.EqualTo(PeriodicTaskState.NotStarted));
             Assert.That(state.BossMonster, Is.Null);
@@ -194,7 +205,7 @@ public class WorldBossRaidPlugInTest
 
             Assert.That(hero.Money, Is.EqualTo(2000));
             Assert.That(hero.SelectedCharacter!.Experience, Is.EqualTo(800));
-            Assert.That(secondHuman.Money, Is.EqualTo(1500));
+            Assert.That(secondHuman.Money, Is.EqualTo(gameContext.Configuration.MaximumInventoryMoney));
             Assert.That(secondHuman.SelectedCharacter!.Experience, Is.EqualTo(600));
             Assert.That(bystander.Money, Is.Zero);
             Assert.That(bystander.SelectedCharacter!.Experience, Is.Zero);
@@ -214,6 +225,7 @@ public class WorldBossRaidPlugInTest
             Assert.That(heroResult.TopEntries[1].IsSelf, Is.True);
 
             Assert.That(secondResults.Single().OwnRank, Is.EqualTo(2));
+            Assert.That(secondResults.Single().RewardZen, Is.EqualTo(100u));
             Assert.That(bystanderResults.Single().OwnRank, Is.Zero);
             Assert.That(bystanderResults.Single().RewardZen, Is.Zero);
             Assert.That(offMapResults, Is.Empty);

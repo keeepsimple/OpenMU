@@ -21,9 +21,10 @@ public class ItemStorageAdapter : ItemStorage
     /// <param name="actualStorage">The actual storage.</param>
     /// <param name="firstItemSlot">The first item slot.</param>
     /// <param name="itemSlotCount">The item slot count.</param>
-    public ItemStorageAdapter(ItemStorage actualStorage, byte firstItemSlot, byte itemSlotCount)
+    /// <param name="includeEarringSlots">Whether the earring slots, which are far outside of the range, belong to the storage, too.</param>
+    public ItemStorageAdapter(ItemStorage actualStorage, byte firstItemSlot, byte itemSlotCount, bool includeEarringSlots = false)
     {
-        this._adapter = new CollectionAdapter(actualStorage.Items, firstItemSlot, itemSlotCount);
+        this._adapter = new CollectionAdapter(actualStorage.Items, firstItemSlot, itemSlotCount, includeEarringSlots);
         this.ActualStorage = actualStorage;
     }
 
@@ -54,9 +55,11 @@ public class ItemStorageAdapter : ItemStorage
         private readonly ICollection<Item> _actualCollection;
         private readonly byte _firstItemSlot;
         private readonly byte _itemSlotCount;
+        private readonly bool _includeEarringSlots;
 
-        public CollectionAdapter(ICollection<Item> actualCollection, byte firstItemSlot, byte itemSlotCount)
+        public CollectionAdapter(ICollection<Item> actualCollection, byte firstItemSlot, byte itemSlotCount, bool includeEarringSlots)
         {
+            this._includeEarringSlots = includeEarringSlots;
             this._actualCollection = actualCollection;
             this._firstItemSlot = firstItemSlot;
             this._itemSlotCount = itemSlotCount;
@@ -120,7 +123,8 @@ public class ItemStorageAdapter : ItemStorage
 
         private bool IsSlotOfThisStorage(byte itemSlot)
         {
-            return itemSlot >= this._firstItemSlot && itemSlot < this._firstItemSlot + this._itemSlotCount;
+            return (itemSlot >= this._firstItemSlot && itemSlot < this._firstItemSlot + this._itemSlotCount)
+                || (this._includeEarringSlots && (itemSlot == InventoryConstants.EarringLeftSlot || itemSlot == InventoryConstants.EarringRightSlot));
         }
     }
 }

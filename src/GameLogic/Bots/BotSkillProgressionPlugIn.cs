@@ -154,7 +154,7 @@ public class BotSkillProgressionPlugIn : ICharacterLevelUpPlugIn
 
         // The gear requirements come first, so the bot can always put its worn gear back on and wear
         // what it finds at its level (see BotGearPlanner).
-        var equippedItems = player.Inventory?.Items.Where(i => i.ItemSlot < InventoryConstants.EquippableSlotsCount) ?? [];
+        var equippedItems = player.Inventory?.Items.Where(i => InventoryConstants.IsEquippedSlot(i.ItemSlot)) ?? [];
         var minimums = BotGearPlanner.GetStatMinimums(
             player.GameContext.Configuration,
             characterClass,

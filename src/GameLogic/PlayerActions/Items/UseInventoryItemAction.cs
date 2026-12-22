@@ -24,7 +24,7 @@ public class UseInventoryItemAction
     {
         if (player.PlayerState.CurrentState != PlayerState.EnteredWorld
             || player.Inventory?.GetItem(slot) is not { } item
-            || slot <= InventoryConstants.LastEquippableItemSlotIndex
+            || InventoryConstants.IsEquippedSlot(slot)
             || item.GetInventoryItemUseConfiguration(player.GameContext) is not { } configuration
             || player.Attributes is not { } attributes)
         {

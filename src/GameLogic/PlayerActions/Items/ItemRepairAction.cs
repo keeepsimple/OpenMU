@@ -84,7 +84,7 @@ public class ItemRepairAction
         }
 
         // TODO: Check if NPC is able to repair all items. Maybe specified by npc dialog type
-        for (byte i = InventoryConstants.FirstEquippableItemSlotIndex; i <= InventoryConstants.LastEquippableItemSlotIndex; i++)
+        foreach (var i in InventoryConstants.EquippedSlots)
         {
             if (i == InventoryConstants.PetSlot)
             {

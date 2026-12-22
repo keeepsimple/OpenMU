@@ -174,6 +174,15 @@ public static class InventoryConstants
     public static readonly byte WarehouseSize = (byte)(WarehouseRows * RowSize);
 
     /// <summary>
+    /// Gets all slots of worn items: the equippable slots and the earring slots.
+    /// </summary>
+    public static IEnumerable<byte> EquippedSlots { get; } = Enumerable.Range(FirstEquippableItemSlotIndex, EquippableSlotsCount)
+        .Select(slot => (byte)slot)
+        .Append(EarringLeftSlot)
+        .Append(EarringRightSlot)
+        .ToArray();
+
+    /// <summary>
     /// Determines whether the slot is one of the slots of worn items: the equippable slots and the earring slots.
     /// </summary>
     /// <param name="slot">The inventory slot index.</param>

@@ -53,9 +53,7 @@ internal sealed class RepairHandler
             return;
         }
 
-        for (byte i = InventoryConstants.FirstEquippableItemSlotIndex;
-             i <= InventoryConstants.LastEquippableItemSlotIndex;
-             i++)
+        foreach (var i in InventoryConstants.EquippedSlots)
         {
             if (i == InventoryConstants.PetSlot)
             {

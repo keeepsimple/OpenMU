@@ -69,7 +69,7 @@ internal static class BotChaosMachineHandler
             return null;
         }
 
-        var backpack = inventory.Items.Where(i => i.ItemSlot >= InventoryConstants.EquippableSlotsCount).ToList();
+        var backpack = inventory.Items.Where(i => !InventoryConstants.IsEquippedSlot(i.ItemSlot)).ToList();
         return GetMixablePieces(player)
             .OrderBy(i => i.Level)
             .Select(i => TryPlan(player, inventory, goblin, i, backpack))
@@ -234,7 +234,7 @@ internal static class BotChaosMachineHandler
     /// The worn lucky weapons, shields and armor pieces which are still below their maximum level.
     /// </summary>
     private static IEnumerable<Item> GetMixablePieces(Player player)
-        => player.Inventory?.Items.Where(i => i.ItemSlot < InventoryConstants.EquippableSlotsCount
+        => player.Inventory?.Items.Where(i => InventoryConstants.IsEquippedSlot(i.ItemSlot)
                                               && i.Definition is { } definition
                                               && BotGearPlanner.IsPlannedGear(definition, includeShields: true)
                                               && i.Level < definition.MaximumItemLevel

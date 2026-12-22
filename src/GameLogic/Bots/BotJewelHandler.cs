@@ -174,9 +174,9 @@ internal static class BotJewelHandler
             return null;
         }
 
-        var backpack = inventory.Items.Where(i => i.ItemSlot > InventoryConstants.LastEquippableItemSlotIndex).ToList();
+        var backpack = inventory.Items.Where(i => !InventoryConstants.IsEquippedSlot(i.ItemSlot)).ToList();
         var equipped = inventory.Items
-            .Where(i => i.ItemSlot <= InventoryConstants.LastEquippableItemSlotIndex
+            .Where(i => InventoryConstants.IsEquippedSlot(i.ItemSlot)
                         && i.Definition?.IsAmmunition == false)
             .ToList();
 
@@ -246,7 +246,7 @@ internal static class BotJewelHandler
         var counts = new Dictionary<ItemIdentifier, int>();
         foreach (var item in inventory.Items)
         {
-            if (item.ItemSlot < InventoryConstants.EquippableSlotsCount
+            if (InventoryConstants.IsEquippedSlot(item.ItemSlot)
                 || item.Definition is not { } definition)
             {
                 continue;

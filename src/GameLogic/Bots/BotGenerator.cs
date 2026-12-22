@@ -351,7 +351,7 @@ internal sealed class BotGenerator
             return capacity;
         }
 
-        var equippedItems = character.Inventory?.Items.Where(i => i.ItemSlot < InventoryConstants.EquippableSlotsCount) ?? [];
+        var equippedItems = character.Inventory?.Items.Where(i => InventoryConstants.IsEquippedSlot(i.ItemSlot)) ?? [];
         var minimums = BotGearPlanner.GetStatMinimums(
             configuration,
             characterClass,

@@ -54,27 +54,29 @@ public class InventoryStorage : Storage, IInventoryStorage
             GetInventorySize(0),
             EquippableSlotsCount,
             0,
-            new ItemStorageAdapter(player.SelectedCharacter?.Inventory ?? throw Error.NotInitializedProperty(player, "SelectedCharacter.Inventory"), FirstEquippableItemSlotIndex, player.InventorySize),
+            new ItemStorageAdapter(player.SelectedCharacter?.Inventory ?? throw Error.NotInitializedProperty(player, "SelectedCharacter.Inventory"), FirstEquippableItemSlotIndex, player.InventorySize, true),
             KeepItemWithoutPlace(itemsWithoutPlace))
     {
         this._player = player;
         this.EquippedItemsChanged += async eventArgs => await this.UpdateItemsOnChangeAsync(eventArgs.Item, eventArgs.IsEquipped).ConfigureAwait(false);
         this._gameContext = context;
 
-        if (player.SelectedCharacter.InventoryExtensions > 0)
+        // The earring slots are far outside of the other slots. As an extension without a box, they take part
+        // in the item access by slot, but never offer a free place for new items.
+        var extensions = new List<Storage>(player.SelectedCharacter.InventoryExtensions + 1)
         {
-            var extensions = new List<Storage>(player.SelectedCharacter.InventoryExtensions);
+            new(2, 2, EarringLeftSlot, this.ItemStorage, KeepItemWithoutPlace(itemsWithoutPlace)),
+        };
 
-            var sizePerExtension = RowsOfOneExtension * RowSize;
-            for (int i = 0; i < player.SelectedCharacter.InventoryExtensions; i++)
-            {
-                var offset = FirstExtensionItemSlotIndex + (i * sizePerExtension);
-                var extension = new Storage(sizePerExtension, 0, offset, this.ItemStorage, KeepItemWithoutPlace(itemsWithoutPlace));
-                extensions.Add(extension);
-            }
-
-            this.Extensions = extensions;
+        var sizePerExtension = RowsOfOneExtension * RowSize;
+        for (int i = 0; i < player.SelectedCharacter.InventoryExtensions; i++)
+        {
+            var offset = FirstExtensionItemSlotIndex + (i * sizePerExtension);
+            var extension = new Storage(sizePerExtension, 0, offset, this.ItemStorage, KeepItemWithoutPlace(itemsWithoutPlace));
+            extensions.Add(extension);
         }
+
+        this.Extensions = extensions;
 
         if (itemsWithoutPlace.Count > 0)
         {
@@ -104,6 +106,14 @@ public class InventoryStorage : Storage, IInventoryStorage
                 if (this.ItemArray[i] is not null)
                 {
                     yield return this.ItemArray[i]!;
+                }
+            }
+
+            foreach (var earringSlot in new[] { EarringLeftSlot, EarringRightSlot })
+            {
+                if (this.GetItem(earringSlot) is { } earring)
+                {
+                    yield return earring;
                 }
             }
         }
@@ -296,7 +306,7 @@ public class InventoryStorage : Storage, IInventoryStorage
 
     private bool IsWearingSlot(int slot)
     {
-        return slot >= FirstEquippableItemSlotIndex && slot <= LastEquippableItemSlotIndex;
+        return IsEquippedSlot(slot);
     }
 
     private async ValueTask UpdateItemsOnChangeAsync(Item item, bool isEquipped)

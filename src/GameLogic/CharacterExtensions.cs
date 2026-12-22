@@ -49,8 +49,7 @@ public static class CharacterExtensions
         }
 
         var equippedAncientSetItems = character.Inventory.Items.Where(i =>
-                i.ItemSlot <= InventoryConstants.LastEquippableItemSlotIndex
-                && i.ItemSlot >= InventoryConstants.FirstEquippableItemSlotIndex
+                InventoryConstants.IsEquippedSlot(i.ItemSlot)
                 && i.ItemSetGroups.Any(group => group.AncientSetDiscriminator > 0))
             .Select(i =>
                 new

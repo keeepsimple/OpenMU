@@ -105,7 +105,7 @@ public class QuestCompletionAction
         {
             var requiredLevel = requiredItem.DropItemGroup?.ItemLevel;
             var items = player.Inventory?.Items
-                .Where(item => item.ItemSlot > InventoryConstants.LastEquippableItemSlotIndex
+                .Where(item => !InventoryConstants.IsEquippedSlot(item.ItemSlot)
                                && Equals(item.Definition, requiredItem.Item)
                                && (requiredLevel is null || requiredLevel == item.Level)
                                && !handedInItems.Contains(item))

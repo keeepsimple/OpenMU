@@ -228,7 +228,7 @@ internal static class BotShoppingHandler
     private static async ValueTask DiscardBackpackWingsAsync(OfflinePlayer player, IStorage inventory)
     {
         var wings = inventory.Items
-            .Where(i => i.ItemSlot >= InventoryConstants.EquippableSlotsCount && i.IsWing())
+            .Where(i => !InventoryConstants.IsEquippedSlot(i.ItemSlot) && i.IsWing())
             .ToList();
         foreach (var item in wings)
         {
@@ -250,7 +250,7 @@ internal static class BotShoppingHandler
 
         foreach (var item in inventory.Items)
         {
-            if (item.ItemSlot < InventoryConstants.EquippableSlotsCount
+            if (InventoryConstants.IsEquippedSlot(item.ItemSlot)
                 || item.Definition is not { } definition
                 || definition.IsAmmunition)
             {

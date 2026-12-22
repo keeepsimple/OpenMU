@@ -104,6 +104,6 @@ public static class InventoryUsedItemExtensions
     private static bool HasInUseState(this Item item, InventoryItemUseConfiguration configuration)
     {
         return (int)item.Durability == configuration.InUseDurability
-               && (item.ItemSlot < InventoryConstants.FirstEquippableItemSlotIndex || item.ItemSlot > InventoryConstants.LastEquippableItemSlotIndex);
+               && !InventoryConstants.IsEquippedSlot(item.ItemSlot);
     }
 }

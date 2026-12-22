@@ -139,7 +139,7 @@ public class ItemSerializer : IItemSerializer
     /// <inheritdoc />
     public Item DeserializeItem(Span<byte> source, GameConfiguration gameConfiguration, IContext persistenceContext)
     {
-        var itemNumber = source[0] + ((source[0] & 0x80) << 1);
+        var itemNumber = source[0] | ((source[3] & 0x80) << 1);
         var itemGroup = (source[5] & 0xF0) >> 4;
         var definition = gameConfiguration.Items.FirstOrDefault(def => def.Number == itemNumber && def.Group == itemGroup)
                          ?? throw new ArgumentException($"Couldn't find the item definition for the given byte source. Extracted item number and group: {itemNumber}, {itemGroup}");

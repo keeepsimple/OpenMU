@@ -118,6 +118,41 @@ public class ItemSerializerTests<T>
     }
 
     /// <summary>
+    /// Tests if the item number is kept when it's serialized and deserialized, especially numbers above 127,
+    /// which use the 9th bit of the number.
+    /// </summary>
+    /// <param name="number">The item number.</param>
+    [TestCase(100)]
+    [TestCase(200)]
+    [TestCase(300)]
+    [TestCase(511)]
+    public void SerializeThenDeserializeKeepsNumber(int number)
+    {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        var definition = context.CreateNew<ItemDefinition>();
+        definition.Group = 12;
+        definition.Number = (short)number;
+        definition.Name = "Test item " + number;
+        this._gameConfiguration.Items.Add(definition);
+        try
+        {
+            var item = context.CreateNew<Item>();
+            item.Definition = definition;
+            item.Durability = 1;
+            var array = new byte[this._itemSerializer.NeededSpace];
+            this._itemSerializer.SerializeItem(array, item);
+
+            var deserializedItem = this._itemSerializer.DeserializeItem(array, this._gameConfiguration, context);
+
+            Assert.That(deserializedItem.Definition!.Number, Is.EqualTo(number));
+        }
+        finally
+        {
+            this._gameConfiguration.Items.Remove(definition);
+        }
+    }
+
+    /// <summary>
     /// Tests if <see cref="Item.Level"/> is correctly (de)serialized.
     /// </summary>
     [Test]

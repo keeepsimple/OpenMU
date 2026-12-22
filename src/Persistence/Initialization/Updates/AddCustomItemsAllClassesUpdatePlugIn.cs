@@ -44,9 +44,8 @@ public class AddCustomItemsAllClassesUpdatePlugIn : UpdatePlugInBase
     {
         new CustomItems(context, gameConfiguration).InitializeBatch(2);
 
-        const ushort kundun = 275;
         if (WorldBossRaidConfigurationAccess.Get(gameConfiguration) is { } stored
-            && stored.Configuration.Bosses.FirstOrDefault(b => b.BossMonsterNumber == kundun) is { } boss)
+            && stored.Configuration.Bosses.FirstOrDefault(b => b.BossMonsterNumber == WorldBossRaidConfiguration.KundunMonsterNumber) is { } boss)
         {
             var batch2 = CustomItemNumbers.AllCustomItems
                 .Where(key => !(key.Group is >= 7 and <= 11 && key.Number == CustomItemNumbers.ArmorNumber)

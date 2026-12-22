@@ -13,6 +13,11 @@ using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
 {
     /// <summary>
+    /// The monster number of Kundun, the boss which drops the custom items.
+    /// </summary>
+    public const ushort KundunMonsterNumber = 275;
+
+    /// <summary>
     /// Gets or sets the duration of the active raid. This is an alias for
     /// <see cref="PeriodicTaskConfiguration.TaskDuration"/>, which drives the periodic task schedule.
     /// </summary>
@@ -112,7 +117,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
         },
         new()
         {
-            BossMonsterNumber = 275,
+            BossMonsterNumber = KundunMonsterNumber,
             BossName = "Kundun",
             MapNumber = 36,
             PosX = 50,

@@ -10587,4 +10587,38 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CustomAppearance" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="playerId">The id of the player, as the receiving player knows it.</param>
+    /// <param name="wingNumber">The number of the custom wing in item group 12, or 0xFFFF if no custom wing is equipped.</param>
+    /// <param name="wingLevel">The level of the wing.</param>
+    /// <param name="petNumber">The number of the custom pet in item group 13, or 0xFFFF if no custom pet is equipped.</param>
+    /// <remarks>
+    /// Is sent by the server when: A player with a custom wing or pet comes into the scope of the receiving player, or a player in scope equips or unequips a custom wing or pet.
+    /// Causes reaction on client side: The custom client overrides the wing and pet model of that player, or removes the override if the numbers are 0xFFFF.
+    /// </remarks>
+    public static async ValueTask SendCustomAppearanceAsync(this IConnection? connection, ushort @playerId, ushort @wingNumber, byte @wingLevel, ushort @petNumber)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CustomAppearanceRef.Length;
+            var packet = new CustomAppearanceRef(connection.Output.GetSpan(length)[..length]);
+            packet.PlayerId = @playerId;
+            packet.WingNumber = @wingNumber;
+            packet.WingLevel = @wingLevel;
+            packet.PetNumber = @petNumber;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}

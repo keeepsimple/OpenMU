@@ -10133,4 +10133,34 @@ public class PacketStructureTests
         Assert.That(57, Is.GreaterThanOrEqualTo(0), 
             "Field 'TopCount' has invalid negative index");
     }
+
+    /// <summary>
+    /// Tests the packet size calculation for CustomAppearance.
+    /// </summary>
+    [Test]
+    public void CustomAppearance_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 11;
+        var actualLength = CustomAppearanceRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'PlayerId' boundary
+        Assert.That(4 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'PlayerId' exceeds packet boundary");
+        
+        // Validate field 'WingNumber' boundary
+        Assert.That(6 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'WingNumber' exceeds packet boundary");
+        
+        // Validate field 'WingLevel' boundary
+        Assert.That(8 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'WingLevel' exceeds packet boundary");
+        
+        // Validate field 'PetNumber' boundary
+        Assert.That(9 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'PetNumber' exceeds packet boundary");
+    }
 }

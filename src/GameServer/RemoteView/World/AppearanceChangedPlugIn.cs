@@ -5,8 +5,10 @@
 namespace MUnique.OpenMU.GameServer.RemoteView.World;
 
 using System.Runtime.InteropServices;
+using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.CustomItems;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Network;
@@ -75,5 +77,11 @@ public class AppearanceChangedPlugIn : IAppearanceChangedPlugIn
         }
 
         await connection.SendAsync(Write).ConfigureAwait(false);
+
+        if ((changedItem.ItemSlot == InventoryConstants.WingsSlot && CustomItemNumbers.IsCustomWing(changedItem.Definition))
+            || (changedItem.ItemSlot == InventoryConstants.PetSlot && CustomItemNumbers.IsCustomPet(changedItem.Definition)))
+        {
+            await CustomAppearanceSender.SendIfNeededAsync(connection, this._player, changedPlayer, true).ConfigureAwait(false);
+        }
     }
 }

@@ -242,6 +242,8 @@ public class NewPlayersInScopePlugIn : INewPlayersInScopePlugIn
                 await this.SendTransformedCharacterAsync(newPlayer, isSpawned).ConfigureAwait(false);
             }
 
+            await CustomAppearanceSender.SendIfNeededAsync(connection, this.Player, newPlayer, false).ConfigureAwait(false);
+
             if (newPlayer.ShopStorage?.StoreOpen ?? false)
             {
                 shopPlayers ??= new List<Player>();

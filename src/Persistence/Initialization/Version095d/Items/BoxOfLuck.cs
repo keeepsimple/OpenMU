@@ -46,7 +46,7 @@ internal class BoxOfLuck : InitializerBase
     /// +11: Box of Kundun+4.
     /// </summary>
     /// <remarks>
-    /// Regex for ExTeam Files:
+    /// Regex for legacy drop-list files:
     /// Search: ^(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+\/\/(.+)$
     /// Replace: this.AddDropItem(boxOfLuck, $1, $2); // $9
     /// And for another format:

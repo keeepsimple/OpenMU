@@ -63,7 +63,7 @@ internal class BoxOfLuck : InitializerBase
     /// +15: Lucky Red Pouch.
     /// </summary>
     /// <remarks>
-    /// Regex for ExTeam Files:
+    /// Regex for legacy drop-list files:
     /// Search: ^(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+\/\/(.+)$
     /// Replace: this.AddDropItem(boxOfLuck, $1, $2); // $9
     /// And for another format:

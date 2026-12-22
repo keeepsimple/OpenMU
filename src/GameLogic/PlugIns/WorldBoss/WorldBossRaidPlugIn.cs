@@ -1,4 +1,4 @@
-// <copyright file="WorldBossRaidPlugIn.cs" company="MUnique">
+﻿// <copyright file="WorldBossRaidPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -629,13 +629,14 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
             return;
         }
 
-        var item = player.PersistenceContext.CreateNew<Item>();
-        item.Definition = definition;
-        item.Level = reward.ItemLevel;
+        var item = new TemporaryItem { Definition = definition, Level = reward.ItemLevel };
         item.Durability = item.GetMaximumDurabilityOfOnePiece();
-        if (await player.Inventory!.AddItemAsync(item).ConfigureAwait(false))
+        if (player.Inventory is { } inventory
+            && inventory.CheckInvSpace(item) is { } slot
+            && await inventory.AddItemAsync(slot, item).ConfigureAwait(false))
         {
-            await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
+            var inventoryItem = inventory.GetItem(slot)!;
+            await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(inventoryItem)).ConfigureAwait(false);
         }
         else if (player.CurrentMap is { } map)
         {

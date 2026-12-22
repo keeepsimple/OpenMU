@@ -1,4 +1,4 @@
-// <copyright file="WorldBossItemRewardTest.cs" company="MUnique">
+﻿// <copyright file="WorldBossItemRewardTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -64,11 +64,38 @@ public class WorldBossItemRewardTest
     }
 
     /// <summary>
-    /// A reward for a player with a full inventory is dropped at the player's feet, owned by the player.
+    /// A reward for a player with a full inventory is dropped at the player's feet, owned by the player,
+    /// as detached temporary item.
     /// </summary>
     /// <returns>The async task.</returns>
     [Test]
     public async ValueTask FullInventoryDropsRewardWithOwner()
+    {
+        await RunRaidAsync(fillInventory: true, killBoss: true, (hero, definition) =>
+        {
+            var drops = hero.CurrentMap!.GetDropsInRange(hero.Position, 10).OfType<DroppedItem>().ToList();
+            Assert.That(drops, Has.Count.EqualTo(1));
+            Assert.That(drops[0].Item, Is.TypeOf<TemporaryItem>());
+            Assert.That(drops[0].Item.Definition, Is.SameAs(definition));
+            Assert.That(drops[0].IsPlayerAnOwner(hero), Is.True);
+        }).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// A reward for a player with free space lands in the inventory.
+    /// </summary>
+    /// <returns>The async task.</returns>
+    [Test]
+    public async ValueTask FreeSpaceAddsRewardToInventory()
+    {
+        await RunRaidAsync(fillInventory: false, killBoss: true, (hero, definition) =>
+        {
+            Assert.That(hero.Inventory!.Items.Count(i => i.Definition == definition), Is.EqualTo(1));
+            Assert.That(hero.CurrentMap!.GetDropsInRange(hero.Position, 10).OfType<DroppedItem>(), Is.Empty);
+        }).ConfigureAwait(false);
+    }
+
+    private static async ValueTask RunRaidAsync(bool fillInventory, bool killBoss, Action<Player, ItemDefinition> assert)
     {
         var (gameContext, plugIn) = WorldBossRaidPlugInTest.CreateRaidContext();
         try
@@ -99,11 +126,9 @@ public class WorldBossItemRewardTest
             };
 
             var hero = await WorldBossRaidPlugInTest.CreateEnteredPlayerAsync(gameContext, "Hero", level: 10, isBot: false).ConfigureAwait(false);
-            var added = true;
-            while (added)
+            while (fillInventory
+                   && await hero.Inventory!.AddItemAsync(new Item { Definition = filler, Durability = 1 }).ConfigureAwait(false))
             {
-                var item = new Item { Definition = filler, Durability = 1 };
-                added = await hero.Inventory!.AddItemAsync(item).ConfigureAwait(false);
             }
 
             plugIn.ForceStart();
@@ -111,13 +136,14 @@ public class WorldBossItemRewardTest
             var state = plugIn.GetState(gameContext);
             state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
             await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
-            await state.BossMonster!.ApplyDamageAsync(hero, 1000).ConfigureAwait(false);
-            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            await state.BossMonster!.ApplyDamageAsync(hero, killBoss ? 1000u : 10u).ConfigureAwait(false);
+            if (!killBoss)
+            {
+                state.NextRunUtc = DateTime.UtcNow.AddSeconds(-1);
+            }
 
-            var drops = hero.CurrentMap!.GetDropsInRange(hero.Position, 10).OfType<DroppedItem>().ToList();
-            Assert.That(drops, Has.Count.EqualTo(1));
-            Assert.That(drops[0].Item.Definition, Is.SameAs(rewardDefinition));
-            Assert.That(drops[0].IsPlayerAnOwner(hero), Is.True);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            assert(hero, rewardDefinition);
         }
         finally
         {

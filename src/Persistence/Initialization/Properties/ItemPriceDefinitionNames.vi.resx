@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Arrows" xml:space="preserve">
+    <value>Mũi tên</value>
+  </data>
+  <data name="Bolts" xml:space="preserve">
+    <value>Tên nỏ</value>
+  </data>
+  <data name="JewelOfBless" xml:space="preserve">
+    <value>Ngọc Ước Nguyện</value>
+  </data>
+  <data name="JewelOfSoul" xml:space="preserve">
+    <value>Ngọc Tâm Linh</value>
+  </data>
+  <data name="JewelOfChaos" xml:space="preserve">
+    <value>Ngọc Hỗn Nguyên</value>
+  </data>
+  <data name="JewelOfLife" xml:space="preserve">
+    <value>Ngọc Sinh Mệnh</value>
+  </data>
+  <data name="JewelOfCreation" xml:space="preserve">
+    <value>Ngọc Sáng Tạo</value>
+  </data>
+  <data name="JewelOfGuardian" xml:space="preserve">
+    <value>Ngọc Hộ Vệ</value>
+  </data>
+  <data name="GemstoneHarmonyAndRefineStones" xml:space="preserve">
+    <value>Đá Quý, Ngọc Tạo Hóa và Đá Tinh Luyện</value>
+  </data>
+  <data name="PackedJewelOfBless" xml:space="preserve">
+    <value>Ngọc Ước Nguyện (gói)</value>
+  </data>
+  <data name="PackedJewelOfSoul" xml:space="preserve">
+    <value>Ngọc Tâm Linh (gói)</value>
+  </data>
+  <data name="PackedJewelOfChaos" xml:space="preserve">
+    <value>Ngọc Hỗn Nguyên (gói)</value>
+  </data>
+  <data name="PackedJewelOfLife" xml:space="preserve">
+    <value>Ngọc Sinh Mệnh (gói)</value>
+  </data>
+  <data name="PackedJewelOfCreation" xml:space="preserve">
+    <value>Ngọc Sáng Tạo (gói)</value>
+  </data>
+  <data name="PackedJewelOfGuardian" xml:space="preserve">
+    <value>Ngọc Hộ Vệ (gói)</value>
+  </data>
+  <data name="PackedGemstoneHarmonyAndRefineStones" xml:space="preserve">
+    <value>Đá Quý, Ngọc Tạo Hóa và Đá Tinh Luyện (gói)</value>
+  </data>
+  <data name="Fruits" xml:space="preserve">
+    <value>Trái cây</value>
+  </data>
+  <data name="LochsFeather" xml:space="preserve">
+    <value>Lông Vũ Loch</value>
+  </data>
+  <data name="LargeHealingAndManaPotion" xml:space="preserve">
+    <value>Thuốc hồi máu và mana lớn</value>
+  </data>
+  <data name="SiegePotion" xml:space="preserve">
+    <value>Thuốc công thành</value>
+  </data>
+  <data name="OrderGuardianLifeStone" xml:space="preserve">
+    <value>Lệnh (Hộ Vệ/Đá Sinh Mệnh)</value>
+  </data>
+  <data name="ContractSummon" xml:space="preserve">
+    <value>Khế ước (triệu hồi)</value>
+  </data>
+  <data name="SplinterOfArmor" xml:space="preserve">
+    <value>Mảnh Giáp</value>
+  </data>
+  <data name="BlessOfGuardian" xml:space="preserve">
+    <value>Phước Lành Hộ Vệ</value>
+  </data>
+  <data name="ClawOfBeast" xml:space="preserve">
+    <value>Móng Vuốt Quái Thú</value>
+  </data>
+  <data name="FragmentOfHorn" xml:space="preserve">
+    <value>Mảnh Sừng</value>
+  </data>
+  <data name="BrokenHorn" xml:space="preserve">
+    <value>Sừng Gãy</value>
+  </data>
+  <data name="HornOfFenrir" xml:space="preserve">
+    <value>Sừng Fenrir</value>
+  </data>
+  <data name="SmallShieldPotion" xml:space="preserve">
+    <value>Thuốc hồi khiên nhỏ</value>
+  </data>
+  <data name="ShieldPotion" xml:space="preserve">
+    <value>Thuốc hồi khiên</value>
+  </data>
+  <data name="LargeShieldPotion" xml:space="preserve">
+    <value>Thuốc hồi khiên lớn</value>
+  </data>
+  <data name="SmallComplexPotion" xml:space="preserve">
+    <value>Thuốc hỗn hợp nhỏ</value>
+  </data>
+  <data name="ComplexPotion" xml:space="preserve">
+    <value>Thuốc hỗn hợp</value>
+  </data>
+  <data name="LargeComplexPotion" xml:space="preserve">
+    <value>Thuốc hỗn hợp lớn</value>
+  </data>
+  <data name="HornOfDinorant" xml:space="preserve">
+    <value>Sừng Dinorant</value>
+  </data>
+  <data name="DevilsEye" xml:space="preserve">
+    <value>Mắt Quỷ</value>
+  </data>
+  <data name="DevilsKey" xml:space="preserve">
+    <value>Chìa Khóa Quỷ</value>
+  </data>
+  <data name="DevilsInvitation" xml:space="preserve">
+    <value>Thư Mời Quỷ</value>
+  </data>
+  <data name="RemedyOfLove" xml:space="preserve">
+    <value>Thuốc Tình Yêu</value>
+  </data>
+  <data name="Rena" xml:space="preserve">
+    <value>Rena</value>
+  </data>
+  <data name="Ale" xml:space="preserve">
+    <value>Bia</value>
+  </data>
+  <data name="InvisibilityCloak" xml:space="preserve">
+    <value>Áo Choàng Tàng Hình</value>
+  </data>
+  <data name="ScrollOfArchangel" xml:space="preserve">
+    <value>Cuộn Giấy Tổng Lãnh Thiên Thần</value>
+  </data>
+  <data name="BloodBone" xml:space="preserve">
+    <value>Huyết Cốt</value>
+  </data>
+  <data name="IllusionTempleTickets" xml:space="preserve">
+    <value>Vé Đền Ảo Ảnh</value>
+  </data>
+  <data name="FlameAndFeatherOfCondor" xml:space="preserve">
+    <value>Ngọn Lửa và Lông Vũ Condor</value>
+  </data>
+  <data name="ArmorOfGuardsman" xml:space="preserve">
+    <value>Giáp Cận Vệ</value>
+  </data>
+  <data name="WizardsRing" xml:space="preserve">
+    <value>Nhẫn Phù Thủy</value>
+  </data>
+  <data name="Spirit" xml:space="preserve">
+    <value>Linh hồn</value>
+  </data>
+  <data name="LostMap" xml:space="preserve">
+    <value>Bản Đồ Thất Lạc</value>
+  </data>
+  <data name="SymbolOfKundun" xml:space="preserve">
+    <value>Biểu Tượng Kundun</value>
+  </data>
+  <data name="HalloweenItems" xml:space="preserve">
+    <value>Vật phẩm Halloween</value>
+  </data>
+  <data name="GemOfSecret" xml:space="preserve">
+    <value>Ngọc Bí Mật</value>
+  </data>
+  <data name="ImperialGuardianItems" xml:space="preserve">
+    <value>Vật phẩm Hộ Vệ Hoàng Gia</value>
+  </data>
+  <data name="ChristmasStarAndFirecracker" xml:space="preserve">
+    <value>Ngôi Sao Giáng Sinh và Pháo Hoa</value>
+  </data>
+  <data name="CherryBlossomItems" xml:space="preserve">
+    <value>Vật phẩm Hoa Anh Đào</value>
+  </data>
+  <data name="FixedValue" xml:space="preserve">
+    <value>Giá cố định</value>
+  </data>
+  <data name="Potions" xml:space="preserve">
+    <value>Thuốc</value>
+  </data>
+  <data name="ValueBased" xml:space="preserve">
+    <value>Theo giá trị</value>
+  </data>
+  <data name="Accessories" xml:space="preserve">
+    <value>Phụ kiện</value>
+  </data>
+  <data name="DarkRaven" xml:space="preserve">
+    <value>Quạ Đen</value>
+  </data>
+  <data name="DarkHorse" xml:space="preserve">
+    <value>Chiến Mã</value>
+  </data>
+  <data name="OneHandedWeaponsAndShields" xml:space="preserve">
+    <value>Vũ khí một tay và khiên</value>
+  </data>
+  <data name="OneHandedWeaponsWithSkillWithoutValue" xml:space="preserve">
+    <value>Vũ khí một tay có kỹ năng, không có giá trị</value>
+  </data>
+  <data name="EquipmentWithSkillWithoutValue" xml:space="preserve">
+    <value>Trang bị có kỹ năng, không có giá trị</value>
+  </data>
+  <data name="RentalItems" xml:space="preserve">
+    <value>Vật phẩm thuê</value>
+  </data>
+  <data name="SkeletonRentalItems" xml:space="preserve">
+    <value>Vật phẩm thuê (Bộ Xương)</value>
+  </data>
+  <data name="SmallWingsAndCapes" xml:space="preserve">
+    <value>Cánh nhỏ và áo choàng</value>
+  </data>
+</root>

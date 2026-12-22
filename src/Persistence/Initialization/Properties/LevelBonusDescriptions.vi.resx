@@ -1,0 +1,96 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="StaffRiseEven" xml:space="preserve">
+    <value>Thưởng sức mạnh gậy theo cấp vật phẩm cho gậy có sức mạnh phép chẵn.</value>
+  </data>
+  <data name="WeaponDamageIncrease" xml:space="preserve">
+    <value>Sát thương tăng theo cấp vũ khí. Tăng 3 mỗi cấp, và thêm 1 sau cấp 10.</value>
+  </data>
+  <data name="ShieldDefenseRateIncrease" xml:space="preserve">
+    <value>Mức tăng tỉ lệ phòng thủ theo cấp vật phẩm của khiên. Là 3 mỗi cấp đến cấp 9, sau đó mỗi cấp thêm 1.</value>
+  </data>
+  <data name="ShieldDefenseIncrease" xml:space="preserve">
+    <value>Mức tăng phòng thủ theo cấp vật phẩm của khiên. Luôn là 1 mỗi cấp.</value>
+  </data>
+  <data name="RunningMovementSpeed" xml:space="preserve">
+    <value>Tốc độ chạy của giày và găng tay dưới nước từ cấp vật phẩm 5.</value>
+  </data>
+  <data name="ArmorDefenseIncrease" xml:space="preserve">
+    <value>Mức tăng phòng thủ theo cấp vật phẩm của giáp. Là 3 mỗi cấp đến cấp 9, sau đó mỗi cấp thêm 1.</value>
+  </data>
+  <data name="StaffRiseOdd" xml:space="preserve">
+    <value>Thưởng sức mạnh gậy theo cấp vật phẩm cho gậy có sức mạnh phép lẻ.</value>
+  </data>
+  <data name="TransformationRingSkinsTransformationRing" xml:space="preserve">
+    <value>Chứa số hình dạng cho các cấp của nhẫn biến hình (Nhẫn Biến Hình).</value>
+  </data>
+  <data name="JeweleryElementalResistances" xml:space="preserve">
+    <value>Kháng nguyên tố của trang sức. Là 1 mỗi cấp vật phẩm.</value>
+  </data>
+  <data name="FirstAndThirdWingsDamageIncrease" xml:space="preserve">
+    <value>Hệ số tăng sát thương của cánh cấp 1 và cấp 3. Là 2 % mỗi cấp cánh.</value>
+  </data>
+  <data name="FirstAndSecondWingsDefenseBonus" xml:space="preserve">
+    <value>Thưởng phòng thủ theo cấp của cánh cấp 1 và cấp 2.</value>
+  </data>
+  <data name="WingDamageAbsorb" xml:space="preserve">
+    <value>Hấp thụ sát thương của cánh theo cấp vật phẩm, giảm 2 % sát thương mỗi cấp.</value>
+  </data>
+  <data name="AmmunitionDamageIncrease" xml:space="preserve">
+    <value>% sát thương tăng theo cấp vật phẩm của đạn (tên).</value>
+  </data>
+  <data name="ScepterRiseEven" xml:space="preserve">
+    <value>Thưởng sức mạnh quyền trượng theo cấp vật phẩm cho quyền trượng có sức mạnh phép chẵn.</value>
+  </data>
+  <data name="ScepterRiseOdd" xml:space="preserve">
+    <value>Thưởng sức mạnh quyền trượng theo cấp vật phẩm cho quyền trượng có sức mạnh phép lẻ.</value>
+  </data>
+  <data name="AmmunitionManaLoss" xml:space="preserve">
+    <value>Mana mất mỗi đòn kỹ năng theo cấp vật phẩm của đạn (tên), do hiệu ứng Mũi Tên Vô Tận.</value>
+  </data>
+  <data name="AmmunitionDamageIncreasePerLevel" xml:space="preserve">
+    <value>% sát thương tăng mỗi cấp vật phẩm của đạn (tên).</value>
+  </data>
+  <data name="ThirdWingsDefenseBonus" xml:space="preserve">
+    <value>Thưởng phòng thủ theo cấp của cánh cấp 3.</value>
+  </data>
+  <data name="SecondWingsDamageIncrease" xml:space="preserve">
+    <value>Hệ số tăng sát thương của cánh cấp 2. Là 1 % mỗi cấp cánh.</value>
+  </data>
+  <data name="TransformationRingSkinsSkeletonTransformationRing" xml:space="preserve">
+    <value>Chứa số hình dạng cho các cấp của nhẫn biến hình (Nhẫn Biến Hình Bộ Xương).</value>
+  </data>
+  <data name="TransformationRingSkinsPandaTransformationRing" xml:space="preserve">
+    <value>Chứa số hình dạng cho các cấp của nhẫn biến hình (Nhẫn Biến Hình Gấu Trúc).</value>
+  </data>
+  <data name="TransformationRingSkinsSnowmanTransformationRing" xml:space="preserve">
+    <value>Chứa số hình dạng cho các cấp của nhẫn biến hình (Nhẫn Biến Hình Người Tuyết).</value>
+  </data>
+  <data name="TransformationRingSkinsGameMasterTransformationRing" xml:space="preserve">
+    <value>Chứa số hình dạng cho các cấp của nhẫn biến hình (Nhẫn Biến Hình GM).</value>
+  </data>
+  <data name="TransformationRingSkinsChristmasTransformationRing" xml:space="preserve">
+    <value>Chứa số hình dạng cho các cấp của nhẫn biến hình (Nhẫn Biến Hình Giáng Sinh).</value>
+  </data>
+  <data name="TransformationRingSkinsJackOLanternTransformationRing" xml:space="preserve">
+    <value>Chứa số hình dạng cho các cấp của nhẫn biến hình (Nhẫn Biến Hình Bí Ngô).</value>
+  </data>
+  <data name="TransformationRingSkinsEliteSkeletonTransformationRing" xml:space="preserve">
+    <value>Chứa số hình dạng cho các cấp của nhẫn biến hình (Nhẫn Biến Hình Bộ Xương Tinh Nhuệ).</value>
+  </data>
+  <data name="DeathCowTransformationRingHealthBonus" xml:space="preserve">
+    <value>Tăng 20% máu tối đa ở cấp vật phẩm 5.</value>
+  </data>
+</root>

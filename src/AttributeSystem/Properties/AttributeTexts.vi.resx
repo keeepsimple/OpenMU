@@ -1,0 +1,1254 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Name_AbilityrecoverafterMonsterkillabsolute" xml:space="preserve">
+    <value>Hồi năng lượng sau khi hạ quái, tuyệt đối</value>
+  </data>
+  <data name="Name_AbilityrecoverafterMonsterkillmultiplierofmaxability" xml:space="preserve">
+    <value>Hồi năng lượng sau khi hạ quái, hệ số theo năng lượng tối đa</value>
+  </data>
+  <data name="Name_AbilityRecoveryAbsoluteIncrease" xml:space="preserve">
+    <value>Tăng hồi năng lượng tuyệt đối</value>
+  </data>
+  <data name="Name_AbilityRecoveryMultiplier" xml:space="preserve">
+    <value>Hệ số hồi năng lượng</value>
+  </data>
+  <data name="Name_AbilityUsageReduction" xml:space="preserve">
+    <value>Giảm tiêu hao năng lượng</value>
+  </data>
+  <data name="Description_AbilityUsageReduction" xml:space="preserve">
+    <value>Hệ số (0~1) cho biết phần năng lượng yêu cầu của kỹ năng không bị tiêu hao.</value>
+  </data>
+  <data name="Name_AgilityRequirementreduction" xml:space="preserve">
+    <value>Giảm yêu cầu nhanh nhẹn</value>
+  </data>
+  <data name="Description_AgilityRequirementreduction" xml:space="preserve">
+    <value>Vật phẩm có dòng này yêu cầu ít nhanh nhẹn hơn, theo giá trị của dòng.</value>
+  </data>
+  <data name="Name_AmmunitionDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương đạn</value>
+  </data>
+  <data name="Description_AmmunitionDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương đạn (tương đối), được nhân với sát thương gốc tối thiểu/tối đa.</value>
+  </data>
+  <data name="Name_Ammunitiondamageincrease" xml:space="preserve">
+    <value>Tăng sát thương đạn</value>
+  </data>
+  <data name="Name_ArcheryAttackMode" xml:space="preserve">
+    <value>Chế độ bắn cung</value>
+  </data>
+  <data name="Description_ArcheryAttackMode" xml:space="preserve">
+    <value>Công tắc chế độ bắn cung của Tiên Nữ.</value>
+  </data>
+  <data name="Name_ArcheryMaximumDamage" xml:space="preserve">
+    <value>Sát thương bắn cung tối đa</value>
+  </data>
+  <data name="Description_ArcheryMaximumDamage" xml:space="preserve">
+    <value>Sát thương bắn cung tối đa của Tiên Nữ, được cộng vào đòn tấn công bằng vũ khí bắn xa.</value>
+  </data>
+  <data name="Name_ArcheryMinimumDamage" xml:space="preserve">
+    <value>Sát thương bắn cung tối thiểu</value>
+  </data>
+  <data name="Description_ArcheryMinimumDamage" xml:space="preserve">
+    <value>Sát thương bắn cung tối thiểu của Tiên Nữ, được cộng vào đòn tấn công bằng vũ khí bắn xa.</value>
+  </data>
+  <data name="Name_Aretwoweaponsequipped" xml:space="preserve">
+    <value>Đang trang bị hai vũ khí</value>
+  </data>
+  <data name="Name_ArmorDamageDecrease" xml:space="preserve">
+    <value>Giảm sát thương nhờ giáp</value>
+  </data>
+  <data name="Description_ArmorDamageDecrease" xml:space="preserve">
+    <value>Tổng hệ số giảm sát thương từ dòng hoàn hảo, Tạo Hóa và socket, được nhân với sát thương cuối rồi trừ đi.</value>
+  </data>
+  <data name="Name_AttackDamageIncreaseMultiplier" xml:space="preserve">
+    <value>Hệ số tăng sát thương tấn công</value>
+  </data>
+  <data name="Name_Attackrateofthedarkraven" xml:space="preserve">
+    <value>Tỷ lệ tấn công chính xác của Quạ Tinh.</value>
+  </data>
+  <data name="Name_AttackRatePvM" xml:space="preserve">
+    <value>Tỷ lệ tấn công chính xác (PvM)</value>
+  </data>
+  <data name="Name_AttackRatePvP" xml:space="preserve">
+    <value>Tỷ lệ tấn công chính xác (PvP)</value>
+  </data>
+  <data name="Name_AttackSpeed" xml:space="preserve">
+    <value>Tốc độ tấn công</value>
+  </data>
+  <data name="Name_AttackSpeedAny" xml:space="preserve">
+    <value>Tốc độ tấn công chung</value>
+  </data>
+  <data name="Description_AttackSpeedAny" xml:space="preserve">
+    <value>Tốc độ tấn công chung, góp vào cả tốc độ tấn công và tốc độ phép.</value>
+  </data>
+  <data name="Name_AttackSpeedbyWeapons" xml:space="preserve">
+    <value>Tốc độ tấn công theo vũ khí</value>
+  </data>
+  <data name="Name_Attackspeedofthedarkraven" xml:space="preserve">
+    <value>Tốc độ tấn công của Quạ Tinh.</value>
+  </data>
+  <data name="Name_BaseAgility" xml:space="preserve">
+    <value>Nhanh nhẹn gốc</value>
+  </data>
+  <data name="Description_BaseAgility" xml:space="preserve">
+    <value>Nhanh nhẹn gốc của nhân vật.</value>
+  </data>
+  <data name="Name_BaseDamageBonusphysicalandwizardryminandmax" xml:space="preserve">
+    <value>Thưởng sát thương gốc (vật lý và phép, tối thiểu và tối đa)</value>
+  </data>
+  <data name="Description_BaseDamageBonusphysicalandwizardryminandmax" xml:space="preserve">
+    <value>Giá trị thưởng được cộng vào sát thương gốc tối thiểu và tối đa của vật lý và phép khi tính sát thương.</value>
+  </data>
+  <data name="Name_BaseDefense" xml:space="preserve">
+    <value>Phòng thủ gốc</value>
+  </data>
+  <data name="Name_BaseEnergy" xml:space="preserve">
+    <value>Năng lượng gốc</value>
+  </data>
+  <data name="Name_BaseLeadership" xml:space="preserve">
+    <value>Mệnh lệnh gốc</value>
+  </data>
+  <data name="Name_BaseMaxDamageBonusphysicalandwizardry" xml:space="preserve">
+    <value>Thưởng sát thương gốc tối đa (vật lý và phép)</value>
+  </data>
+  <data name="Description_BaseMaxDamageBonusphysicalandwizardry" xml:space="preserve">
+    <value>Giá trị thưởng được cộng vào sát thương gốc tối đa của vật lý và phép khi tính sát thương.</value>
+  </data>
+  <data name="Name_BaseMinDamageBonusphysicalandwizardry" xml:space="preserve">
+    <value>Thưởng sát thương gốc tối thiểu (vật lý và phép)</value>
+  </data>
+  <data name="Description_BaseMinDamageBonusphysicalandwizardry" xml:space="preserve">
+    <value>Giá trị thưởng được cộng vào sát thương gốc tối thiểu của vật lý và phép khi tính sát thương.</value>
+  </data>
+  <data name="Name_BaseStrength" xml:space="preserve">
+    <value>Sức mạnh gốc</value>
+  </data>
+  <data name="Description_BaseStrength" xml:space="preserve">
+    <value>Sức mạnh gốc của nhân vật.</value>
+  </data>
+  <data name="Name_BaseVitality" xml:space="preserve">
+    <value>Thể lực gốc</value>
+  </data>
+  <data name="Name_BerserkerCurseMultiplierMST" xml:space="preserve">
+    <value>Hệ số nguyền Berserker (MST)</value>
+  </data>
+  <data name="Description_BerserkerCurseMultiplierMST" xml:space="preserve">
+    <value>Hệ số sát thương nguyền của Berserker cường hóa, được nhân với sát thương gốc tối thiểu/tối đa rồi cộng vào.</value>
+  </data>
+  <data name="Name_BerserkerHealthDecrement" xml:space="preserve">
+    <value>Giảm máu Berserker</value>
+  </data>
+  <data name="Description_BerserkerHealthDecrement" xml:space="preserve">
+    <value>Mức giảm máu của Berserker, tối đa nên là -10%.</value>
+  </data>
+  <data name="Name_BerserkerManaMultiplier" xml:space="preserve">
+    <value>Hệ số mana Berserker</value>
+  </data>
+  <data name="Description_BerserkerManaMultiplier" xml:space="preserve">
+    <value>Hệ số mana của Berserker, dùng để tăng cả mana và sát thương (mọi loại) của người dùng.</value>
+  </data>
+  <data name="Name_BerserkerMaximumCurseDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương nguyền tối đa Berserker</value>
+  </data>
+  <data name="Name_BerserkerMaximumPhysicalDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương vật lý tối đa Berserker</value>
+  </data>
+  <data name="Name_BerserkerMaximumWizardryDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương phép tối đa Berserker</value>
+  </data>
+  <data name="Name_BerserkerMinimumCurseDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương nguyền tối thiểu Berserker</value>
+  </data>
+  <data name="Name_BerserkerMinimumPhysicalDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương vật lý tối thiểu Berserker</value>
+  </data>
+  <data name="Name_BerserkerMinimumWizardryDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương phép tối thiểu Berserker</value>
+  </data>
+  <data name="Name_BerserkerProficiencyMultiplierMST" xml:space="preserve">
+    <value>Hệ số thành thạo Berserker (MST)</value>
+  </data>
+  <data name="Description_BerserkerProficiencyMultiplierMST" xml:space="preserve">
+    <value>Hệ số sát thương thành thạo của Berserker, được cộng vào hệ số phép và bản thân nó cũng được nhân với sát thương phép/nguyền cuối rồi cộng vào.</value>
+  </data>
+  <data name="Name_BerserkerWizardryMultiplier" xml:space="preserve">
+    <value>Hệ số phép Berserker</value>
+  </data>
+  <data name="Description_BerserkerWizardryMultiplier" xml:space="preserve">
+    <value>Hệ số sát thương phép của Berserker, được nhân với sát thương gốc tối thiểu/tối đa rồi cộng vào.</value>
+  </data>
+  <data name="Name_BleedingDamageMultiplier" xml:space="preserve">
+    <value>Hệ số sát thương chảy máu</value>
+  </data>
+  <data name="Name_BonusExperienceRate" xml:space="preserve">
+    <value>Tỷ lệ kinh nghiệm thưởng</value>
+  </data>
+  <data name="Description_BonusExperienceRate" xml:space="preserve">
+    <value>Tỷ lệ kinh nghiệm thưởng, được cộng vào hệ số tỷ lệ kinh nghiệm gốc.</value>
+  </data>
+  <data name="Name_BookBonusBaseDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương gốc của sách (MST)</value>
+  </data>
+  <data name="Name_BookRisePercentage" xml:space="preserve">
+    <value>Phần trăm tăng của sách</value>
+  </data>
+  <data name="Name_BowStrengthenerBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương cường hóa cung (MST)</value>
+  </data>
+  <data name="Name_Chancetofullyrecoverhealthwhengettinghit" xml:space="preserve">
+    <value>Tỷ lệ hồi đầy máu khi bị đánh</value>
+  </data>
+  <data name="Description_Chancetofullyrecoverhealthwhengettinghit" xml:space="preserve">
+    <value>Dòng cánh cấp 3</value>
+  </data>
+  <data name="Name_Chancetofullyrecovermanawhengettinghit" xml:space="preserve">
+    <value>Tỷ lệ hồi đầy mana khi bị đánh</value>
+  </data>
+  <data name="Description_Chancetofullyrecovermanawhengettinghit" xml:space="preserve">
+    <value>Dòng cánh cấp 3</value>
+  </data>
+  <data name="Name_Chancetofullyreflectdamagewhengettinghit" xml:space="preserve">
+    <value>Tỷ lệ phản toàn bộ sát thương khi bị đánh</value>
+  </data>
+  <data name="Description_Chancetofullyreflectdamagewhengettinghit" xml:space="preserve">
+    <value>Dòng cánh cấp 3</value>
+  </data>
+  <data name="Name_CharactertoMonstertransformation" xml:space="preserve">
+    <value>Biến hình nhân vật thành quái vật</value>
+  </data>
+  <data name="Description_CharactertoMonstertransformation" xml:space="preserve">
+    <value>Giá trị &gt; 0 khi nhân vật đã biến thành quái vật nhờ đeo nhẫn biến hình. Giá trị xác định loại quái vật (hình dạng).</value>
+  </data>
+  <data name="Name_ComboBonus" xml:space="preserve">
+    <value>Thưởng combo</value>
+  </data>
+  <data name="Name_CriticalDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương chí mạng</value>
+  </data>
+  <data name="Description_CriticalDamageBonus" xml:space="preserve">
+    <value>Giá trị thưởng được cộng vào khi tính sát thương và có sát thương chí mạng.</value>
+  </data>
+  <data name="Name_CriticalDamageChance" xml:space="preserve">
+    <value>Tỷ lệ sát thương chí mạng</value>
+  </data>
+  <data name="Name_CrossBowMasteryPvPBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương PvP thành thạo nỏ (MST)</value>
+  </data>
+  <data name="Name_CrossBowStrengthenerBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương cường hóa nỏ (MST)</value>
+  </data>
+  <data name="Name_CurrentAbility" xml:space="preserve">
+    <value>Năng lượng hiện tại</value>
+  </data>
+  <data name="Name_CurrentHealth" xml:space="preserve">
+    <value>Máu hiện tại</value>
+  </data>
+  <data name="Name_CurrentMana" xml:space="preserve">
+    <value>Mana hiện tại</value>
+  </data>
+  <data name="Name_CurrentShield" xml:space="preserve">
+    <value>Khiên (SD) hiện tại</value>
+  </data>
+  <data name="Name_CurseAttackDamageIncreaseMultiplier" xml:space="preserve">
+    <value>Hệ số tăng sát thương nguyền</value>
+  </data>
+  <data name="Description_CurseAttackDamageIncreaseMultiplier" xml:space="preserve">
+    <value>Mức tăng sát thương nguyền, được nhân với sát thương nguyền gốc tối thiểu/tối đa rồi cộng vào.</value>
+  </data>
+  <data name="Name_CurseBaseDamageminandmax" xml:space="preserve">
+    <value>Sát thương nguyền gốc (tối thiểu và tối đa)</value>
+  </data>
+  <data name="Name_DamageIncreaseBonusabsoluteWithequippedScepter" xml:space="preserve">
+    <value>Thưởng tăng sát thương (tuyệt đối) khi cầm quyền trượng</value>
+  </data>
+  <data name="Name_DamageIncreaseBonusabsoluteWithequippedScepterCommandDivisorMST" xml:space="preserve">
+    <value>Thưởng tăng sát thương (tuyệt đối) khi cầm quyền trượng, số chia mệnh lệnh (MST)</value>
+  </data>
+  <data name="Name_DamageReceiveFromDarkHorseMultiplier" xml:space="preserve">
+    <value>Hệ số sát thương nhận khi cưỡi Chiến Mã</value>
+  </data>
+  <data name="Name_DamageReceiveMultiplier" xml:space="preserve">
+    <value>Hệ số sát thương nhận vào</value>
+  </data>
+  <data name="Name_DamageReflection" xml:space="preserve">
+    <value>Phản sát thương</value>
+  </data>
+  <data name="Name_DarkHorseLevel" xml:space="preserve">
+    <value>Cấp Chiến Mã</value>
+  </data>
+  <data name="Name_DarkRavenBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương Quạ Tinh (MST)</value>
+  </data>
+  <data name="Name_DarkRavenLevel" xml:space="preserve">
+    <value>Cấp Quạ Tinh</value>
+  </data>
+  <data name="Name_DefenseDecrement" xml:space="preserve">
+    <value>Giảm phòng thủ</value>
+  </data>
+  <data name="Description_DefenseDecrement" xml:space="preserve">
+    <value>Mức giảm phòng thủ do hiệu ứng phép của nhiều kỹ năng, được nhân với phòng thủ cuối rồi trừ đi.</value>
+  </data>
+  <data name="Name_DefenseIgnoreChance" xml:space="preserve">
+    <value>Tỷ lệ bỏ qua phòng thủ</value>
+  </data>
+  <data name="Name_DefenseIncreaseBonusabsoluteWithequippedHorseMST" xml:space="preserve">
+    <value>Thưởng tăng phòng thủ (tuyệt đối) khi cưỡi Chiến Mã (MST)</value>
+  </data>
+  <data name="Name_DefenseIncreaseBonusabsoluteWithequippedShieldMST" xml:space="preserve">
+    <value>Thưởng tăng phòng thủ (tuyệt đối) khi cầm khiên (MST)</value>
+  </data>
+  <data name="Name_DefenseIncreaseMultiplierWithEquippedShield" xml:space="preserve">
+    <value>Hệ số tăng phòng thủ khi cầm khiên</value>
+  </data>
+  <data name="Name_DefensePvM" xml:space="preserve">
+    <value>Phòng thủ (PvM)</value>
+  </data>
+  <data name="Name_DefensePvP" xml:space="preserve">
+    <value>Phòng thủ (PvP)</value>
+  </data>
+  <data name="Name_DefenseRatePvM" xml:space="preserve">
+    <value>Tỷ lệ phòng thủ (PvM)</value>
+  </data>
+  <data name="Name_DefenseRatePvMIncreaseBonusabsoluteWithequippedShieldMST" xml:space="preserve">
+    <value>Thưởng tăng tỷ lệ phòng thủ (PvM) (tuyệt đối) khi cầm khiên (MST)</value>
+  </data>
+  <data name="Name_DefenseRatePvP" xml:space="preserve">
+    <value>Tỷ lệ phòng thủ (PvP)</value>
+  </data>
+  <data name="Name_DoubleDamageChance" xml:space="preserve">
+    <value>Tỷ lệ sát thương gấp đôi</value>
+  </data>
+  <data name="Name_DoubleWieldWeaponCount" xml:space="preserve">
+    <value>Số vũ khí khi cầm hai tay</value>
+  </data>
+  <data name="Name_DrainLifeStrengthenerBonusHealingMST" xml:space="preserve">
+    <value>Thưởng hồi máu cường hóa Hút Máu (MST)</value>
+  </data>
+  <data name="Name_DurabilityReductionFactor" xml:space="preserve">
+    <value>Hệ số giảm độ bền</value>
+  </data>
+  <data name="Name_EarthDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương Đất</value>
+  </data>
+  <data name="Name_EarthResistance" xml:space="preserve">
+    <value>Kháng Đất</value>
+  </data>
+  <data name="Name_EnergyRequirementreduction" xml:space="preserve">
+    <value>Giảm yêu cầu năng lượng</value>
+  </data>
+  <data name="Description_EnergyRequirementreduction" xml:space="preserve">
+    <value>Vật phẩm có dòng này yêu cầu ít năng lượng hơn, theo giá trị của dòng.</value>
+  </data>
+  <data name="Name_EquippedWeaponCount" xml:space="preserve">
+    <value>Số vũ khí đang trang bị</value>
+  </data>
+  <data name="Name_ExcellentDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương hoàn hảo</value>
+  </data>
+  <data name="Description_ExcellentDamageBonus" xml:space="preserve">
+    <value>Giá trị thưởng được cộng vào khi tính sát thương và có sát thương hoàn hảo.</value>
+  </data>
+  <data name="Name_ExcellentDamageChance" xml:space="preserve">
+    <value>Tỷ lệ sát thương hoàn hảo</value>
+  </data>
+  <data name="Name_ExperienceRate" xml:space="preserve">
+    <value>Tỷ lệ kinh nghiệm</value>
+  </data>
+  <data name="Description_ExperienceRate" xml:space="preserve">
+    <value>Hệ số tỷ lệ kinh nghiệm của nhân vật. Mặc định là 1.0, có thể thay đổi bởi ấn hoặc thứ khác.</value>
+  </data>
+  <data name="Name_ExplosionBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương Explosion (MST)</value>
+  </data>
+  <data name="Description_ExplosionBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương của kỹ năng Explosion (sách Samut), tăng theo cường hóa sách lửa và được cộng ở giai đoạn cuối.</value>
+  </data>
+  <data name="Name_ExtraProjectiles" xml:space="preserve">
+    <value>Đạn thêm</value>
+  </data>
+  <data name="Description_ExtraProjectiles" xml:space="preserve">
+    <value>Số đạn thêm được cộng vào mọi kỹ năng bắn nhiều đạn có dùng chúng.</value>
+  </data>
+  <data name="Name_FenrirBaseDamage" xml:space="preserve">
+    <value>Sát thương gốc Fenrir</value>
+  </data>
+  <data name="Name_FinalBerserkerhealthdecrement" xml:space="preserve">
+    <value>Mức giảm máu Berserker cuối</value>
+  </data>
+  <data name="Name_FinalDamageIncreasePvP" xml:space="preserve">
+    <value>Tăng sát thương cuối (PvP)</value>
+  </data>
+  <data name="Name_FinalDefense" xml:space="preserve">
+    <value>Phòng thủ cuối</value>
+  </data>
+  <data name="Name_FireDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương Lửa</value>
+  </data>
+  <data name="Name_FireResistance" xml:space="preserve">
+    <value>Kháng Lửa</value>
+  </data>
+  <data name="Name_Flagifthecharacterislocatedinasafezoneofagamemap" xml:space="preserve">
+    <value>Cờ: nhân vật đang ở vùng an toàn của bản đồ</value>
+  </data>
+  <data name="Description_Flagifthecharacterislocatedinasafezoneofagamemap" xml:space="preserve">
+    <value>Nhân vật ở vùng an toàn hồi thêm máu và khiên.</value>
+  </data>
+  <data name="Name_Flagifthecharacterislocatedonanunderwatergamemap" xml:space="preserve">
+    <value>Cờ: nhân vật đang ở bản đồ dưới nước</value>
+  </data>
+  <data name="Description_Flagifthecharacterislocatedonanunderwatergamemap" xml:space="preserve">
+    <value>Nhân vật trên bản đồ dưới nước dùng thuộc tính tốc độ di chuyển dưới nước.</value>
+  </data>
+  <data name="Name_Flagifthecharacterisrestingsittingleaningorhanging" xml:space="preserve">
+    <value>Cờ: nhân vật đang nghỉ (ngồi, tựa hoặc treo)</value>
+  </data>
+  <data name="Description_Flagifthecharacterisrestingsittingleaningorhanging" xml:space="preserve">
+    <value>Nhân vật đang nghỉ hồi thêm máu và mana.</value>
+  </data>
+  <data name="Name_GloveWeaponBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương vũ khí găng (MST)</value>
+  </data>
+  <data name="Name_GloveWeaponMasteryDoubleDamageChanceMST" xml:space="preserve">
+    <value>Tỷ lệ sát thương gấp đôi thành thạo vũ khí găng (MST)</value>
+  </data>
+  <data name="Name_GreaterDamageBonus" xml:space="preserve">
+    <value>Thưởng tăng sát thương</value>
+  </data>
+  <data name="Name_GreaterDefenseBonus" xml:space="preserve">
+    <value>Thưởng tăng phòng thủ</value>
+  </data>
+  <data name="Name_HasDoubleWield" xml:space="preserve">
+    <value>Cầm hai vũ khí</value>
+  </data>
+  <data name="Description_HasDoubleWield" xml:space="preserve">
+    <value>Cầm hai vũ khí tăng 10% sát thương vật lý. Chỉ Chiến Binh, Đấu Sĩ và Thiết Binh có thể cầm hai vũ khí.</value>
+  </data>
+  <data name="Name_Healthlossafterhittingatarget" xml:space="preserve">
+    <value>Mất máu sau khi đánh trúng mục tiêu</value>
+  </data>
+  <data name="Description_Healthlossafterhittingatarget" xml:space="preserve">
+    <value>Do đeo cánh</value>
+  </data>
+  <data name="Name_HealthrecoverafterMonsterkillabsolute" xml:space="preserve">
+    <value>Hồi máu sau khi hạ quái, tuyệt đối</value>
+  </data>
+  <data name="Name_HealthrecoverafterMonsterkillmultiplierofmaxhealth" xml:space="preserve">
+    <value>Hồi máu sau khi hạ quái, hệ số theo máu tối đa</value>
+  </data>
+  <data name="Name_HealthRecoveryAbsoluteIncrease" xml:space="preserve">
+    <value>Tăng hồi máu tuyệt đối</value>
+  </data>
+  <data name="Name_HealthRecoveryMultiplier" xml:space="preserve">
+    <value>Hệ số hồi máu</value>
+  </data>
+  <data name="Name_IceDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương Băng</value>
+  </data>
+  <data name="Name_IceResistance" xml:space="preserve">
+    <value>Kháng Băng</value>
+  </data>
+  <data name="Name_IncreaseBlockBonus" xml:space="preserve">
+    <value>Thưởng tăng chặn đòn</value>
+  </data>
+  <data name="Name_InnovationDefenseDecrement" xml:space="preserve">
+    <value>Giảm phòng thủ do Innovation</value>
+  </data>
+  <data name="Description_InnovationDefenseDecrement" xml:space="preserve">
+    <value>Mức giảm phòng thủ do hiệu ứng phép của kỹ năng Innovation, được nhân với phòng thủ cuối rồi trừ đi.</value>
+  </data>
+  <data name="Name_Isasleep" xml:space="preserve">
+    <value>Đang ngủ</value>
+  </data>
+  <data name="Description_Isasleep" xml:space="preserve">
+    <value>Người chơi đang ngủ và không thể di chuyển cho tới khi bị đánh.</value>
+  </data>
+  <data name="Name_Isbleeding" xml:space="preserve">
+    <value>Đang chảy máu</value>
+  </data>
+  <data name="Description_Isbleeding" xml:space="preserve">
+    <value>Người chơi bị mất máu mỗi giây trong một khoảng thời gian.</value>
+  </data>
+  <data name="Name_IsBookEquipped" xml:space="preserve">
+    <value>Đang trang bị sách</value>
+  </data>
+  <data name="Name_IsBowEquipped" xml:space="preserve">
+    <value>Đang trang bị cung</value>
+  </data>
+  <data name="Name_IsCrossBowEquipped" xml:space="preserve">
+    <value>Đang trang bị nỏ</value>
+  </data>
+  <data name="Name_IsDinorantEquipped" xml:space="preserve">
+    <value>Đang trang bị Dinorant</value>
+  </data>
+  <data name="Name_Isfrozen" xml:space="preserve">
+    <value>Bị đóng băng</value>
+  </data>
+  <data name="Description_Isfrozen" xml:space="preserve">
+    <value>Người chơi không thể di chuyển vì bị đóng băng (tên băng).</value>
+  </data>
+  <data name="Name_IsGainHeroStatusQuestcompleted" xml:space="preserve">
+    <value>Đã hoàn thành nhiệm vụ 'Đạt danh hiệu Anh Hùng'?</value>
+  </data>
+  <data name="Name_IsGloveWeaponEquipped" xml:space="preserve">
+    <value>Đang trang bị vũ khí găng</value>
+  </data>
+  <data name="Name_IsHorseEquipped" xml:space="preserve">
+    <value>Đang cưỡi Chiến Mã</value>
+  </data>
+  <data name="Name_Isiced" xml:space="preserve">
+    <value>Bị làm chậm</value>
+  </data>
+  <data name="Description_Isiced" xml:space="preserve">
+    <value>Người chơi chỉ có thể di chuyển chậm</value>
+  </data>
+  <data name="Name_Isinvisible" xml:space="preserve">
+    <value>Đang tàng hình</value>
+  </data>
+  <data name="Description_Isinvisible" xml:space="preserve">
+    <value>Giá trị &gt; 0 khi nhân vật là GM đã dùng lệnh ẩn, hoặc khi người chơi đang xem một trận đấu tay đôi.</value>
+  </data>
+  <data name="Name_IsMaceEquipped" xml:space="preserve">
+    <value>Đang trang bị chùy</value>
+  </data>
+  <data name="Name_IsMUHelperactive" xml:space="preserve">
+    <value>MU Helper đang bật</value>
+  </data>
+  <data name="Name_IsOneHandedStaffEquipped" xml:space="preserve">
+    <value>Đang trang bị gậy một tay</value>
+  </data>
+  <data name="Name_IsOneHandedSwordEquipped" xml:space="preserve">
+    <value>Đang trang bị kiếm một tay</value>
+  </data>
+  <data name="Name_IsPetSkeletonEquipped" xml:space="preserve">
+    <value>Đang trang bị thú nuôi Bộ Xương</value>
+  </data>
+  <data name="Name_Ispoisoned" xml:space="preserve">
+    <value>Bị trúng độc</value>
+  </data>
+  <data name="Description_Ispoisoned" xml:space="preserve">
+    <value>Người chơi bị trúng độc và mất máu</value>
+  </data>
+  <data name="Name_IsScepterEquipped" xml:space="preserve">
+    <value>Đang trang bị quyền trượng</value>
+  </data>
+  <data name="Name_IsShieldEquipped" xml:space="preserve">
+    <value>Đang trang bị khiên</value>
+  </data>
+  <data name="Name_IsShieldRecoveryActive" xml:space="preserve">
+    <value>Đang hồi khiên (SD)</value>
+  </data>
+  <data name="Name_IsShieldRecoveryActiveEverwhere" xml:space="preserve">
+    <value>Hồi khiên (SD) ở mọi nơi</value>
+  </data>
+  <data name="Description_IsShieldRecoveryActiveEverwhere" xml:space="preserve">
+    <value>Mặc định chỉ hồi khiên trong vùng an toàn. Với thuộc tính này (giá trị &gt;= 1), khiên hồi ở mọi nơi trên bản đồ.</value>
+  </data>
+  <data name="Name_IsSkillComboAvailable" xml:space="preserve">
+    <value>Có thể dùng combo kỹ năng</value>
+  </data>
+  <data name="Name_IsSpearEquipped" xml:space="preserve">
+    <value>Đang trang bị giáo</value>
+  </data>
+  <data name="Name_IsStickEquipped" xml:space="preserve">
+    <value>Đang trang bị gậy phép</value>
+  </data>
+  <data name="Name_Isstunned" xml:space="preserve">
+    <value>Bị choáng</value>
+  </data>
+  <data name="Description_Isstunned" xml:space="preserve">
+    <value>Người chơi bị choáng và không thể di chuyển.</value>
+  </data>
+  <data name="Name_IsTwoHandedStaffEquipped" xml:space="preserve">
+    <value>Đang trang bị gậy hai tay</value>
+  </data>
+  <data name="Name_IsTwoHandedSwordEquipped" xml:space="preserve">
+    <value>Đang trang bị kiếm hai tay</value>
+  </data>
+  <data name="Name_IsTwoHandedWeaponEquipped" xml:space="preserve">
+    <value>Đang trang bị vũ khí hai tay</value>
+  </data>
+  <data name="Name_IsVIP" xml:space="preserve">
+    <value>Là VIP</value>
+  </data>
+  <data name="Description_IsVIP" xml:space="preserve">
+    <value>Cờ cho biết tài khoản có phải VIP.</value>
+  </data>
+  <data name="Name_ItemDurationIncrease" xml:space="preserve">
+    <value>Tăng độ bền vật phẩm</value>
+  </data>
+  <data name="Name_LateDamageBonusanytype" xml:space="preserve">
+    <value>Thưởng sát thương cuối (mọi loại)</value>
+  </data>
+  <data name="Description_LateDamageBonusanytype" xml:space="preserve">
+    <value>Giá trị thưởng được cộng vào sát thương cuối khi tính sát thương.</value>
+  </data>
+  <data name="Name_LeadershipRequirementreduction" xml:space="preserve">
+    <value>Giảm yêu cầu mệnh lệnh</value>
+  </data>
+  <data name="Description_LeadershipRequirementreduction" xml:space="preserve">
+    <value>Vật phẩm có dòng này yêu cầu ít mệnh lệnh hơn, theo giá trị của dòng.</value>
+  </data>
+  <data name="Name_Level" xml:space="preserve">
+    <value>Cấp</value>
+  </data>
+  <data name="Description_Level" xml:space="preserve">
+    <value>Cấp của nhân vật.</value>
+  </data>
+  <data name="Name_LightningDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương Sét</value>
+  </data>
+  <data name="Name_LightningResistance" xml:space="preserve">
+    <value>Kháng Sét</value>
+  </data>
+  <data name="Name_MaceBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương chùy (MST)</value>
+  </data>
+  <data name="Name_MaceMasteryStunChanceMST" xml:space="preserve">
+    <value>Tỷ lệ gây choáng thành thạo chùy (MST)</value>
+  </data>
+  <data name="Name_MagicSpeed" xml:space="preserve">
+    <value>Tốc độ phép</value>
+  </data>
+  <data name="Name_ManarecoverafterMonsterkillabsolute" xml:space="preserve">
+    <value>Hồi mana sau khi hạ quái, tuyệt đối</value>
+  </data>
+  <data name="Name_ManarecoverafterMonsterkillmultiplierofmaxmana" xml:space="preserve">
+    <value>Hồi mana sau khi hạ quái, hệ số theo mana tối đa</value>
+  </data>
+  <data name="Name_ManaRecoveryAbsoluteIncrease" xml:space="preserve">
+    <value>Tăng hồi mana tuyệt đối</value>
+  </data>
+  <data name="Name_ManaRecoveryMultiplier" xml:space="preserve">
+    <value>Hệ số hồi mana</value>
+  </data>
+  <data name="Name_ManaUsageReduction" xml:space="preserve">
+    <value>Giảm tiêu hao mana</value>
+  </data>
+  <data name="Description_ManaUsageReduction" xml:space="preserve">
+    <value>Hệ số (0~1) cho biết phần mana yêu cầu của kỹ năng không bị tiêu hao.</value>
+  </data>
+  <data name="Name_MasterExperienceRate" xml:space="preserve">
+    <value>Tỷ lệ kinh nghiệm master</value>
+  </data>
+  <data name="Name_MasterLevel" xml:space="preserve">
+    <value>Cấp master</value>
+  </data>
+  <data name="Description_MasterLevel" xml:space="preserve">
+    <value>Cấp của nhân vật.</value>
+  </data>
+  <data name="Name_MasterpointspermasterLevelup" xml:space="preserve">
+    <value>Điểm master mỗi lần lên cấp master</value>
+  </data>
+  <data name="Description_MasterpointspermasterLevelup" xml:space="preserve">
+    <value>Số điểm lên cấp master nhận được cho mỗi cấp master đạt được.</value>
+  </data>
+  <data name="Name_MasterSkillPhysicalBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương vật lý kỹ năng master (MST)</value>
+  </data>
+  <data name="Description_MasterSkillPhysicalBonusDamageMST" xml:space="preserve">
+    <value>Thuộc tính thưởng sát thương vật lý chung của cây master, dùng để gom thưởng sát thương vật lý cộng ở giai đoạn cuối.</value>
+  </data>
+  <data name="Name_MasteryMoveTargetChanceMST" xml:space="preserve">
+    <value>Tỷ lệ đẩy mục tiêu thành thạo (MST)</value>
+  </data>
+  <data name="Description_MasteryMoveTargetChanceMST" xml:space="preserve">
+    <value>Thuộc tính tỷ lệ đẩy mục tiêu chung của cây master, dùng để gom cho các kỹ năng "thành thạo".</value>
+  </data>
+  <data name="Name_MasteryStunChanceMST" xml:space="preserve">
+    <value>Tỷ lệ gây choáng thành thạo (MST)</value>
+  </data>
+  <data name="Description_MasteryStunChanceMST" xml:space="preserve">
+    <value>Thuộc tính tỷ lệ gây choáng chung của cây master, dùng để gom cho các kỹ năng "thành thạo".</value>
+  </data>
+  <data name="Name_MaximumAbility" xml:space="preserve">
+    <value>Năng lượng tối đa</value>
+  </data>
+  <data name="Name_MaximumAllianceSize" xml:space="preserve">
+    <value>Quy mô liên minh tối đa</value>
+  </data>
+  <data name="Name_MaximumCurseBaseDamage" xml:space="preserve">
+    <value>Sát thương nguyền gốc tối đa</value>
+  </data>
+  <data name="Name_Maximumdamageofthedarkraven" xml:space="preserve">
+    <value>Sát thương tối đa của Quạ Tinh.</value>
+  </data>
+  <data name="Name_MaximumGuildSize" xml:space="preserve">
+    <value>Quy mô bang hội tối đa</value>
+  </data>
+  <data name="Name_MaximumHealth" xml:space="preserve">
+    <value>Máu tối đa</value>
+  </data>
+  <data name="Name_MaximumMana" xml:space="preserve">
+    <value>Mana tối đa</value>
+  </data>
+  <data name="Name_MaximumPhysicalBaseDamage" xml:space="preserve">
+    <value>Sát thương vật lý gốc tối đa</value>
+  </data>
+  <data name="Name_MaximumPhysicalBaseDamageByRightWeapon" xml:space="preserve">
+    <value>Sát thương vật lý gốc tối đa của vũ khí tay phải</value>
+  </data>
+  <data name="Name_MaximumPhysicalBaseDamageByWeapon" xml:space="preserve">
+    <value>Sát thương vật lý gốc tối đa theo vũ khí</value>
+  </data>
+  <data name="Name_MaximumShield" xml:space="preserve">
+    <value>Khiên (SD) tối đa</value>
+  </data>
+  <data name="Name_Maximumshieldlevelpowintermediate" xml:space="preserve">
+    <value>Giá trị trung gian lũy thừa cấp của khiên tối đa</value>
+  </data>
+  <data name="Description_Maximumshieldlevelpowintermediate" xml:space="preserve">
+    <value>Giá trị trung gian cho khiên tối đa</value>
+  </data>
+  <data name="Name_MaximumWizardryBaseDamage" xml:space="preserve">
+    <value>Sát thương phép gốc tối đa</value>
+  </data>
+  <data name="Name_MeleeAttackMode" xml:space="preserve">
+    <value>Chế độ cận chiến</value>
+  </data>
+  <data name="Description_MeleeAttackMode" xml:space="preserve">
+    <value>Công tắc chế độ cận chiến của Tiên Nữ.</value>
+  </data>
+  <data name="Name_MeleeMaximumDamage" xml:space="preserve">
+    <value>Sát thương cận chiến tối đa</value>
+  </data>
+  <data name="Description_MeleeMaximumDamage" xml:space="preserve">
+    <value>Sát thương cận chiến tối đa của Tiên Nữ, được cộng vào đòn tấn công tầm gần.</value>
+  </data>
+  <data name="Name_MeleeMinimumDamage" xml:space="preserve">
+    <value>Sát thương cận chiến tối thiểu</value>
+  </data>
+  <data name="Description_MeleeMinimumDamage" xml:space="preserve">
+    <value>Sát thương cận chiến tối thiểu của Tiên Nữ, được cộng vào đòn tấn công tầm gần.</value>
+  </data>
+  <data name="Name_MinBerserkerhealthdecrement" xml:space="preserve">
+    <value>Mức giảm máu Berserker tối thiểu</value>
+  </data>
+  <data name="Name_MinimumCurseBaseDamage" xml:space="preserve">
+    <value>Sát thương nguyền gốc tối thiểu</value>
+  </data>
+  <data name="Name_Minimumdamageofthedarkraven" xml:space="preserve">
+    <value>Sát thương tối thiểu của Quạ Tinh.</value>
+  </data>
+  <data name="Name_MinimumPhysicalBaseDamage" xml:space="preserve">
+    <value>Sát thương vật lý gốc tối thiểu</value>
+  </data>
+  <data name="Name_MinimumPhysicalBaseDamageByRightWeapon" xml:space="preserve">
+    <value>Sát thương vật lý gốc tối thiểu của vũ khí tay phải</value>
+  </data>
+  <data name="Name_MinimumPhysicalBaseDamageByWeapon" xml:space="preserve">
+    <value>Sát thương vật lý gốc tối thiểu theo vũ khí</value>
+  </data>
+  <data name="Name_MinimumWizardryAndCurseBaseDamageBonusMST" xml:space="preserve">
+    <value>Thưởng sát thương phép và nguyền gốc tối thiểu (MST)</value>
+  </data>
+  <data name="Name_MinimumWizardryBaseDamage" xml:space="preserve">
+    <value>Sát thương phép gốc tối thiểu</value>
+  </data>
+  <data name="Name_MoneyDropAmountRate" xml:space="preserve">
+    <value>Tỷ lệ lượng tiền rơi</value>
+  </data>
+  <data name="Description_MoneyDropAmountRate" xml:space="preserve">
+    <value>Hệ số cho lượng tiền rơi.</value>
+  </data>
+  <data name="Name_MovementSpeed" xml:space="preserve">
+    <value>Tốc độ di chuyển</value>
+  </data>
+  <data name="Description_MovementSpeed" xml:space="preserve">
+    <value>Tốc độ di chuyển của nhân vật trên địa hình thường.</value>
+  </data>
+  <data name="Name_MovementSpeedFactor" xml:space="preserve">
+    <value>Hệ số tốc độ di chuyển</value>
+  </data>
+  <data name="Description_MovementSpeedFactor" xml:space="preserve">
+    <value>Hệ số áp dụng vào tốc độ di chuyển cuối của nhân vật.</value>
+  </data>
+  <data name="Name_Nearbypartymembercount" xml:space="preserve">
+    <value>Số thành viên nhóm ở gần</value>
+  </data>
+  <data name="Description_Nearbypartymembercount" xml:space="preserve">
+    <value>Số thành viên nhóm hiện đang ở gần.</value>
+  </data>
+  <data name="Name_NovaStageDamage" xml:space="preserve">
+    <value>Sát thương theo giai đoạn Nova</value>
+  </data>
+  <data name="Description_NovaStageDamage" xml:space="preserve">
+    <value>Thưởng theo giai đoạn Nova hiện đạt được, phụ thuộc vào thời gian vận kỹ năng.</value>
+  </data>
+  <data name="Name_OneHandedStaffBonusBaseDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương gốc gậy một tay (MST)</value>
+  </data>
+  <data name="Name_OneHandedSwordBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương kiếm một tay (MST)</value>
+  </data>
+  <data name="Name_PetDurationIncrease" xml:space="preserve">
+    <value>Tăng độ bền thú nuôi</value>
+  </data>
+  <data name="Name_PhysicalBaseDamageIncrease" xml:space="preserve">
+    <value>Tăng sát thương vật lý gốc</value>
+  </data>
+  <data name="Name_PhysicalBaseDamageminandmax" xml:space="preserve">
+    <value>Sát thương vật lý gốc (tối thiểu và tối đa)</value>
+  </data>
+  <data name="Name_PointsperLevelup" xml:space="preserve">
+    <value>Điểm mỗi lần lên cấp</value>
+  </data>
+  <data name="Description_PointsperLevelup" xml:space="preserve">
+    <value>Số điểm nhận được cho mỗi cấp đạt được.</value>
+  </data>
+  <data name="Name_PointsPerReset" xml:space="preserve">
+    <value>Điểm mỗi lần reset</value>
+  </data>
+  <data name="Description_PointsPerReset" xml:space="preserve">
+    <value>Số điểm người chơi nhận khi reset, ghi đè giá trị 'PointsPerReset' mặc định của cấu hình reset.</value>
+  </data>
+  <data name="Name_PoisonDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương Độc</value>
+  </data>
+  <data name="Name_PoisonDamageMultiplier" xml:space="preserve">
+    <value>Hệ số sát thương Độc</value>
+  </data>
+  <data name="Name_PoisonResistance" xml:space="preserve">
+    <value>Kháng Độc</value>
+  </data>
+  <data name="Name_PollutionBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương Pollution (MST)</value>
+  </data>
+  <data name="Description_PollutionBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương của kỹ năng Pollution (sách Lagle), tăng theo cường hóa sách sét và được cộng ở giai đoạn cuối.</value>
+  </data>
+  <data name="Name_RagefulBlowMasteryDurabilityDecreaseChanceMST" xml:space="preserve">
+    <value>Tỷ lệ giảm độ bền thành thạo Rageful Blow (MST)</value>
+  </data>
+  <data name="Name_RandomExperienceMaxMultiplier" xml:space="preserve">
+    <value>Hệ số kinh nghiệm ngẫu nhiên tối đa</value>
+  </data>
+  <data name="Description_RandomExperienceMaxMultiplier" xml:space="preserve">
+    <value>Hệ số tối đa cho lượng kinh nghiệm ngẫu nhiên nhận được.</value>
+  </data>
+  <data name="Name_RandomExperienceMinMultiplier" xml:space="preserve">
+    <value>Hệ số kinh nghiệm ngẫu nhiên tối thiểu</value>
+  </data>
+  <data name="Description_RandomExperienceMinMultiplier" xml:space="preserve">
+    <value>Hệ số tối thiểu cho lượng kinh nghiệm ngẫu nhiên nhận được.</value>
+  </data>
+  <data name="Name_RavenAttackDamageIncreaseMultiplier" xml:space="preserve">
+    <value>Hệ số tăng sát thương Quạ Tinh</value>
+  </data>
+  <data name="Description_RavenAttackDamageIncreaseMultiplier" xml:space="preserve">
+    <value>Mức tăng sát thương Quạ Tinh, được nhân với sát thương gốc tối thiểu/tối đa của Quạ Tinh rồi cộng vào.</value>
+  </data>
+  <data name="Name_Ravencriticaldamagechance" xml:space="preserve">
+    <value>Tỷ lệ chí mạng Quạ Tinh</value>
+  </data>
+  <data name="Name_Ravenexcdamagechance" xml:space="preserve">
+    <value>Tỷ lệ hoàn hảo Quạ Tinh</value>
+  </data>
+  <data name="Name_RegisteredRenas" xml:space="preserve">
+    <value>Renas đã đăng ký</value>
+  </data>
+  <data name="Description_RegisteredRenas" xml:space="preserve">
+    <value>Tiến độ tới phần thưởng đăng ký vật phẩm tiếp theo</value>
+  </data>
+  <data name="Name_RequiemBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương Requiem (MST)</value>
+  </data>
+  <data name="Description_RequiemBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương của kỹ năng Requiem (sách Neil), tăng theo cường hóa sách gió và được cộng ở giai đoạn cuối.</value>
+  </data>
+  <data name="Name_RequirementoftheIcarusmap" xml:space="preserve">
+    <value>Yêu cầu của bản đồ Icarus.</value>
+  </data>
+  <data name="Description_RequirementoftheIcarusmap" xml:space="preserve">
+    <value>Chỉ có thể vào Icarus khi có cánh, Dinorant hoặc Fenrir.</value>
+  </data>
+  <data name="Name_RequirementoftheKanturuEventMapduringtheevent" xml:space="preserve">
+    <value>Yêu cầu của bản đồ sự kiện Kanturu trong lúc diễn ra sự kiện.</value>
+  </data>
+  <data name="Description_RequirementoftheKanturuEventMapduringtheevent" xml:space="preserve">
+    <value>Chỉ có thể vào sự kiện Kanturu khi đeo Dây Chuyền Đá Mặt Trăng.</value>
+  </data>
+  <data name="Name_Resets" xml:space="preserve">
+    <value>Số lần reset</value>
+  </data>
+  <data name="Description_Resets" xml:space="preserve">
+    <value>Số lần reset của nhân vật hiện tại</value>
+  </data>
+  <data name="Name_ScepterMasteryPvPBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương PvP thành thạo quyền trượng (MST)</value>
+  </data>
+  <data name="Name_ScepterPetBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương thú nuôi khi cầm quyền trượng (MST)</value>
+  </data>
+  <data name="Name_ScepterRisePercentage" xml:space="preserve">
+    <value>Phần trăm tăng của quyền trượng</value>
+  </data>
+  <data name="Name_ScepterStrengthenerBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương cường hóa quyền trượng (MST)</value>
+  </data>
+  <data name="Name_SDdecreaserateincrease" xml:space="preserve">
+    <value>Tăng tỷ lệ giảm SD</value>
+  </data>
+  <data name="Description_SDdecreaserateincrease" xml:space="preserve">
+    <value>Sát thương bị khiên của đối thủ hấp thụ trong PVP được chuyển thẳng thành sát thương HP theo giá trị đã đặt.</value>
+  </data>
+  <data name="Name_SDRateIncrease" xml:space="preserve">
+    <value>Tăng tỷ lệ SD</value>
+  </data>
+  <data name="Description_SDRateIncrease" xml:space="preserve">
+    <value>Tăng tỷ lệ hấp thụ sát thương của khiên trong PVP theo giá trị đã đặt.</value>
+  </data>
+  <data name="Name_ShieldBypassChance" xml:space="preserve">
+    <value>Tỷ lệ xuyên khiên</value>
+  </data>
+  <data name="Name_ShieldDefenseitem" xml:space="preserve">
+    <value>Phòng thủ khiên (vật phẩm)</value>
+  </data>
+  <data name="Name_ShieldItemDefenseIncreaseMultiplier" xml:space="preserve">
+    <value>Hệ số tăng phòng thủ của khiên (vật phẩm)</value>
+  </data>
+  <data name="Name_ShieldrecoverafterMonsterkillabsolute" xml:space="preserve">
+    <value>Hồi khiên (SD) sau khi hạ quái, tuyệt đối</value>
+  </data>
+  <data name="Name_ShieldrecoverafterMonsterkillmultiplierofmaxshield" xml:space="preserve">
+    <value>Hồi khiên (SD) sau khi hạ quái, hệ số theo khiên tối đa</value>
+  </data>
+  <data name="Name_ShieldRecoveryAbsolute" xml:space="preserve">
+    <value>Hồi khiên (SD) tuyệt đối</value>
+  </data>
+  <data name="Name_ShieldRecoveryHiatus" xml:space="preserve">
+    <value>Thời gian ngưng hồi khiên (SD)</value>
+  </data>
+  <data name="Description_ShieldRecoveryHiatus" xml:space="preserve">
+    <value>Số giây kể từ lần cuối việc hồi khiên bị gián đoạn, do rời vùng an toàn, khiên bị đánh hoặc đã đầy.</value>
+  </data>
+  <data name="Name_ShieldRecoveryMultiplier" xml:space="preserve">
+    <value>Hệ số hồi khiên (SD)</value>
+  </data>
+  <data name="Name_ShieldRecoveryRampFactor" xml:space="preserve">
+    <value>Hệ số tăng dần hồi khiên (SD)</value>
+  </data>
+  <data name="Description_ShieldRecoveryRampFactor" xml:space="preserve">
+    <value>Hệ số tăng của việc hồi khiên. Tăng tuyến tính theo thời gian hồi khiên liên tục.</value>
+  </data>
+  <data name="Name_SkillBaseDamageBonusskillattribute" xml:space="preserve">
+    <value>Thưởng sát thương gốc kỹ năng (thuộc tính kỹ năng)</value>
+  </data>
+  <data name="Name_SkillBaseDamageMultiplierskillattribute" xml:space="preserve">
+    <value>Hệ số sát thương gốc kỹ năng (thuộc tính kỹ năng)</value>
+  </data>
+  <data name="Name_SkillDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương kỹ năng</value>
+  </data>
+  <data name="Description_SkillDamageBonus" xml:space="preserve">
+    <value>Giá trị thưởng được cộng vào khi tính sát thương bằng kỹ năng.</value>
+  </data>
+  <data name="Name_SkillDamageMultiplier" xml:space="preserve">
+    <value>Hệ số sát thương kỹ năng</value>
+  </data>
+  <data name="Name_Skillextramanacost" xml:space="preserve">
+    <value>Mana tiêu hao thêm của kỹ năng</value>
+  </data>
+  <data name="Description_Skillextramanacost" xml:space="preserve">
+    <value>Do hiệu ứng Infinity Arrow</value>
+  </data>
+  <data name="Name_SkillExtraProjectiles" xml:space="preserve">
+    <value>Đạn thêm của kỹ năng</value>
+  </data>
+  <data name="Description_SkillExtraProjectiles" xml:space="preserve">
+    <value>Số đạn thêm mà kỹ năng bắn nhiều đạn thực sự bắn ra.</value>
+  </data>
+  <data name="Name_SkillFinalDamageBonusskillattribute" xml:space="preserve">
+    <value>Thưởng sát thương cuối kỹ năng (thuộc tính kỹ năng)</value>
+  </data>
+  <data name="Name_SkillFinalDamageMultiplierskillattribute" xml:space="preserve">
+    <value>Hệ số sát thương cuối kỹ năng (thuộc tính kỹ năng)</value>
+  </data>
+  <data name="Name_Skilllevel" xml:space="preserve">
+    <value>Cấp kỹ năng</value>
+  </data>
+  <data name="Description_Skilllevel" xml:space="preserve">
+    <value>Cấp của một kỹ năng.</value>
+  </data>
+  <data name="Name_SleepStrengthenerBonusChanceMST" xml:space="preserve">
+    <value>Thưởng tỷ lệ cường hóa Sleep (MST)</value>
+  </data>
+  <data name="Name_SoulBarrierDamageReceiveDecrement" xml:space="preserve">
+    <value>Giảm sát thương nhận nhờ Soul Barrier</value>
+  </data>
+  <data name="Description_SoulBarrierDamageReceiveDecrement" xml:space="preserve">
+    <value>Hệ số sát thương nhận của kỹ năng Soul Barrier, được nhân với sát thương cuối rồi trừ đi.</value>
+  </data>
+  <data name="Name_SoulBarrierManaTollPerReceivedHit" xml:space="preserve">
+    <value>Mana tiêu hao Soul Barrier mỗi đòn nhận</value>
+  </data>
+  <data name="Description_SoulBarrierManaTollPerReceivedHit" xml:space="preserve">
+    <value>Lượng mana yêu cầu phải đủ để Soul Barrier giảm sát thương.</value>
+  </data>
+  <data name="Name_SpearBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương giáo (MST)</value>
+  </data>
+  <data name="Name_SpearMasteryDoubleDamageChanceMST" xml:space="preserve">
+    <value>Tỷ lệ sát thương gấp đôi thành thạo giáo (MST)</value>
+  </data>
+  <data name="Name_StaffRisePercentage" xml:space="preserve">
+    <value>Phần trăm tăng của gậy</value>
+  </data>
+  <data name="Name_Statsdefense" xml:space="preserve">
+    <value>Phòng thủ từ chỉ số</value>
+  </data>
+  <data name="Name_Statsmaxwizandcursebasedmg" xml:space="preserve">
+    <value>Sát thương phép và nguyền gốc tối đa từ chỉ số</value>
+  </data>
+  <data name="Name_Statsminwizandcursebasedmg" xml:space="preserve">
+    <value>Sát thương phép và nguyền gốc tối thiểu từ chỉ số</value>
+  </data>
+  <data name="Name_StickBonusBaseDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương gốc gậy phép (MST)</value>
+  </data>
+  <data name="Name_StickMasteryPvPBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương PvP thành thạo gậy phép (MST)</value>
+  </data>
+  <data name="Name_StrengthRequirementreduction" xml:space="preserve">
+    <value>Giảm yêu cầu sức mạnh</value>
+  </data>
+  <data name="Description_StrengthRequirementreduction" xml:space="preserve">
+    <value>Vật phẩm có dòng này yêu cầu ít sức mạnh hơn, theo giá trị của dòng.</value>
+  </data>
+  <data name="Name_SummonedMonsterDefenseIncrease" xml:space="preserve">
+    <value>Tăng phòng thủ quái triệu hồi</value>
+  </data>
+  <data name="Name_SummonedMonsterHealthIncrease" xml:space="preserve">
+    <value>Tăng máu quái triệu hồi %</value>
+  </data>
+  <data name="Name_SwellLifeHealthIncrease" xml:space="preserve">
+    <value>Tăng máu nhờ Swell Life</value>
+  </data>
+  <data name="Name_SwellLifeManaIncrease" xml:space="preserve">
+    <value>Tăng mana nhờ Swell Life</value>
+  </data>
+  <data name="Name_TempDefenseBonusmultiplierwithShield" xml:space="preserve">
+    <value>Tạm: hệ số thưởng phòng thủ khi cầm khiên</value>
+  </data>
+  <data name="Name_TempHalfweaponattackspeed" xml:space="preserve">
+    <value>Tạm: nửa tốc độ tấn công vũ khí</value>
+  </data>
+  <data name="Name_TempInnovationdefensedecrement" xml:space="preserve">
+    <value>Tạm: giảm phòng thủ do Innovation</value>
+  </data>
+  <data name="Name_Theamountofammowhichisequipped" xml:space="preserve">
+    <value>Lượng đạn đang trang bị.</value>
+  </data>
+  <data name="Description_Theamountofammowhichisequipped" xml:space="preserve">
+    <value>Chỉ có thể dùng một số kỹ năng khi có đủ đạn, hoặc khi tỷ lệ tiêu hao đạn là 0.</value>
+  </data>
+  <data name="Name_Theamountofammowhichisrequiredtoperformcertainskills" xml:space="preserve">
+    <value>Lượng đạn cần để dùng một số kỹ năng.</value>
+  </data>
+  <data name="Description_Theamountofammowhichisrequiredtoperformcertainskills" xml:space="preserve">
+    <value>Chỉ có thể dùng một số kỹ năng khi có đủ đạn, hoặc khi tỷ lệ này là 0.</value>
+  </data>
+  <data name="Name_TotalAgility" xml:space="preserve">
+    <value>Tổng nhanh nhẹn</value>
+  </data>
+  <data name="Description_TotalAgility" xml:space="preserve">
+    <value>Tổng nhanh nhẹn của nhân vật.</value>
+  </data>
+  <data name="Name_TotalAgilityRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu nhanh nhẹn</value>
+  </data>
+  <data name="Description_TotalAgilityRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu nhanh nhẹn của vật phẩm, dùng để tính tổng nhanh nhẹn nhân vật cần có để trang bị. Yêu cầu này phụ thuộc vào các dòng, cấp rơi và cấp của vật phẩm.</value>
+  </data>
+  <data name="Name_TotalEnergy" xml:space="preserve">
+    <value>Tổng năng lượng</value>
+  </data>
+  <data name="Name_TotalEnergyminus15" xml:space="preserve">
+    <value>Tổng năng lượng trừ 15</value>
+  </data>
+  <data name="Description_TotalEnergyminus15" xml:space="preserve">
+    <value>Tổng năng lượng trừ 15</value>
+  </data>
+  <data name="Name_TotalEnergyRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu năng lượng</value>
+  </data>
+  <data name="Description_TotalEnergyRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu năng lượng của vật phẩm, dùng để tính tổng năng lượng nhân vật cần có để trang bị. Yêu cầu này phụ thuộc vào các dòng, cấp rơi và cấp của vật phẩm.</value>
+  </data>
+  <data name="Name_TotalLeadership" xml:space="preserve">
+    <value>Tổng mệnh lệnh</value>
+  </data>
+  <data name="Name_TotalLeadershipRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu mệnh lệnh</value>
+  </data>
+  <data name="Description_TotalLeadershipRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu mệnh lệnh của vật phẩm, dùng để tính tổng mệnh lệnh nhân vật cần có để trang bị. Yêu cầu này phụ thuộc vào các dòng, cấp rơi và cấp của vật phẩm.</value>
+  </data>
+  <data name="Name_TotalLevel" xml:space="preserve">
+    <value>Tổng cấp</value>
+  </data>
+  <data name="Description_TotalLevel" xml:space="preserve">
+    <value>Cấp cộng cấp master của nhân vật.</value>
+  </data>
+  <data name="Name_TotalRegisteredRenas" xml:space="preserve">
+    <value>Tổng Renas đã đăng ký</value>
+  </data>
+  <data name="Description_TotalRegisteredRenas" xml:space="preserve">
+    <value>Tổng số vật phẩm đã đăng ký (bộ đếm mọi thời điểm)</value>
+  </data>
+  <data name="Name_TotalStrength" xml:space="preserve">
+    <value>Tổng sức mạnh</value>
+  </data>
+  <data name="Description_TotalStrength" xml:space="preserve">
+    <value>Tổng sức mạnh của nhân vật, gồm sức mạnh gốc và sức mạnh cộng thêm</value>
+  </data>
+  <data name="Name_TotalStrengthandAgility" xml:space="preserve">
+    <value>Tổng sức mạnh và nhanh nhẹn</value>
+  </data>
+  <data name="Name_TotalStrengthRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu sức mạnh</value>
+  </data>
+  <data name="Description_TotalStrengthRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu sức mạnh của vật phẩm, dùng để tính tổng sức mạnh nhân vật cần có để trang bị. Yêu cầu này phụ thuộc vào các dòng, cấp rơi và cấp của vật phẩm.</value>
+  </data>
+  <data name="Name_TotalVitality" xml:space="preserve">
+    <value>Tổng thể lực</value>
+  </data>
+  <data name="Name_TotalVitalityRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu thể lực</value>
+  </data>
+  <data name="Description_TotalVitalityRequirementValue" xml:space="preserve">
+    <value>Tổng giá trị yêu cầu thể lực của vật phẩm, dùng để tính tổng thể lực nhân vật cần có để trang bị. Yêu cầu này phụ thuộc vào các dòng, cấp rơi và cấp của vật phẩm.</value>
+  </data>
+  <data name="Name_TripleShotExtraProjectiles" xml:space="preserve">
+    <value>Đạn thêm của Triple Shot</value>
+  </data>
+  <data name="Description_TripleShotExtraProjectiles" xml:space="preserve">
+    <value>Số đạn thêm nhận được từ thành thạo Triple Shot.</value>
+  </data>
+  <data name="Name_TwoHandedStaffBonusBaseDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương gốc gậy hai tay (MST)</value>
+  </data>
+  <data name="Name_TwoHandedStaffMasteryPvPBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương PvP thành thạo gậy hai tay (MST)</value>
+  </data>
+  <data name="Name_TwoHandedSwordMasteryPvPBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương PvP thành thạo kiếm hai tay (MST)</value>
+  </data>
+  <data name="Name_TwoHandedSwordStrengthenerBonusDamageMST" xml:space="preserve">
+    <value>Thưởng sát thương cường hóa kiếm hai tay (MST)</value>
+  </data>
+  <data name="Name_TwoHandedWeaponPhysicalDamageIncreaseAncientOption" xml:space="preserve">
+    <value>Tăng sát thương vật lý vũ khí hai tay (dòng Thần)</value>
+  </data>
+  <data name="Description_TwoHandedWeaponPhysicalDamageIncreaseAncientOption" xml:space="preserve">
+    <value>Mức tăng sát thương vật lý, được nhân với sát thương cuối rồi cộng vào khi dùng vũ khí hai tay.</value>
+  </data>
+  <data name="Name_UnderwaterMovementSpeed" xml:space="preserve">
+    <value>Tốc độ di chuyển dưới nước</value>
+  </data>
+  <data name="Description_UnderwaterMovementSpeed" xml:space="preserve">
+    <value>Tốc độ di chuyển của nhân vật trên địa hình dưới nước.</value>
+  </data>
+  <data name="Name_VitalityRequirementreduction" xml:space="preserve">
+    <value>Giảm yêu cầu thể lực</value>
+  </data>
+  <data name="Description_VitalityRequirementreduction" xml:space="preserve">
+    <value>Vật phẩm có dòng này yêu cầu ít thể lực hơn, theo giá trị của dòng.</value>
+  </data>
+  <data name="Name_VitalitySkillDamageMultiplier" xml:space="preserve">
+    <value>Hệ số sát thương kỹ năng theo thể lực</value>
+  </data>
+  <data name="Name_WalkSpeed" xml:space="preserve">
+    <value>Tốc độ đi bộ</value>
+  </data>
+  <data name="Name_WaterDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương Nước</value>
+  </data>
+  <data name="Name_WaterResistance" xml:space="preserve">
+    <value>Kháng Nước</value>
+  </data>
+  <data name="Name_WeaknessPhysicalDamageDecrement" xml:space="preserve">
+    <value>Giảm sát thương vật lý do Weakness</value>
+  </data>
+  <data name="Description_WeaknessPhysicalDamageDecrement" xml:space="preserve">
+    <value>Mức giảm sát thương vật lý gây ra do hiệu ứng phép của kỹ năng Weakness hoặc Killing Blow, được nhân với sát thương cuối rồi trừ đi.</value>
+  </data>
+  <data name="Name_WeaponMasteryBonusAttackSpeedMST" xml:space="preserve">
+    <value>Thưởng tốc độ tấn công thành thạo vũ khí (MST)</value>
+  </data>
+  <data name="Description_WeaponMasteryBonusAttackSpeedMST" xml:space="preserve">
+    <value>Thuộc tính thưởng tốc độ tấn công chung của cây master, dùng để gom cho các kỹ năng "thành thạo".</value>
+  </data>
+  <data name="Name_WindDamageBonus" xml:space="preserve">
+    <value>Thưởng sát thương Gió</value>
+  </data>
+  <data name="Name_WindResistance" xml:space="preserve">
+    <value>Kháng Gió</value>
+  </data>
+  <data name="Name_WizardryAndCurseBaseDamageBonusminandmaxMST" xml:space="preserve">
+    <value>Thưởng sát thương phép và nguyền gốc (tối thiểu và tối đa, MST)</value>
+  </data>
+  <data name="Name_WizardryAttackDamageIncreaseMultiplier" xml:space="preserve">
+    <value>Hệ số tăng sát thương phép</value>
+  </data>
+  <data name="Description_WizardryAttackDamageIncreaseMultiplier" xml:space="preserve">
+    <value>Mức tăng sát thương phép, được nhân với sát thương phép gốc tối thiểu/tối đa rồi cộng vào.</value>
+  </data>
+  <data name="Name_WizardryBaseDamageIncrease" xml:space="preserve">
+    <value>Tăng sát thương phép gốc</value>
+  </data>
+  <data name="Name_WizardryBaseDamageminandmax" xml:space="preserve">
+    <value>Sát thương phép gốc (tối thiểu và tối đa)</value>
+  </data>
+  <data name="AggregateType_AddRaw" xml:space="preserve">
+    <value>Cộng thô</value>
+  </data>
+  <data name="AggregateType_Multiplicate" xml:space="preserve">
+    <value>Nhân</value>
+  </data>
+  <data name="AggregateType_AddFinal" xml:space="preserve">
+    <value>Cộng cuối</value>
+  </data>
+  <data name="AggregateType_Maximum" xml:space="preserve">
+    <value>Lớn nhất</value>
+  </data>
+  <data name="Name_ShieldRecoveryActiveEverywhere" xml:space="preserve">
+    <value>Hồi khiên (SD) ở mọi nơi</value>
+  </data>
+  <data name="Name_WeaponAndArmorDurationIncreaseMST" xml:space="preserve">
+    <value>Tăng độ bền vũ khí và giáp (MST)</value>
+  </data>
+  <data name="Name_JewelryAndWingsDurationIncreaseMST" xml:space="preserve">
+    <value>Tăng độ bền trang sức và cánh (MST)</value>
+  </data>
+  <data name="Name_PetDurationIncreaseMST" xml:space="preserve">
+    <value>Tăng độ bền thú nuôi (MST)</value>
+  </data>
+  <data name="Name_TrainablePetDurationIncreaseMST" xml:space="preserve">
+    <value>Tăng độ bền thú nuôi huấn luyện được (MST)</value>
+  </data>
+  <data name="Name_WeaponDurationIncrease" xml:space="preserve">
+    <value>Tăng độ bền vũ khí</value>
+  </data>
+  <data name="Name_SkillFinalDamageMultiplierPvEskillattribute" xml:space="preserve">
+    <value>Hệ số sát thương cuối kỹ năng (PvE) (thuộc tính kỹ năng)</value>
+  </data>
+  <data name="Name_MasterSkillValueskillattribute" xml:space="preserve">
+    <value>Giá trị kỹ năng master (thuộc tính kỹ năng)</value>
+  </data>
+  <data name="Description_ShieldRecoveryActiveEverywhere" xml:space="preserve">
+    <value>Mặc định chỉ hồi khiên trong vùng an toàn. Với thuộc tính này (giá trị &gt;= 1), khiên hồi ở mọi nơi trên bản đồ.</value>
+  </data>
+</root>

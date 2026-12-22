@@ -1,0 +1,93 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="StaffRiseEven" xml:space="preserve">
+    <value>Tăng sức mạnh gậy (cấp chẵn)</value>
+  </data>
+  <data name="DamageIncreaseWeapons" xml:space="preserve">
+    <value>Tăng sát thương (vũ khí)</value>
+  </data>
+  <data name="DefenseRateIncreaseShields" xml:space="preserve">
+    <value>Tăng tỉ lệ phòng thủ (khiên)</value>
+  </data>
+  <data name="DefenseIncreaseShields" xml:space="preserve">
+    <value>Tăng phòng thủ (khiên)</value>
+  </data>
+  <data name="RunningMovementSpeed" xml:space="preserve">
+    <value>Tốc độ chạy</value>
+  </data>
+  <data name="DefenseIncreaseArmors" xml:space="preserve">
+    <value>Tăng phòng thủ (giáp)</value>
+  </data>
+  <data name="StaffRiseOdd" xml:space="preserve">
+    <value>Tăng sức mạnh gậy (cấp lẻ)</value>
+  </data>
+  <data name="TransformationRingSkinsTransformationRing" xml:space="preserve">
+    <value>Hình dạng nhẫn biến hình (Nhẫn Biến Hình)</value>
+  </data>
+  <data name="ElementalResistancesJewelery" xml:space="preserve">
+    <value>Kháng nguyên tố (trang sức)</value>
+  </data>
+  <data name="DamageIncrease1stAnd3rdWings" xml:space="preserve">
+    <value>Tăng sát thương (cánh cấp 1 và 3)</value>
+  </data>
+  <data name="DefenseBonus1stAnd2ndWings" xml:space="preserve">
+    <value>Thưởng phòng thủ (cánh cấp 1 và 2)</value>
+  </data>
+  <data name="WingAbsorb" xml:space="preserve">
+    <value>Hấp thụ sát thương của cánh</value>
+  </data>
+  <data name="DamageIncreasePercentBoltsArrows" xml:space="preserve">
+    <value>Tăng % sát thương (tên nỏ/mũi tên)</value>
+  </data>
+  <data name="ScepterRiseEven" xml:space="preserve">
+    <value>Tăng sức mạnh quyền trượng (cấp chẵn)</value>
+  </data>
+  <data name="ScepterRiseOdd" xml:space="preserve">
+    <value>Tăng sức mạnh quyền trượng (cấp lẻ)</value>
+  </data>
+  <data name="ManaLossAfterHitBoltsArrows" xml:space="preserve">
+    <value>Mất mana sau mỗi đòn (tên nỏ/mũi tên)</value>
+  </data>
+  <data name="DefenseBonus3rdWings" xml:space="preserve">
+    <value>Thưởng phòng thủ (cánh cấp 3)</value>
+  </data>
+  <data name="DamageIncrease2ndWings" xml:space="preserve">
+    <value>Tăng sát thương (cánh cấp 2)</value>
+  </data>
+  <data name="TransformationRingSkinsSkeletonTransformationRing" xml:space="preserve">
+    <value>Hình dạng nhẫn biến hình (Nhẫn Biến Hình Bộ Xương)</value>
+  </data>
+  <data name="TransformationRingSkinsPandaTransformationRing" xml:space="preserve">
+    <value>Hình dạng nhẫn biến hình (Nhẫn Biến Hình Gấu Trúc)</value>
+  </data>
+  <data name="TransformationRingSkinsSnowmanTransformationRing" xml:space="preserve">
+    <value>Hình dạng nhẫn biến hình (Nhẫn Biến Hình Người Tuyết)</value>
+  </data>
+  <data name="TransformationRingSkinsGameMasterTransformationRing" xml:space="preserve">
+    <value>Hình dạng nhẫn biến hình (Nhẫn Biến Hình GM)</value>
+  </data>
+  <data name="TransformationRingSkinsChristmasTransformationRing" xml:space="preserve">
+    <value>Hình dạng nhẫn biến hình (Nhẫn Biến Hình Giáng Sinh)</value>
+  </data>
+  <data name="TransformationRingSkinsJackOLanternTransformationRing" xml:space="preserve">
+    <value>Hình dạng nhẫn biến hình (Nhẫn Biến Hình Bí Ngô)</value>
+  </data>
+  <data name="TransformationRingSkinsEliteSkeletonTransformationRing" xml:space="preserve">
+    <value>Hình dạng nhẫn biến hình (Nhẫn Biến Hình Bộ Xương Tinh Nhuệ)</value>
+  </data>
+  <data name="DeathCowTransformationRingHealthBonus" xml:space="preserve">
+    <value>Thưởng máu của nhẫn biến hình (Bò Tử Thần)</value>
+  </data>
+</root>

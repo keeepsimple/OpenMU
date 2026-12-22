@@ -1,0 +1,33 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="SocketCountOneHanded" xml:space="preserve">
+    <value>Số lỗ socket (vũ khí một tay, khiên, giáp)</value>
+  </data>
+  <data name="SocketCountOneHandedDescription" xml:space="preserve">
+    <value>Số lỗ socket của vũ khí một tay, khiên và giáp socket rơi ra: một lỗ là phổ biến, ba lỗ là hiếm, bốn và năm lỗ không bao giờ rơi.</value>
+  </data>
+  <data name="SocketCountTwoHanded" xml:space="preserve">
+    <value>Số lỗ socket (vũ khí hai tay)</value>
+  </data>
+  <data name="SocketCountTwoHandedDescription" xml:space="preserve">
+    <value>Số lỗ socket của vũ khí hai tay socket rơi ra: một lỗ là phổ biến, năm lỗ rất hiếm.</value>
+  </data>
+  <data name="LordsMixExcellentOptionCount" xml:space="preserve">
+    <value>Số dòng hoàn hảo (Lord's Mix)</value>
+  </data>
+  <data name="LordsMixExcellentOptionCountDescription" xml:space="preserve">
+    <value>Số dòng hoàn hảo của vật phẩm hoàn hảo tạo ra từ Lord's Mix: hai, ba hoặc bốn, khả năng như nhau.</value>
+  </data>
+</root>

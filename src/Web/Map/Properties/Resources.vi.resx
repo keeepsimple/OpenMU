@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>Số</value>
+  </data>
+  <data name="OnlinePlayers" xml:space="preserve">
+    <value>Người chơi online:</value>
+  </data>
+  <data name="Position" xml:space="preserve">
+    <value>Vị trí</value>
+  </data>
+  <data name="TerrainOf" xml:space="preserve">
+    <value>Địa hình của {0}</value>
+  </data>
+  <data name="Initializing" xml:space="preserve">
+    <value>Đang khởi tạo...</value>
+  </data>
+  <data name="NoGameMapsHosted" xml:space="preserve">
+    <value>Chưa có bản đồ nào chạy. Bản đồ được tạo khi có người chơi vào.</value>
+  </data>
+  <data name="MapName" xml:space="preserve">
+    <value>Tên bản đồ</value>
+  </data>
+  <data name="PlayerCount" xml:space="preserve">
+    <value>Người chơi</value>
+  </data>
+  <data name="Spectate" xml:space="preserve">
+    <value>Theo dõi</value>
+  </data>
+  <data name="PlayerName" xml:space="preserve">
+    <value>Tên người chơi</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Thao tác</value>
+  </data>
+  <data name="Disconnect" xml:space="preserve">
+    <value>Ngắt kết nối</value>
+  </data>
+  <data name="TemporarilyBan" xml:space="preserve">
+    <value>Khóa tạm thời</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Giới thiệu</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Trang chủ</value>
+  </data>
+  <data name="Maps" xml:space="preserve">
+    <value>Bản đồ</value>
+  </data>
+  <data name="Follow" xml:space="preserve">
+    <value>Đi theo</value>
+  </data>
+  <data name="Following" xml:space="preserve">
+    <value>Đang đi theo</value>
+  </data>
+  <data name="SelectPlayer" xml:space="preserve">
+    <value>Chọn người chơi trên bản đồ</value>
+  </data>
+  <data name="AnalyzeTraffic" xml:space="preserve">
+    <value>Phân tích lưu lượng mạng</value>
+  </data>
+  <data name="ClearFilter" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="FilterContains" xml:space="preserve">
+    <value>chứa</value>
+  </data>
+  <data name="FilterEndsWith" xml:space="preserve">
+    <value>kết thúc bằng</value>
+  </data>
+  <data name="FilterMonsters" xml:space="preserve">
+    <value>Lọc quái vật</value>
+  </data>
+  <data name="FilterMonstersPlaceholder" xml:space="preserve">
+    <value>Tên hoặc một phần tên</value>
+  </data>
+  <data name="FilterStartsWith" xml:space="preserve">
+    <value>bắt đầu bằng</value>
+  </data>
+  <data name="MatchingMonsters" xml:space="preserve">
+    <value>{0} quái vật khớp</value>
+  </data>
+  <data name="NoMatchingMonsters" xml:space="preserve">
+    <value>Không có quái vật nào khớp trên bản đồ này</value>
+  </data>
+  <data name="ResetView" xml:space="preserve">
+    <value>Đặt lại góc nhìn</value>
+  </data>
+  <data name="ZoomHint" xml:space="preserve">
+    <value>Phóng to/thu nhỏ bằng con lăn chuột, kéo bằng nút chuột giữa để di chuyển</value>
+  </data>
+</root>

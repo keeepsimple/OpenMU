@@ -1,0 +1,135 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="ImperialGuardianMonday" xml:space="preserve">
+    <value>Hộ Vệ Hoàng Gia Thứ Hai</value>
+  </data>
+  <data name="ImperialGuardianTuesday" xml:space="preserve">
+    <value>Hộ Vệ Hoàng Gia Thứ Ba</value>
+  </data>
+  <data name="ImperialGuardianWednesday" xml:space="preserve">
+    <value>Hộ Vệ Hoàng Gia Thứ Tư</value>
+  </data>
+  <data name="ImperialGuardianThursday" xml:space="preserve">
+    <value>Hộ Vệ Hoàng Gia Thứ Năm</value>
+  </data>
+  <data name="ImperialGuardianFriday" xml:space="preserve">
+    <value>Hộ Vệ Hoàng Gia Thứ Sáu</value>
+  </data>
+  <data name="ImperialGuardianSaturday" xml:space="preserve">
+    <value>Hộ Vệ Hoàng Gia Thứ Bảy</value>
+  </data>
+  <data name="ImperialGuardianSunday" xml:space="preserve">
+    <value>Hộ Vệ Hoàng Gia Chủ Nhật</value>
+  </data>
+  <data name="DevilSquare4" xml:space="preserve">
+    <value>Quảng Trường Quỷ 4</value>
+  </data>
+  <data name="DevilSquare3" xml:space="preserve">
+    <value>Quảng Trường Quỷ 3</value>
+  </data>
+  <data name="DevilSquare2" xml:space="preserve">
+    <value>Quảng Trường Quỷ 2</value>
+  </data>
+  <data name="DevilSquare1" xml:space="preserve">
+    <value>Quảng Trường Quỷ 1</value>
+  </data>
+  <data name="Doppelganger4" xml:space="preserve">
+    <value>Doppelganger 4</value>
+  </data>
+  <data name="Doppelganger3" xml:space="preserve">
+    <value>Doppelganger 3</value>
+  </data>
+  <data name="Doppelganger2" xml:space="preserve">
+    <value>Doppelganger 2</value>
+  </data>
+  <data name="Doppelganger1" xml:space="preserve">
+    <value>Doppelganger 1</value>
+  </data>
+  <data name="KanturuRefineryTower" xml:space="preserve">
+    <value>Tháp Tinh Luyện Kanturu</value>
+  </data>
+  <data name="ChaosCastle7" xml:space="preserve">
+    <value>Hỗn Nguyên Lâu 7</value>
+  </data>
+  <data name="ChaosCastle6" xml:space="preserve">
+    <value>Hỗn Nguyên Lâu 6</value>
+  </data>
+  <data name="ChaosCastle5" xml:space="preserve">
+    <value>Hỗn Nguyên Lâu 5</value>
+  </data>
+  <data name="ChaosCastle4" xml:space="preserve">
+    <value>Hỗn Nguyên Lâu 4</value>
+  </data>
+  <data name="ChaosCastle3" xml:space="preserve">
+    <value>Hỗn Nguyên Lâu 3</value>
+  </data>
+  <data name="ChaosCastle2" xml:space="preserve">
+    <value>Hỗn Nguyên Lâu 2</value>
+  </data>
+  <data name="ChaosCastle1" xml:space="preserve">
+    <value>Hỗn Nguyên Lâu 1</value>
+  </data>
+  <data name="BloodCastle8" xml:space="preserve">
+    <value>Huyết Lâu 8</value>
+  </data>
+  <data name="BloodCastle7" xml:space="preserve">
+    <value>Huyết Lâu 7</value>
+  </data>
+  <data name="BloodCastle6" xml:space="preserve">
+    <value>Huyết Lâu 6</value>
+  </data>
+  <data name="BloodCastle5" xml:space="preserve">
+    <value>Huyết Lâu 5</value>
+  </data>
+  <data name="BloodCastle4" xml:space="preserve">
+    <value>Huyết Lâu 4</value>
+  </data>
+  <data name="BloodCastle3" xml:space="preserve">
+    <value>Huyết Lâu 3</value>
+  </data>
+  <data name="BloodCastle2" xml:space="preserve">
+    <value>Huyết Lâu 2</value>
+  </data>
+  <data name="BloodCastle1" xml:space="preserve">
+    <value>Huyết Lâu 1</value>
+  </data>
+  <data name="DevilSquare7" xml:space="preserve">
+    <value>Quảng Trường Quỷ 7</value>
+  </data>
+  <data name="DevilSquare6" xml:space="preserve">
+    <value>Quảng Trường Quỷ 6</value>
+  </data>
+  <data name="DevilSquare5" xml:space="preserve">
+    <value>Quảng Trường Quỷ 5</value>
+  </data>
+  <data name="IllusionTemple1" xml:space="preserve">
+    <value>Đền Ảo Ảnh 1</value>
+  </data>
+  <data name="IllusionTemple2" xml:space="preserve">
+    <value>Đền Ảo Ảnh 2</value>
+  </data>
+  <data name="IllusionTemple3" xml:space="preserve">
+    <value>Đền Ảo Ảnh 3</value>
+  </data>
+  <data name="IllusionTemple4" xml:space="preserve">
+    <value>Đền Ảo Ảnh 4</value>
+  </data>
+  <data name="IllusionTemple5" xml:space="preserve">
+    <value>Đền Ảo Ảnh 5</value>
+  </data>
+  <data name="IllusionTemple6" xml:space="preserve">
+    <value>Đền Ảo Ảnh 6</value>
+  </data>
+</root>

@@ -1,0 +1,39 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="StageTerrainChangeEvent" xml:space="preserve">
+    <value>Sự kiện đổi địa hình màn chơi</value>
+  </data>
+  <data name="StatueSpawnEvent" xml:space="preserve">
+    <value>Sự kiện xuất hiện tượng</value>
+  </data>
+  <data name="KundunMinionsHaveBeenSubduedDestroyTheCrystalStatue" xml:space="preserve">
+    <value>Thuộc hạ của Kundun đã bị khuất phục! Hãy phá hủy Tượng Pha Lê!</value>
+  </data>
+  <data name="GateToggleEvent" xml:space="preserve">
+    <value>Sự kiện đóng/mở cổng</value>
+  </data>
+  <data name="Level0HasDemolishedTheCastleGate" xml:space="preserve">
+    <value>{0} đã phá sập Cổng Thành!</value>
+  </data>
+  <data name="BridgeToggleEvent" xml:space="preserve">
+    <value>Sự kiện đóng/mở cầu</value>
+  </data>
+  <data name="EnoughMonsterKillsNowDestroyTheCastleGate" xml:space="preserve">
+    <value>Đã diệt đủ quái vật, giờ hãy phá Cổng Thành!</value>
+  </data>
+  <data name="EntranceToggleEvent" xml:space="preserve">
+    <value>Sự kiện đóng/mở lối vào</value>
+  </data>
+</root>

@@ -1,0 +1,2400 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Kris" xml:space="preserve">
+    <value>Dao Găm Kris</value>
+  </data>
+  <data name="ShortSword" xml:space="preserve">
+    <value>Kiếm Ngắn</value>
+  </data>
+  <data name="Rapier" xml:space="preserve">
+    <value>Kiếm Liễu</value>
+  </data>
+  <data name="Katache" xml:space="preserve">
+    <value>Katache</value>
+  </data>
+  <data name="SwordOfAssassin" xml:space="preserve">
+    <value>Kiếm Sát Thủ</value>
+  </data>
+  <data name="Blade" xml:space="preserve">
+    <value>Đao</value>
+  </data>
+  <data name="Gladius" xml:space="preserve">
+    <value>Kiếm Gladius</value>
+  </data>
+  <data name="Falchion" xml:space="preserve">
+    <value>Đại Đao</value>
+  </data>
+  <data name="SerpentSword" xml:space="preserve">
+    <value>Kiếm Rắn</value>
+  </data>
+  <data name="SwordOfSalamander" xml:space="preserve">
+    <value>Kiếm Kỳ Nhông Lửa</value>
+  </data>
+  <data name="LightSaber" xml:space="preserve">
+    <value>Kiếm Ánh Sáng</value>
+  </data>
+  <data name="LegendarySword" xml:space="preserve">
+    <value>Kiếm Huyền Thoại</value>
+  </data>
+  <data name="HeliacalSword" xml:space="preserve">
+    <value>Kiếm Thái Dương</value>
+  </data>
+  <data name="DoubleBlade" xml:space="preserve">
+    <value>Song Đao</value>
+  </data>
+  <data name="LightingSword" xml:space="preserve">
+    <value>Kiếm Sấm Sét</value>
+  </data>
+  <data name="GiantSword" xml:space="preserve">
+    <value>Kiếm Khổng Lồ</value>
+  </data>
+  <data name="SwordOfDestruction" xml:space="preserve">
+    <value>Kiếm Hủy Diệt</value>
+  </data>
+  <data name="DarkBreaker" xml:space="preserve">
+    <value>Kiếm Phá Hắc Ám</value>
+  </data>
+  <data name="ThunderBlade" xml:space="preserve">
+    <value>Đao Sấm Sét</value>
+  </data>
+  <data name="DivineSwordOfArchangel" xml:space="preserve">
+    <value>Thần Kiếm Tổng Lãnh Thiên Thần</value>
+  </data>
+  <data name="KnightBlade" xml:space="preserve">
+    <value>Đao Hiệp Sĩ</value>
+  </data>
+  <data name="DarkReignBlade" xml:space="preserve">
+    <value>Đao Hắc Vương</value>
+  </data>
+  <data name="BoneBlade" xml:space="preserve">
+    <value>Đao Xương</value>
+  </data>
+  <data name="ExplosionBlade" xml:space="preserve">
+    <value>Đao Bùng Nổ</value>
+  </data>
+  <data name="Daybreak" xml:space="preserve">
+    <value>Kiếm Bình Minh</value>
+  </data>
+  <data name="SwordDancer" xml:space="preserve">
+    <value>Kiếm Vũ Công</value>
+  </data>
+  <data name="Flamberge" xml:space="preserve">
+    <value>Kiếm Lửa Lượn</value>
+  </data>
+  <data name="SwordBreaker" xml:space="preserve">
+    <value>Kiếm Bẻ Kiếm</value>
+  </data>
+  <data name="ImperialSword" xml:space="preserve">
+    <value>Kiếm Hoàng Gia</value>
+  </data>
+  <data name="RuneBlade" xml:space="preserve">
+    <value>Đao Cổ Ngữ</value>
+  </data>
+  <data name="SacredGlove" xml:space="preserve">
+    <value>Găng Thiêng Liêng</value>
+  </data>
+  <data name="StormHardGlove" xml:space="preserve">
+    <value>Găng Bão Cứng</value>
+  </data>
+  <data name="PiercingBladeGlove" xml:space="preserve">
+    <value>Găng Lưỡi Xuyên Thấu</value>
+  </data>
+  <data name="PhoenixSoulStar" xml:space="preserve">
+    <value>Sao Hồn Phượng Hoàng</value>
+  </data>
+  <data name="SmallAxe" xml:space="preserve">
+    <value>Rìu Nhỏ</value>
+  </data>
+  <data name="HandAxe" xml:space="preserve">
+    <value>Rìu Tay</value>
+  </data>
+  <data name="DoubleAxe" xml:space="preserve">
+    <value>Rìu Đôi</value>
+  </data>
+  <data name="Tomahawk" xml:space="preserve">
+    <value>Rìu Tomahawk</value>
+  </data>
+  <data name="ElvenAxe" xml:space="preserve">
+    <value>Rìu Tiên</value>
+  </data>
+  <data name="BattleAxe" xml:space="preserve">
+    <value>Rìu Chiến</value>
+  </data>
+  <data name="NikkeaAxe" xml:space="preserve">
+    <value>Rìu Nikkea</value>
+  </data>
+  <data name="LarkanAxe" xml:space="preserve">
+    <value>Rìu Larkan</value>
+  </data>
+  <data name="CrescentAxe" xml:space="preserve">
+    <value>Rìu Trăng Khuyết</value>
+  </data>
+  <data name="Mace" xml:space="preserve">
+    <value>Chùy</value>
+  </data>
+  <data name="MorningStar" xml:space="preserve">
+    <value>Chùy Gai</value>
+  </data>
+  <data name="Flail" xml:space="preserve">
+    <value>Chùy Xích</value>
+  </data>
+  <data name="GreatHammer" xml:space="preserve">
+    <value>Đại Chùy</value>
+  </data>
+  <data name="CrystalMorningStar" xml:space="preserve">
+    <value>Chùy Gai Pha Lê</value>
+  </data>
+  <data name="CrystalSword" xml:space="preserve">
+    <value>Kiếm Pha Lê</value>
+  </data>
+  <data name="ChaosDragonAxe" xml:space="preserve">
+    <value>Rìu Rồng Hỗn Nguyên</value>
+  </data>
+  <data name="ElementalMace" xml:space="preserve">
+    <value>Chùy Nguyên Tố</value>
+  </data>
+  <data name="BattleScepter" xml:space="preserve">
+    <value>Quyền Trượng Chiến</value>
+  </data>
+  <data name="MasterScepter" xml:space="preserve">
+    <value>Quyền Trượng Bậc Thầy</value>
+  </data>
+  <data name="GreatScepter" xml:space="preserve">
+    <value>Đại Quyền Trượng</value>
+  </data>
+  <data name="LordScepter" xml:space="preserve">
+    <value>Quyền Trượng Chúa Tể</value>
+  </data>
+  <data name="GreatLordScepter" xml:space="preserve">
+    <value>Quyền Trượng Đại Chúa Tể</value>
+  </data>
+  <data name="DivineScepterOfArchangel" xml:space="preserve">
+    <value>Thần Quyền Trượng Tổng Lãnh Thiên Thần</value>
+  </data>
+  <data name="SoleilScepter" xml:space="preserve">
+    <value>Quyền Trượng Mặt Trời</value>
+  </data>
+  <data name="ShiningScepter" xml:space="preserve">
+    <value>Quyền Trượng Rực Rỡ</value>
+  </data>
+  <data name="FrostMace" xml:space="preserve">
+    <value>Chùy Băng Giá</value>
+  </data>
+  <data name="AbsoluteScepter" xml:space="preserve">
+    <value>Quyền Trượng Tuyệt Đối</value>
+  </data>
+  <data name="StrykerScepter" xml:space="preserve">
+    <value>Quyền Trượng Stryker</value>
+  </data>
+  <data name="LightSpear" xml:space="preserve">
+    <value>Giáo Nhẹ</value>
+  </data>
+  <data name="Spear" xml:space="preserve">
+    <value>Giáo</value>
+  </data>
+  <data name="DragonLance" xml:space="preserve">
+    <value>Thương Rồng</value>
+  </data>
+  <data name="GiantTrident" xml:space="preserve">
+    <value>Đinh Ba Khổng Lồ</value>
+  </data>
+  <data name="SerpentSpear" xml:space="preserve">
+    <value>Giáo Rắn</value>
+  </data>
+  <data name="DoublePoleaxe" xml:space="preserve">
+    <value>Rìu Cán Dài Đôi</value>
+  </data>
+  <data name="Halberd" xml:space="preserve">
+    <value>Kích</value>
+  </data>
+  <data name="Berdysh" xml:space="preserve">
+    <value>Rìu Berdysh</value>
+  </data>
+  <data name="GreatScythe" xml:space="preserve">
+    <value>Đại Lưỡi Hái</value>
+  </data>
+  <data name="BillOfBalrog" xml:space="preserve">
+    <value>Kích Balrog</value>
+  </data>
+  <data name="DragonSpear" xml:space="preserve">
+    <value>Giáo Rồng</value>
+  </data>
+  <data name="Beuroba" xml:space="preserve">
+    <value>Beuroba</value>
+  </data>
+  <data name="ShortBow" xml:space="preserve">
+    <value>Cung Ngắn</value>
+  </data>
+  <data name="Bow" xml:space="preserve">
+    <value>Cung</value>
+  </data>
+  <data name="ElvenBow" xml:space="preserve">
+    <value>Cung Tiên</value>
+  </data>
+  <data name="BattleBow" xml:space="preserve">
+    <value>Cung Chiến</value>
+  </data>
+  <data name="TigerBow" xml:space="preserve">
+    <value>Cung Hổ</value>
+  </data>
+  <data name="SilverBow" xml:space="preserve">
+    <value>Cung Bạc</value>
+  </data>
+  <data name="ChaosNatureBow" xml:space="preserve">
+    <value>Cung Thiên Nhiên Hỗn Nguyên</value>
+  </data>
+  <data name="Bolt" xml:space="preserve">
+    <value>Tên Nỏ</value>
+  </data>
+  <data name="Crossbow" xml:space="preserve">
+    <value>Nỏ</value>
+  </data>
+  <data name="GoldenCrossbow" xml:space="preserve">
+    <value>Nỏ Vàng</value>
+  </data>
+  <data name="Arquebus" xml:space="preserve">
+    <value>Nỏ Arquebus</value>
+  </data>
+  <data name="LightCrossbow" xml:space="preserve">
+    <value>Nỏ Nhẹ</value>
+  </data>
+  <data name="SerpentCrossbow" xml:space="preserve">
+    <value>Nỏ Rắn</value>
+  </data>
+  <data name="BluewingCrossbow" xml:space="preserve">
+    <value>Nỏ Cánh Xanh</value>
+  </data>
+  <data name="AquagoldCrossbow" xml:space="preserve">
+    <value>Nỏ Vàng Nước</value>
+  </data>
+  <data name="Arrows" xml:space="preserve">
+    <value>Mũi Tên</value>
+  </data>
+  <data name="SaintCrossbow" xml:space="preserve">
+    <value>Nỏ Thánh</value>
+  </data>
+  <data name="CelestialBow" xml:space="preserve">
+    <value>Cung Thiên Giới</value>
+  </data>
+  <data name="DivineCrossbowOfArchangel" xml:space="preserve">
+    <value>Thần Nỏ Tổng Lãnh Thiên Thần</value>
+  </data>
+  <data name="GreatReignCrossbow" xml:space="preserve">
+    <value>Nỏ Đại Vương</value>
+  </data>
+  <data name="ArrowViperBow" xml:space="preserve">
+    <value>Cung Rắn Lục</value>
+  </data>
+  <data name="SylphWindBow" xml:space="preserve">
+    <value>Cung Gió Tiên</value>
+  </data>
+  <data name="AlbatrossBow" xml:space="preserve">
+    <value>Cung Hải Âu</value>
+  </data>
+  <data name="StingerBow" xml:space="preserve">
+    <value>Cung Ngòi Độc</value>
+  </data>
+  <data name="AirLynBow" xml:space="preserve">
+    <value>Cung Air Lyn</value>
+  </data>
+  <data name="SkullStaff" xml:space="preserve">
+    <value>Gậy Đầu Lâu</value>
+  </data>
+  <data name="AngelicStaff" xml:space="preserve">
+    <value>Gậy Thiên Thần</value>
+  </data>
+  <data name="SerpentStaff" xml:space="preserve">
+    <value>Gậy Rắn</value>
+  </data>
+  <data name="ThunderStaff" xml:space="preserve">
+    <value>Gậy Sấm Sét</value>
+  </data>
+  <data name="GorgonStaff" xml:space="preserve">
+    <value>Gậy Gorgon</value>
+  </data>
+  <data name="LegendaryStaff" xml:space="preserve">
+    <value>Gậy Huyền Thoại</value>
+  </data>
+  <data name="StaffOfResurrection" xml:space="preserve">
+    <value>Gậy Hồi Sinh</value>
+  </data>
+  <data name="ChaosLightningStaff" xml:space="preserve">
+    <value>Gậy Sấm Hỗn Nguyên</value>
+  </data>
+  <data name="StaffOfDestruction" xml:space="preserve">
+    <value>Gậy Hủy Diệt</value>
+  </data>
+  <data name="DragonSoulStaff" xml:space="preserve">
+    <value>Gậy Hồn Rồng</value>
+  </data>
+  <data name="DivineStaffOfArchangel" xml:space="preserve">
+    <value>Thần Gậy Tổng Lãnh Thiên Thần</value>
+  </data>
+  <data name="StaffOfKundun" xml:space="preserve">
+    <value>Gậy Kundun</value>
+  </data>
+  <data name="GrandViperStaff" xml:space="preserve">
+    <value>Gậy Đại Xà</value>
+  </data>
+  <data name="PlatinaStaff" xml:space="preserve">
+    <value>Gậy Bạch Kim</value>
+  </data>
+  <data name="MisteryStick" xml:space="preserve">
+    <value>Đoản Trượng Bí Ẩn</value>
+  </data>
+  <data name="ViolentWindStick" xml:space="preserve">
+    <value>Đoản Trượng Gió Dữ</value>
+  </data>
+  <data name="RedWingStick" xml:space="preserve">
+    <value>Đoản Trượng Cánh Đỏ</value>
+  </data>
+  <data name="AncientStick" xml:space="preserve">
+    <value>Đoản Trượng Cổ Đại</value>
+  </data>
+  <data name="DemonicStick" xml:space="preserve">
+    <value>Đoản Trượng Ác Ma</value>
+  </data>
+  <data name="StormBlitzStick" xml:space="preserve">
+    <value>Đoản Trượng Bão Chớp</value>
+  </data>
+  <data name="EternalWingStick" xml:space="preserve">
+    <value>Đoản Trượng Cánh Vĩnh Hằng</value>
+  </data>
+  <data name="BookOfSahamutt" xml:space="preserve">
+    <value>Sách Sahamutt</value>
+  </data>
+  <data name="BookOfNeil" xml:space="preserve">
+    <value>Sách Neil</value>
+  </data>
+  <data name="BookOfLagle" xml:space="preserve">
+    <value>Sách Lagle</value>
+  </data>
+  <data name="DeadlyStaff" xml:space="preserve">
+    <value>Gậy Chết Chóc</value>
+  </data>
+  <data name="ImperialStaff" xml:space="preserve">
+    <value>Gậy Hoàng Gia</value>
+  </data>
+  <data name="ChromaticStaff" xml:space="preserve">
+    <value>Gậy Sắc Màu</value>
+  </data>
+  <data name="RavenStick" xml:space="preserve">
+    <value>Đoản Trượng Quạ</value>
+  </data>
+  <data name="DivineStickOfArchangel" xml:space="preserve">
+    <value>Thần Đoản Trượng Tổng Lãnh Thiên Thần</value>
+  </data>
+  <data name="SmallShield" xml:space="preserve">
+    <value>Khiên Nhỏ</value>
+  </data>
+  <data name="HornShield" xml:space="preserve">
+    <value>Khiên Sừng</value>
+  </data>
+  <data name="KiteShield" xml:space="preserve">
+    <value>Khiên Diều</value>
+  </data>
+  <data name="ElvenShield" xml:space="preserve">
+    <value>Khiên Tiên</value>
+  </data>
+  <data name="Buckler" xml:space="preserve">
+    <value>Khiên Tròn Nhỏ</value>
+  </data>
+  <data name="DragonSlayerShield" xml:space="preserve">
+    <value>Khiên Diệt Rồng</value>
+  </data>
+  <data name="SkullShield" xml:space="preserve">
+    <value>Khiên Đầu Lâu</value>
+  </data>
+  <data name="SpikedShield" xml:space="preserve">
+    <value>Khiên Gai</value>
+  </data>
+  <data name="TowerShield" xml:space="preserve">
+    <value>Khiên Tháp</value>
+  </data>
+  <data name="PlateShield" xml:space="preserve">
+    <value>Khiên Tấm</value>
+  </data>
+  <data name="BigRoundShield" xml:space="preserve">
+    <value>Khiên Tròn Lớn</value>
+  </data>
+  <data name="SerpentShield" xml:space="preserve">
+    <value>Khiên Rắn</value>
+  </data>
+  <data name="BronzeShield" xml:space="preserve">
+    <value>Khiên Đồng</value>
+  </data>
+  <data name="DragonShield" xml:space="preserve">
+    <value>Khiên Rồng</value>
+  </data>
+  <data name="LegendaryShield" xml:space="preserve">
+    <value>Khiên Huyền Thoại</value>
+  </data>
+  <data name="GrandSoulShield" xml:space="preserve">
+    <value>Khiên Đại Linh Hồn</value>
+  </data>
+  <data name="ElementalShield" xml:space="preserve">
+    <value>Khiên Nguyên Tố</value>
+  </data>
+  <data name="CrimsonGlory" xml:space="preserve">
+    <value>Khiên Vinh Quang Đỏ Thẫm</value>
+  </data>
+  <data name="SalamanderShield" xml:space="preserve">
+    <value>Khiên Kỳ Nhông Lửa</value>
+  </data>
+  <data name="FrostBarrier" xml:space="preserve">
+    <value>Khiên Rào Băng</value>
+  </data>
+  <data name="GuardianShield" xml:space="preserve">
+    <value>Khiên Hộ Vệ</value>
+  </data>
+  <data name="CrossShield" xml:space="preserve">
+    <value>Khiên Thập Tự</value>
+  </data>
+  <data name="BronzeHelm" xml:space="preserve">
+    <value>Mũ Đồng</value>
+  </data>
+  <data name="DragonHelm" xml:space="preserve">
+    <value>Mũ Rồng</value>
+  </data>
+  <data name="PadHelm" xml:space="preserve">
+    <value>Mũ Đệm</value>
+  </data>
+  <data name="LegendaryHelm" xml:space="preserve">
+    <value>Mũ Huyền Thoại</value>
+  </data>
+  <data name="BoneHelm" xml:space="preserve">
+    <value>Mũ Xương</value>
+  </data>
+  <data name="LeatherHelm" xml:space="preserve">
+    <value>Mũ Da</value>
+  </data>
+  <data name="ScaleHelm" xml:space="preserve">
+    <value>Mũ Vảy</value>
+  </data>
+  <data name="SphinxMask" xml:space="preserve">
+    <value>Mặt Nạ Nhân Sư</value>
+  </data>
+  <data name="BrassHelm" xml:space="preserve">
+    <value>Mũ Thau</value>
+  </data>
+  <data name="PlateHelm" xml:space="preserve">
+    <value>Mũ Tấm</value>
+  </data>
+  <data name="VineHelm" xml:space="preserve">
+    <value>Mũ Dây Leo</value>
+  </data>
+  <data name="SilkHelm" xml:space="preserve">
+    <value>Mũ Lụa</value>
+  </data>
+  <data name="WindHelm" xml:space="preserve">
+    <value>Mũ Gió</value>
+  </data>
+  <data name="SpiritHelm" xml:space="preserve">
+    <value>Mũ Tinh Linh</value>
+  </data>
+  <data name="GuardianHelm" xml:space="preserve">
+    <value>Mũ Hộ Vệ</value>
+  </data>
+  <data name="BlackDragonHelm" xml:space="preserve">
+    <value>Mũ Hắc Long</value>
+  </data>
+  <data name="DarkPhoenixHelm" xml:space="preserve">
+    <value>Mũ Phượng Hoàng Đen</value>
+  </data>
+  <data name="GrandSoulHelm" xml:space="preserve">
+    <value>Mũ Đại Linh Hồn</value>
+  </data>
+  <data name="DivineHelm" xml:space="preserve">
+    <value>Mũ Thần Thánh</value>
+  </data>
+  <data name="GreatDragonHelm" xml:space="preserve">
+    <value>Mũ Đại Long</value>
+  </data>
+  <data name="DarkSoulHelm" xml:space="preserve">
+    <value>Mũ Hắc Hồn</value>
+  </data>
+  <data name="RedSpiritHelm" xml:space="preserve">
+    <value>Mũ Hồng Linh</value>
+  </data>
+  <data name="LightPlateMask" xml:space="preserve">
+    <value>Mặt Nạ Tấm Nhẹ</value>
+  </data>
+  <data name="AdamantineMask" xml:space="preserve">
+    <value>Mặt Nạ Kim Cương</value>
+  </data>
+  <data name="DarkSteelMask" xml:space="preserve">
+    <value>Mặt Nạ Thép Đen</value>
+  </data>
+  <data name="DarkMasterMask" xml:space="preserve">
+    <value>Mặt Nạ Hắc Chủ</value>
+  </data>
+  <data name="DragonKnightHelm" xml:space="preserve">
+    <value>Mũ Hiệp Sĩ Rồng</value>
+  </data>
+  <data name="VenomMistHelm" xml:space="preserve">
+    <value>Mũ Sương Độc</value>
+  </data>
+  <data name="SylphidRayHelm" xml:space="preserve">
+    <value>Mũ Tia Tiên Gió</value>
+  </data>
+  <data name="SunlightMask" xml:space="preserve">
+    <value>Mặt Nạ Ánh Dương</value>
+  </data>
+  <data name="AshcrowHelm" xml:space="preserve">
+    <value>Mũ Quạ Tro</value>
+  </data>
+  <data name="EclipseHelm" xml:space="preserve">
+    <value>Mũ Nhật Thực</value>
+  </data>
+  <data name="IrisHelm" xml:space="preserve">
+    <value>Mũ Iris</value>
+  </data>
+  <data name="GloriousMask" xml:space="preserve">
+    <value>Mặt Nạ Vinh Quang</value>
+  </data>
+  <data name="MisteryHelm" xml:space="preserve">
+    <value>Mũ Bí Ẩn</value>
+  </data>
+  <data name="RedWingHelm" xml:space="preserve">
+    <value>Mũ Cánh Đỏ</value>
+  </data>
+  <data name="AncientHelm" xml:space="preserve">
+    <value>Mũ Cổ Đại</value>
+  </data>
+  <data name="BlackRoseHelm" xml:space="preserve">
+    <value>Mũ Hoa Hồng Đen</value>
+  </data>
+  <data name="AuraHelm" xml:space="preserve">
+    <value>Mũ Hào Quang</value>
+  </data>
+  <data name="LiliumHelm" xml:space="preserve">
+    <value>Mũ Bách Hợp</value>
+  </data>
+  <data name="TitanHelm" xml:space="preserve">
+    <value>Mũ Titan</value>
+  </data>
+  <data name="BraveHelm" xml:space="preserve">
+    <value>Mũ Can Đảm</value>
+  </data>
+  <data name="SeraphimHelm" xml:space="preserve">
+    <value>Mũ Seraphim</value>
+  </data>
+  <data name="FaithHelm" xml:space="preserve">
+    <value>Mũ Đức Tin</value>
+  </data>
+  <data name="PaewangMask" xml:space="preserve">
+    <value>Mặt Nạ Bá Vương</value>
+  </data>
+  <data name="HadesHelm" xml:space="preserve">
+    <value>Mũ Hades</value>
+  </data>
+  <data name="SacredHelm" xml:space="preserve">
+    <value>Mũ Thiêng Liêng</value>
+  </data>
+  <data name="StormHardHelm" xml:space="preserve">
+    <value>Mũ Bão Cứng</value>
+  </data>
+  <data name="PiercingHelm" xml:space="preserve">
+    <value>Mũ Xuyên Thấu</value>
+  </data>
+  <data name="PhoenixSoulHelmet" xml:space="preserve">
+    <value>Mũ Hồn Phượng Hoàng</value>
+  </data>
+  <data name="BronzeArmor" xml:space="preserve">
+    <value>Giáp Đồng</value>
+  </data>
+  <data name="DragonArmor" xml:space="preserve">
+    <value>Giáp Rồng</value>
+  </data>
+  <data name="PadArmor" xml:space="preserve">
+    <value>Giáp Đệm</value>
+  </data>
+  <data name="LegendaryArmor" xml:space="preserve">
+    <value>Giáp Huyền Thoại</value>
+  </data>
+  <data name="BoneArmor" xml:space="preserve">
+    <value>Giáp Xương</value>
+  </data>
+  <data name="LeatherArmor" xml:space="preserve">
+    <value>Giáp Da</value>
+  </data>
+  <data name="ScaleArmor" xml:space="preserve">
+    <value>Giáp Vảy</value>
+  </data>
+  <data name="SphinxArmor" xml:space="preserve">
+    <value>Giáp Nhân Sư</value>
+  </data>
+  <data name="BrassArmor" xml:space="preserve">
+    <value>Giáp Thau</value>
+  </data>
+  <data name="PlateArmor" xml:space="preserve">
+    <value>Giáp Tấm</value>
+  </data>
+  <data name="VineArmor" xml:space="preserve">
+    <value>Giáp Dây Leo</value>
+  </data>
+  <data name="SilkArmor" xml:space="preserve">
+    <value>Giáp Lụa</value>
+  </data>
+  <data name="WindArmor" xml:space="preserve">
+    <value>Giáp Gió</value>
+  </data>
+  <data name="SpiritArmor" xml:space="preserve">
+    <value>Giáp Tinh Linh</value>
+  </data>
+  <data name="GuardianArmor" xml:space="preserve">
+    <value>Giáp Hộ Vệ</value>
+  </data>
+  <data name="StormCrowArmor" xml:space="preserve">
+    <value>Giáp Quạ Bão</value>
+  </data>
+  <data name="BlackDragonArmor" xml:space="preserve">
+    <value>Giáp Hắc Long</value>
+  </data>
+  <data name="DarkPhoenixArmor" xml:space="preserve">
+    <value>Giáp Phượng Hoàng Đen</value>
+  </data>
+  <data name="GrandSoulArmor" xml:space="preserve">
+    <value>Giáp Đại Linh Hồn</value>
+  </data>
+  <data name="DivineArmor" xml:space="preserve">
+    <value>Giáp Thần Thánh</value>
+  </data>
+  <data name="ThunderHawkArmor" xml:space="preserve">
+    <value>Giáp Ưng Sấm</value>
+  </data>
+  <data name="GreatDragonArmor" xml:space="preserve">
+    <value>Giáp Đại Long</value>
+  </data>
+  <data name="DarkSoulArmor" xml:space="preserve">
+    <value>Giáp Hắc Hồn</value>
+  </data>
+  <data name="HurricaneArmor" xml:space="preserve">
+    <value>Giáp Cuồng Phong</value>
+  </data>
+  <data name="RedSpritArmor" xml:space="preserve">
+    <value>Giáp Hồng Linh</value>
+  </data>
+  <data name="LightPlateArmor" xml:space="preserve">
+    <value>Giáp Tấm Nhẹ</value>
+  </data>
+  <data name="AdamantineArmor" xml:space="preserve">
+    <value>Giáp Kim Cương</value>
+  </data>
+  <data name="DarkSteelArmor" xml:space="preserve">
+    <value>Giáp Thép Đen</value>
+  </data>
+  <data name="DarkMasterArmor" xml:space="preserve">
+    <value>Giáp Hắc Chủ</value>
+  </data>
+  <data name="DragonKnightArmor" xml:space="preserve">
+    <value>Giáp Hiệp Sĩ Rồng</value>
+  </data>
+  <data name="VenomMistArmor" xml:space="preserve">
+    <value>Giáp Sương Độc</value>
+  </data>
+  <data name="SylphidRayArmor" xml:space="preserve">
+    <value>Giáp Tia Tiên Gió</value>
+  </data>
+  <data name="VolcanoArmor" xml:space="preserve">
+    <value>Giáp Núi Lửa</value>
+  </data>
+  <data name="SunlightArmor" xml:space="preserve">
+    <value>Giáp Ánh Dương</value>
+  </data>
+  <data name="AshcrowArmor" xml:space="preserve">
+    <value>Giáp Quạ Tro</value>
+  </data>
+  <data name="EclipseArmor" xml:space="preserve">
+    <value>Giáp Nhật Thực</value>
+  </data>
+  <data name="IrisArmor" xml:space="preserve">
+    <value>Giáp Iris</value>
+  </data>
+  <data name="ValiantArmor" xml:space="preserve">
+    <value>Giáp Dũng Mãnh</value>
+  </data>
+  <data name="GloriousArmor" xml:space="preserve">
+    <value>Giáp Vinh Quang</value>
+  </data>
+  <data name="MisteryArmor" xml:space="preserve">
+    <value>Giáp Bí Ẩn</value>
+  </data>
+  <data name="RedWingArmor" xml:space="preserve">
+    <value>Giáp Cánh Đỏ</value>
+  </data>
+  <data name="AncientArmor" xml:space="preserve">
+    <value>Giáp Cổ Đại</value>
+  </data>
+  <data name="BlackRoseArmor" xml:space="preserve">
+    <value>Giáp Hoa Hồng Đen</value>
+  </data>
+  <data name="AuraArmor" xml:space="preserve">
+    <value>Giáp Hào Quang</value>
+  </data>
+  <data name="LiliumArmor" xml:space="preserve">
+    <value>Giáp Bách Hợp</value>
+  </data>
+  <data name="TitanArmor" xml:space="preserve">
+    <value>Giáp Titan</value>
+  </data>
+  <data name="BraveArmor" xml:space="preserve">
+    <value>Giáp Can Đảm</value>
+  </data>
+  <data name="DestroyArmor" xml:space="preserve">
+    <value>Giáp Hủy Diệt</value>
+  </data>
+  <data name="PhantomArmor" xml:space="preserve">
+    <value>Giáp Bóng Ma</value>
+  </data>
+  <data name="SeraphimArmor" xml:space="preserve">
+    <value>Giáp Seraphim</value>
+  </data>
+  <data name="FaithArmor" xml:space="preserve">
+    <value>Giáp Đức Tin</value>
+  </data>
+  <data name="PaewangArmor" xml:space="preserve">
+    <value>Giáp Bá Vương</value>
+  </data>
+  <data name="HadesArmor" xml:space="preserve">
+    <value>Giáp Hades</value>
+  </data>
+  <data name="SacredArmor" xml:space="preserve">
+    <value>Giáp Thiêng Liêng</value>
+  </data>
+  <data name="StormHardArmor" xml:space="preserve">
+    <value>Giáp Bão Cứng</value>
+  </data>
+  <data name="PiercingArmor" xml:space="preserve">
+    <value>Giáp Xuyên Thấu</value>
+  </data>
+  <data name="PhoenixSoulArmor" xml:space="preserve">
+    <value>Giáp Hồn Phượng Hoàng</value>
+  </data>
+  <data name="BronzePants" xml:space="preserve">
+    <value>Quần Đồng</value>
+  </data>
+  <data name="DragonPants" xml:space="preserve">
+    <value>Quần Rồng</value>
+  </data>
+  <data name="PadPants" xml:space="preserve">
+    <value>Quần Đệm</value>
+  </data>
+  <data name="LegendaryPants" xml:space="preserve">
+    <value>Quần Huyền Thoại</value>
+  </data>
+  <data name="BonePants" xml:space="preserve">
+    <value>Quần Xương</value>
+  </data>
+  <data name="LeatherPants" xml:space="preserve">
+    <value>Quần Da</value>
+  </data>
+  <data name="ScalePants" xml:space="preserve">
+    <value>Quần Vảy</value>
+  </data>
+  <data name="SphinxPants" xml:space="preserve">
+    <value>Quần Nhân Sư</value>
+  </data>
+  <data name="BrassPants" xml:space="preserve">
+    <value>Quần Thau</value>
+  </data>
+  <data name="PlatePants" xml:space="preserve">
+    <value>Quần Tấm</value>
+  </data>
+  <data name="VinePants" xml:space="preserve">
+    <value>Quần Dây Leo</value>
+  </data>
+  <data name="SilkPants" xml:space="preserve">
+    <value>Quần Lụa</value>
+  </data>
+  <data name="WindPants" xml:space="preserve">
+    <value>Quần Gió</value>
+  </data>
+  <data name="SpiritPants" xml:space="preserve">
+    <value>Quần Tinh Linh</value>
+  </data>
+  <data name="GuardianPants" xml:space="preserve">
+    <value>Quần Hộ Vệ</value>
+  </data>
+  <data name="StormCrowPants" xml:space="preserve">
+    <value>Quần Quạ Bão</value>
+  </data>
+  <data name="BlackDragonPants" xml:space="preserve">
+    <value>Quần Hắc Long</value>
+  </data>
+  <data name="DarkPhoenixPants" xml:space="preserve">
+    <value>Quần Phượng Hoàng Đen</value>
+  </data>
+  <data name="GrandSoulPants" xml:space="preserve">
+    <value>Quần Đại Linh Hồn</value>
+  </data>
+  <data name="DivinePants" xml:space="preserve">
+    <value>Quần Thần Thánh</value>
+  </data>
+  <data name="ThunderHawkPants" xml:space="preserve">
+    <value>Quần Ưng Sấm</value>
+  </data>
+  <data name="GreatDragonPants" xml:space="preserve">
+    <value>Quần Đại Long</value>
+  </data>
+  <data name="DarkSoulPants" xml:space="preserve">
+    <value>Quần Hắc Hồn</value>
+  </data>
+  <data name="HurricanePants" xml:space="preserve">
+    <value>Quần Cuồng Phong</value>
+  </data>
+  <data name="RedSpiritPants" xml:space="preserve">
+    <value>Quần Hồng Linh</value>
+  </data>
+  <data name="LightPlatePants" xml:space="preserve">
+    <value>Quần Tấm Nhẹ</value>
+  </data>
+  <data name="AdamantinePants" xml:space="preserve">
+    <value>Quần Kim Cương</value>
+  </data>
+  <data name="DarkSteelPants" xml:space="preserve">
+    <value>Quần Thép Đen</value>
+  </data>
+  <data name="DarkMasterPants" xml:space="preserve">
+    <value>Quần Hắc Chủ</value>
+  </data>
+  <data name="DragonKnightPants" xml:space="preserve">
+    <value>Quần Hiệp Sĩ Rồng</value>
+  </data>
+  <data name="VenomMistPants" xml:space="preserve">
+    <value>Quần Sương Độc</value>
+  </data>
+  <data name="SylphidRayPants" xml:space="preserve">
+    <value>Quần Tia Tiên Gió</value>
+  </data>
+  <data name="VolcanoPants" xml:space="preserve">
+    <value>Quần Núi Lửa</value>
+  </data>
+  <data name="SunlightPants" xml:space="preserve">
+    <value>Quần Ánh Dương</value>
+  </data>
+  <data name="AshcrowPants" xml:space="preserve">
+    <value>Quần Quạ Tro</value>
+  </data>
+  <data name="EclipsePants" xml:space="preserve">
+    <value>Quần Nhật Thực</value>
+  </data>
+  <data name="IrisPants" xml:space="preserve">
+    <value>Quần Iris</value>
+  </data>
+  <data name="ValiantPants" xml:space="preserve">
+    <value>Quần Dũng Mãnh</value>
+  </data>
+  <data name="GloriousPants" xml:space="preserve">
+    <value>Quần Vinh Quang</value>
+  </data>
+  <data name="MisteryPants" xml:space="preserve">
+    <value>Quần Bí Ẩn</value>
+  </data>
+  <data name="RedWingPants" xml:space="preserve">
+    <value>Quần Cánh Đỏ</value>
+  </data>
+  <data name="AncientPants" xml:space="preserve">
+    <value>Quần Cổ Đại</value>
+  </data>
+  <data name="BlackRosePants" xml:space="preserve">
+    <value>Quần Hoa Hồng Đen</value>
+  </data>
+  <data name="AuraPants" xml:space="preserve">
+    <value>Quần Hào Quang</value>
+  </data>
+  <data name="LiliumPants" xml:space="preserve">
+    <value>Quần Bách Hợp</value>
+  </data>
+  <data name="TitanPants" xml:space="preserve">
+    <value>Quần Titan</value>
+  </data>
+  <data name="BravePants" xml:space="preserve">
+    <value>Quần Can Đảm</value>
+  </data>
+  <data name="DestroyPants" xml:space="preserve">
+    <value>Quần Hủy Diệt</value>
+  </data>
+  <data name="PhantomPants" xml:space="preserve">
+    <value>Quần Bóng Ma</value>
+  </data>
+  <data name="SeraphimPants" xml:space="preserve">
+    <value>Quần Seraphim</value>
+  </data>
+  <data name="FaithPants" xml:space="preserve">
+    <value>Quần Đức Tin</value>
+  </data>
+  <data name="PaewangPants" xml:space="preserve">
+    <value>Quần Bá Vương</value>
+  </data>
+  <data name="HadesPants" xml:space="preserve">
+    <value>Quần Hades</value>
+  </data>
+  <data name="SacredPants" xml:space="preserve">
+    <value>Quần Thiêng Liêng</value>
+  </data>
+  <data name="StormHardPants" xml:space="preserve">
+    <value>Quần Bão Cứng</value>
+  </data>
+  <data name="PiercingPants" xml:space="preserve">
+    <value>Quần Xuyên Thấu</value>
+  </data>
+  <data name="PhoenixSoulPants" xml:space="preserve">
+    <value>Quần Hồn Phượng Hoàng</value>
+  </data>
+  <data name="BronzeGloves" xml:space="preserve">
+    <value>Găng Đồng</value>
+  </data>
+  <data name="DragonGloves" xml:space="preserve">
+    <value>Găng Rồng</value>
+  </data>
+  <data name="PadGloves" xml:space="preserve">
+    <value>Găng Đệm</value>
+  </data>
+  <data name="LegendaryGloves" xml:space="preserve">
+    <value>Găng Huyền Thoại</value>
+  </data>
+  <data name="BoneGloves" xml:space="preserve">
+    <value>Găng Xương</value>
+  </data>
+  <data name="LeatherGloves" xml:space="preserve">
+    <value>Găng Da</value>
+  </data>
+  <data name="ScaleGloves" xml:space="preserve">
+    <value>Găng Vảy</value>
+  </data>
+  <data name="SphinxGloves" xml:space="preserve">
+    <value>Găng Nhân Sư</value>
+  </data>
+  <data name="BrassGloves" xml:space="preserve">
+    <value>Găng Thau</value>
+  </data>
+  <data name="PlateGloves" xml:space="preserve">
+    <value>Găng Tấm</value>
+  </data>
+  <data name="VineGloves" xml:space="preserve">
+    <value>Găng Dây Leo</value>
+  </data>
+  <data name="SilkGloves" xml:space="preserve">
+    <value>Găng Lụa</value>
+  </data>
+  <data name="WindGloves" xml:space="preserve">
+    <value>Găng Gió</value>
+  </data>
+  <data name="SpiritGloves" xml:space="preserve">
+    <value>Găng Tinh Linh</value>
+  </data>
+  <data name="GuardianGloves" xml:space="preserve">
+    <value>Găng Hộ Vệ</value>
+  </data>
+  <data name="StormCrowGloves" xml:space="preserve">
+    <value>Găng Quạ Bão</value>
+  </data>
+  <data name="BlackDragonGloves" xml:space="preserve">
+    <value>Găng Hắc Long</value>
+  </data>
+  <data name="DarkPhoenixGloves" xml:space="preserve">
+    <value>Găng Phượng Hoàng Đen</value>
+  </data>
+  <data name="GrandSoulGloves" xml:space="preserve">
+    <value>Găng Đại Linh Hồn</value>
+  </data>
+  <data name="DivineGloves" xml:space="preserve">
+    <value>Găng Thần Thánh</value>
+  </data>
+  <data name="ThunderHawkGloves" xml:space="preserve">
+    <value>Găng Ưng Sấm</value>
+  </data>
+  <data name="GreatDragonGloves" xml:space="preserve">
+    <value>Găng Đại Long</value>
+  </data>
+  <data name="DarkSoulGloves" xml:space="preserve">
+    <value>Găng Hắc Hồn</value>
+  </data>
+  <data name="HurricaneGloves" xml:space="preserve">
+    <value>Găng Cuồng Phong</value>
+  </data>
+  <data name="RedSpiritGloves" xml:space="preserve">
+    <value>Găng Hồng Linh</value>
+  </data>
+  <data name="LightPlateGloves" xml:space="preserve">
+    <value>Găng Tấm Nhẹ</value>
+  </data>
+  <data name="AdamantineGloves" xml:space="preserve">
+    <value>Găng Kim Cương</value>
+  </data>
+  <data name="DarkSteelGloves" xml:space="preserve">
+    <value>Găng Thép Đen</value>
+  </data>
+  <data name="DarkMasterGloves" xml:space="preserve">
+    <value>Găng Hắc Chủ</value>
+  </data>
+  <data name="DragonKnightGloves" xml:space="preserve">
+    <value>Găng Hiệp Sĩ Rồng</value>
+  </data>
+  <data name="VenomMistGloves" xml:space="preserve">
+    <value>Găng Sương Độc</value>
+  </data>
+  <data name="SylphidRayGloves" xml:space="preserve">
+    <value>Găng Tia Tiên Gió</value>
+  </data>
+  <data name="VolcanoGloves" xml:space="preserve">
+    <value>Găng Núi Lửa</value>
+  </data>
+  <data name="SunlightGloves" xml:space="preserve">
+    <value>Găng Ánh Dương</value>
+  </data>
+  <data name="AshcrowGloves" xml:space="preserve">
+    <value>Găng Quạ Tro</value>
+  </data>
+  <data name="EclipseGloves" xml:space="preserve">
+    <value>Găng Nhật Thực</value>
+  </data>
+  <data name="IrisGloves" xml:space="preserve">
+    <value>Găng Iris</value>
+  </data>
+  <data name="ValiantGloves" xml:space="preserve">
+    <value>Găng Dũng Mãnh</value>
+  </data>
+  <data name="GloriousGloves" xml:space="preserve">
+    <value>Găng Vinh Quang</value>
+  </data>
+  <data name="MisteryGloves" xml:space="preserve">
+    <value>Găng Bí Ẩn</value>
+  </data>
+  <data name="RedWingGloves" xml:space="preserve">
+    <value>Găng Cánh Đỏ</value>
+  </data>
+  <data name="AncientGloves" xml:space="preserve">
+    <value>Găng Cổ Đại</value>
+  </data>
+  <data name="BlackRoseGloves" xml:space="preserve">
+    <value>Găng Hoa Hồng Đen</value>
+  </data>
+  <data name="AuraGloves" xml:space="preserve">
+    <value>Găng Hào Quang</value>
+  </data>
+  <data name="LiliumGloves" xml:space="preserve">
+    <value>Găng Bách Hợp</value>
+  </data>
+  <data name="TitanGloves" xml:space="preserve">
+    <value>Găng Titan</value>
+  </data>
+  <data name="BraveGloves" xml:space="preserve">
+    <value>Găng Can Đảm</value>
+  </data>
+  <data name="DestroyGloves" xml:space="preserve">
+    <value>Găng Hủy Diệt</value>
+  </data>
+  <data name="PhantomGloves" xml:space="preserve">
+    <value>Găng Bóng Ma</value>
+  </data>
+  <data name="SeraphimGloves" xml:space="preserve">
+    <value>Găng Seraphim</value>
+  </data>
+  <data name="FaithGloves" xml:space="preserve">
+    <value>Găng Đức Tin</value>
+  </data>
+  <data name="PaewangGloves" xml:space="preserve">
+    <value>Găng Bá Vương</value>
+  </data>
+  <data name="HadesGloves" xml:space="preserve">
+    <value>Găng Hades</value>
+  </data>
+  <data name="BronzeBoots" xml:space="preserve">
+    <value>Giày Đồng</value>
+  </data>
+  <data name="DragonBoots" xml:space="preserve">
+    <value>Giày Rồng</value>
+  </data>
+  <data name="PadBoots" xml:space="preserve">
+    <value>Giày Đệm</value>
+  </data>
+  <data name="LegendaryBoots" xml:space="preserve">
+    <value>Giày Huyền Thoại</value>
+  </data>
+  <data name="BoneBoots" xml:space="preserve">
+    <value>Giày Xương</value>
+  </data>
+  <data name="LeatherBoots" xml:space="preserve">
+    <value>Giày Da</value>
+  </data>
+  <data name="ScaleBoots" xml:space="preserve">
+    <value>Giày Vảy</value>
+  </data>
+  <data name="SphinxBoots" xml:space="preserve">
+    <value>Giày Nhân Sư</value>
+  </data>
+  <data name="BrassBoots" xml:space="preserve">
+    <value>Giày Thau</value>
+  </data>
+  <data name="PlateBoots" xml:space="preserve">
+    <value>Giày Tấm</value>
+  </data>
+  <data name="VineBoots" xml:space="preserve">
+    <value>Giày Dây Leo</value>
+  </data>
+  <data name="SilkBoots" xml:space="preserve">
+    <value>Giày Lụa</value>
+  </data>
+  <data name="WindBoots" xml:space="preserve">
+    <value>Giày Gió</value>
+  </data>
+  <data name="SpiritBoots" xml:space="preserve">
+    <value>Giày Tinh Linh</value>
+  </data>
+  <data name="GuardianBoots" xml:space="preserve">
+    <value>Giày Hộ Vệ</value>
+  </data>
+  <data name="StormCrowBoots" xml:space="preserve">
+    <value>Giày Quạ Bão</value>
+  </data>
+  <data name="BlackDragonBoots" xml:space="preserve">
+    <value>Giày Hắc Long</value>
+  </data>
+  <data name="DarkPhoenixBoots" xml:space="preserve">
+    <value>Giày Phượng Hoàng Đen</value>
+  </data>
+  <data name="GrandSoulBoots" xml:space="preserve">
+    <value>Giày Đại Linh Hồn</value>
+  </data>
+  <data name="DivineBoots" xml:space="preserve">
+    <value>Giày Thần Thánh</value>
+  </data>
+  <data name="ThunderHawkBoots" xml:space="preserve">
+    <value>Giày Ưng Sấm</value>
+  </data>
+  <data name="GreatDragonBoots" xml:space="preserve">
+    <value>Giày Đại Long</value>
+  </data>
+  <data name="DarkSoulBoots" xml:space="preserve">
+    <value>Giày Hắc Hồn</value>
+  </data>
+  <data name="HurricaneBoots" xml:space="preserve">
+    <value>Giày Cuồng Phong</value>
+  </data>
+  <data name="RedSpiritBoots" xml:space="preserve">
+    <value>Giày Hồng Linh</value>
+  </data>
+  <data name="LightPlateBoots" xml:space="preserve">
+    <value>Giày Tấm Nhẹ</value>
+  </data>
+  <data name="AdamantineBoots" xml:space="preserve">
+    <value>Giày Kim Cương</value>
+  </data>
+  <data name="DarkSteelBoots" xml:space="preserve">
+    <value>Giày Thép Đen</value>
+  </data>
+  <data name="DarkMasterBoots" xml:space="preserve">
+    <value>Giày Hắc Chủ</value>
+  </data>
+  <data name="DragonKnightBoots" xml:space="preserve">
+    <value>Giày Hiệp Sĩ Rồng</value>
+  </data>
+  <data name="VenomMistBoots" xml:space="preserve">
+    <value>Giày Sương Độc</value>
+  </data>
+  <data name="SylphidRayBoots" xml:space="preserve">
+    <value>Giày Tia Tiên Gió</value>
+  </data>
+  <data name="VolcanoBoots" xml:space="preserve">
+    <value>Giày Núi Lửa</value>
+  </data>
+  <data name="SunlightBoots" xml:space="preserve">
+    <value>Giày Ánh Dương</value>
+  </data>
+  <data name="AshcrowBoots" xml:space="preserve">
+    <value>Giày Quạ Tro</value>
+  </data>
+  <data name="EclipseBoots" xml:space="preserve">
+    <value>Giày Nhật Thực</value>
+  </data>
+  <data name="IrisBoots" xml:space="preserve">
+    <value>Giày Iris</value>
+  </data>
+  <data name="ValiantBoots" xml:space="preserve">
+    <value>Giày Dũng Mãnh</value>
+  </data>
+  <data name="GloriousBoots" xml:space="preserve">
+    <value>Giày Vinh Quang</value>
+  </data>
+  <data name="MisteryBoots" xml:space="preserve">
+    <value>Giày Bí Ẩn</value>
+  </data>
+  <data name="RedWingBoots" xml:space="preserve">
+    <value>Giày Cánh Đỏ</value>
+  </data>
+  <data name="AncientBoots" xml:space="preserve">
+    <value>Giày Cổ Đại</value>
+  </data>
+  <data name="BlackRoseBoots" xml:space="preserve">
+    <value>Giày Hoa Hồng Đen</value>
+  </data>
+  <data name="AuraBoots" xml:space="preserve">
+    <value>Giày Hào Quang</value>
+  </data>
+  <data name="LiliumBoots" xml:space="preserve">
+    <value>Giày Bách Hợp</value>
+  </data>
+  <data name="TitanBoots" xml:space="preserve">
+    <value>Giày Titan</value>
+  </data>
+  <data name="BraveBoots" xml:space="preserve">
+    <value>Giày Can Đảm</value>
+  </data>
+  <data name="DestroyBoots" xml:space="preserve">
+    <value>Giày Hủy Diệt</value>
+  </data>
+  <data name="PhantomBoots" xml:space="preserve">
+    <value>Giày Bóng Ma</value>
+  </data>
+  <data name="SeraphimBoots" xml:space="preserve">
+    <value>Giày Seraphim</value>
+  </data>
+  <data name="FaithBoots" xml:space="preserve">
+    <value>Giày Đức Tin</value>
+  </data>
+  <data name="PhaewangBoots" xml:space="preserve">
+    <value>Giày Bá Vương</value>
+  </data>
+  <data name="HadesBoots" xml:space="preserve">
+    <value>Giày Hades</value>
+  </data>
+  <data name="SacredBoots" xml:space="preserve">
+    <value>Giày Thiêng Liêng</value>
+  </data>
+  <data name="StormHardBoots" xml:space="preserve">
+    <value>Giày Bão Cứng</value>
+  </data>
+  <data name="PiercingBoots" xml:space="preserve">
+    <value>Giày Xuyên Thấu</value>
+  </data>
+  <data name="PhoenixSoulBoots" xml:space="preserve">
+    <value>Giày Hồn Phượng Hoàng</value>
+  </data>
+  <data name="WingsOfElf" xml:space="preserve">
+    <value>Cánh Tiên</value>
+  </data>
+  <data name="WingsOfHeaven" xml:space="preserve">
+    <value>Cánh Thiên Đường</value>
+  </data>
+  <data name="WingsOfSatan" xml:space="preserve">
+    <value>Cánh Satan</value>
+  </data>
+  <data name="WingsOfSpirits" xml:space="preserve">
+    <value>Cánh Tinh Linh</value>
+  </data>
+  <data name="WingsOfSoul" xml:space="preserve">
+    <value>Cánh Linh Hồn</value>
+  </data>
+  <data name="WingsOfDragon" xml:space="preserve">
+    <value>Cánh Rồng</value>
+  </data>
+  <data name="WingsOfDarkness" xml:space="preserve">
+    <value>Cánh Bóng Tối</value>
+  </data>
+  <data name="OrbOfTwistingSlash" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Chém Xoáy</value>
+  </data>
+  <data name="OrbOfHealing" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Hồi Máu</value>
+  </data>
+  <data name="OrbOfGreaterDefense" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Tăng Phòng Thủ</value>
+  </data>
+  <data name="OrbOfGreaterDamage" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Tăng Sát Thương</value>
+  </data>
+  <data name="OrbOfSummoning" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Triệu Hồi</value>
+  </data>
+  <data name="OrbOfRagefulBlow" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Cuồng Phong Trảm</value>
+  </data>
+  <data name="OrbOfImpale" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Xuyên Thấu</value>
+  </data>
+  <data name="OrbOfGreaterFortitude" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Tăng Sinh Lực</value>
+  </data>
+  <data name="JewelOfChaos" xml:space="preserve">
+    <value>Ngọc Hỗn Nguyên</value>
+  </data>
+  <data name="OrbOfFireSlash" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Chém Lửa</value>
+  </data>
+  <data name="OrbOfPenetration" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Xuyên Phá</value>
+  </data>
+  <data name="OrbOfIceArrow" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Mũi Tên Băng</value>
+  </data>
+  <data name="OrbOfDeathStab" xml:space="preserve">
+    <value>Ngọc Kỹ Năng Đâm Tử Thần</value>
+  </data>
+  <data name="ScrollOfFireBurst" xml:space="preserve">
+    <value>Sách Bùng Lửa</value>
+  </data>
+  <data name="ScrollOfSummon" xml:space="preserve">
+    <value>Sách Triệu Hồi</value>
+  </data>
+  <data name="ScrollOfCriticalDamage" xml:space="preserve">
+    <value>Sách Sát Thương Chí Mạng</value>
+  </data>
+  <data name="ScrollOfElectricSpark" xml:space="preserve">
+    <value>Sách Tia Lửa Điện</value>
+  </data>
+  <data name="PackedJewelOfBless" xml:space="preserve">
+    <value>Ngọc Ước Nguyện (gói)</value>
+  </data>
+  <data name="PackedJewelOfSoul" xml:space="preserve">
+    <value>Ngọc Tâm Linh (gói)</value>
+  </data>
+  <data name="RedRibbonBox" xml:space="preserve">
+    <value>Hộp Nơ Đỏ</value>
+  </data>
+  <data name="GreenRibbonBox" xml:space="preserve">
+    <value>Hộp Nơ Lục</value>
+  </data>
+  <data name="BlueRibbonBox" xml:space="preserve">
+    <value>Hộp Nơ Xanh</value>
+  </data>
+  <data name="ScrollOfFireScream" xml:space="preserve">
+    <value>Sách Tiếng Thét Lửa</value>
+  </data>
+  <data name="WingOfStorm" xml:space="preserve">
+    <value>Cánh Bão Tố</value>
+  </data>
+  <data name="WingOfEternal" xml:space="preserve">
+    <value>Cánh Vĩnh Hằng</value>
+  </data>
+  <data name="WingOfIllusion" xml:space="preserve">
+    <value>Cánh Ảo Ảnh</value>
+  </data>
+  <data name="WingOfRuin" xml:space="preserve">
+    <value>Cánh Hủy Diệt</value>
+  </data>
+  <data name="CapeOfEmperor" xml:space="preserve">
+    <value>Áo Choàng Hoàng Đế</value>
+  </data>
+  <data name="WingsOfCurse" xml:space="preserve">
+    <value>Cánh Nguyền Rủa</value>
+  </data>
+  <data name="WingsOfDespair" xml:space="preserve">
+    <value>Cánh Tuyệt Vọng</value>
+  </data>
+  <data name="WingOfDimension" xml:space="preserve">
+    <value>Cánh Không Gian</value>
+  </data>
+  <data name="CrystalOfDestruction" xml:space="preserve">
+    <value>Pha Lê Hủy Diệt</value>
+  </data>
+  <data name="CrystalOfMultiShot" xml:space="preserve">
+    <value>Pha Lê Bắn Nhiều Tên</value>
+  </data>
+  <data name="CrystalOfRecovery" xml:space="preserve">
+    <value>Pha Lê Hồi Phục</value>
+  </data>
+  <data name="CrystalOfFlameStrike" xml:space="preserve">
+    <value>Pha Lê Đòn Lửa</value>
+  </data>
+  <data name="ScrollOfChaoticDiseier" xml:space="preserve">
+    <value>Sách Hỗn Loạn</value>
+  </data>
+  <data name="CapeOfFighter" xml:space="preserve">
+    <value>Áo Choàng Võ Sĩ</value>
+  </data>
+  <data name="CapeOfOverrule" xml:space="preserve">
+    <value>Áo Choàng Thống Trị</value>
+  </data>
+  <data name="SeedFire" xml:space="preserve">
+    <value>Hạt Giống (Lửa)</value>
+  </data>
+  <data name="SeedWater" xml:space="preserve">
+    <value>Hạt Giống (Nước)</value>
+  </data>
+  <data name="SeedIce" xml:space="preserve">
+    <value>Hạt Giống (Băng)</value>
+  </data>
+  <data name="SeedWind" xml:space="preserve">
+    <value>Hạt Giống (Gió)</value>
+  </data>
+  <data name="SeedLightning" xml:space="preserve">
+    <value>Hạt Giống (Sét)</value>
+  </data>
+  <data name="SeedEarth" xml:space="preserve">
+    <value>Hạt Giống (Đất)</value>
+  </data>
+  <data name="SphereMono" xml:space="preserve">
+    <value>Cầu (Đơn)</value>
+  </data>
+  <data name="SphereDi" xml:space="preserve">
+    <value>Cầu (Đôi)</value>
+  </data>
+  <data name="SphereTri" xml:space="preserve">
+    <value>Cầu (Ba)</value>
+  </data>
+  <data name="Sphere4" xml:space="preserve">
+    <value>Cầu (4)</value>
+  </data>
+  <data name="Sphere5" xml:space="preserve">
+    <value>Cầu (5)</value>
+  </data>
+  <data name="SeedSphereFire1" xml:space="preserve">
+    <value>Cầu Hạt Giống (Lửa) (1)</value>
+  </data>
+  <data name="SeedSphereWater1" xml:space="preserve">
+    <value>Cầu Hạt Giống (Nước) (1)</value>
+  </data>
+  <data name="SeedSphereIce1" xml:space="preserve">
+    <value>Cầu Hạt Giống (Băng) (1)</value>
+  </data>
+  <data name="SeedSphereWind1" xml:space="preserve">
+    <value>Cầu Hạt Giống (Gió) (1)</value>
+  </data>
+  <data name="SeedSphereLightning1" xml:space="preserve">
+    <value>Cầu Hạt Giống (Sét) (1)</value>
+  </data>
+  <data name="SeedSphereEarth1" xml:space="preserve">
+    <value>Cầu Hạt Giống (Đất) (1)</value>
+  </data>
+  <data name="SeedSphereFire2" xml:space="preserve">
+    <value>Cầu Hạt Giống (Lửa) (2)</value>
+  </data>
+  <data name="SeedSphereWater2" xml:space="preserve">
+    <value>Cầu Hạt Giống (Nước) (2)</value>
+  </data>
+  <data name="SeedSphereIce2" xml:space="preserve">
+    <value>Cầu Hạt Giống (Băng) (2)</value>
+  </data>
+  <data name="SeedSphereWind2" xml:space="preserve">
+    <value>Cầu Hạt Giống (Gió) (2)</value>
+  </data>
+  <data name="SeedSphereLightning2" xml:space="preserve">
+    <value>Cầu Hạt Giống (Sét) (2)</value>
+  </data>
+  <data name="SeedSphereEarth2" xml:space="preserve">
+    <value>Cầu Hạt Giống (Đất) (2)</value>
+  </data>
+  <data name="SeedSphereFire3" xml:space="preserve">
+    <value>Cầu Hạt Giống (Lửa) (3)</value>
+  </data>
+  <data name="SeedSphereWater3" xml:space="preserve">
+    <value>Cầu Hạt Giống (Nước) (3)</value>
+  </data>
+  <data name="SeedSphereIce3" xml:space="preserve">
+    <value>Cầu Hạt Giống (Băng) (3)</value>
+  </data>
+  <data name="SeedSphereWind3" xml:space="preserve">
+    <value>Cầu Hạt Giống (Gió) (3)</value>
+  </data>
+  <data name="SeedSphereLightning3" xml:space="preserve">
+    <value>Cầu Hạt Giống (Sét) (3)</value>
+  </data>
+  <data name="SeedSphereEarth3" xml:space="preserve">
+    <value>Cầu Hạt Giống (Đất) (3)</value>
+  </data>
+  <data name="SeedSphereFire4" xml:space="preserve">
+    <value>Cầu Hạt Giống (Lửa) (4)</value>
+  </data>
+  <data name="SeedSphereWater4" xml:space="preserve">
+    <value>Cầu Hạt Giống (Nước) (4)</value>
+  </data>
+  <data name="SeedSphereIce4" xml:space="preserve">
+    <value>Cầu Hạt Giống (Băng) (4)</value>
+  </data>
+  <data name="SeedSphereWind4" xml:space="preserve">
+    <value>Cầu Hạt Giống (Gió) (4)</value>
+  </data>
+  <data name="SeedSphereLightning4" xml:space="preserve">
+    <value>Cầu Hạt Giống (Sét) (4)</value>
+  </data>
+  <data name="SeedSphereEarth4" xml:space="preserve">
+    <value>Cầu Hạt Giống (Đất) (4)</value>
+  </data>
+  <data name="SeedSphereFire5" xml:space="preserve">
+    <value>Cầu Hạt Giống (Lửa) (5)</value>
+  </data>
+  <data name="SeedSphereWater5" xml:space="preserve">
+    <value>Cầu Hạt Giống (Nước) (5)</value>
+  </data>
+  <data name="SeedSphereIce5" xml:space="preserve">
+    <value>Cầu Hạt Giống (Băng) (5)</value>
+  </data>
+  <data name="SeedSphereWind5" xml:space="preserve">
+    <value>Cầu Hạt Giống (Gió) (5)</value>
+  </data>
+  <data name="SeedSphereLightning5" xml:space="preserve">
+    <value>Cầu Hạt Giống (Sét) (5)</value>
+  </data>
+  <data name="SeedSphereEarth5" xml:space="preserve">
+    <value>Cầu Hạt Giống (Đất) (5)</value>
+  </data>
+  <data name="PackedJewelOfLife" xml:space="preserve">
+    <value>Ngọc Sinh Mệnh (gói)</value>
+  </data>
+  <data name="PackedJewelOfCreation" xml:space="preserve">
+    <value>Ngọc Sáng Tạo (gói)</value>
+  </data>
+  <data name="PackedJewelOfGuardian" xml:space="preserve">
+    <value>Ngọc Hộ Vệ (gói)</value>
+  </data>
+  <data name="PackedGemstone" xml:space="preserve">
+    <value>Đá Quý (gói)</value>
+  </data>
+  <data name="PackedJewelOfHarmony" xml:space="preserve">
+    <value>Ngọc Tạo Hóa (gói)</value>
+  </data>
+  <data name="PackedJewelOfChaos" xml:space="preserve">
+    <value>Ngọc Hỗn Nguyên (gói)</value>
+  </data>
+  <data name="PackedLowerRefineStone" xml:space="preserve">
+    <value>Đá Tinh Luyện Thấp (gói)</value>
+  </data>
+  <data name="PackedHigherRefineStone" xml:space="preserve">
+    <value>Đá Tinh Luyện Cao (gói)</value>
+  </data>
+  <data name="GuardianAngel" xml:space="preserve">
+    <value>Thiên Thần Hộ Mệnh</value>
+  </data>
+  <data name="Imp" xml:space="preserve">
+    <value>Tiểu Quỷ</value>
+  </data>
+  <data name="HornOfUniria" xml:space="preserve">
+    <value>Sừng Uniria</value>
+  </data>
+  <data name="HornOfDinorant" xml:space="preserve">
+    <value>Sừng Dinorant</value>
+  </data>
+  <data name="DarkHorse" xml:space="preserve">
+    <value>Chiến Mã</value>
+  </data>
+  <data name="DarkRaven" xml:space="preserve">
+    <value>Quạ Đen</value>
+  </data>
+  <data name="RingOfIce" xml:space="preserve">
+    <value>Nhẫn Băng</value>
+  </data>
+  <data name="RingOfPoison" xml:space="preserve">
+    <value>Nhẫn Độc</value>
+  </data>
+  <data name="TransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình</value>
+  </data>
+  <data name="LifeStone" xml:space="preserve">
+    <value>Đá Sinh Mệnh</value>
+  </data>
+  <data name="PendantOfLighting" xml:space="preserve">
+    <value>Dây Chuyền Sấm Sét</value>
+  </data>
+  <data name="PendantOfFire" xml:space="preserve">
+    <value>Dây Chuyền Lửa</value>
+  </data>
+  <data name="LochSFeather" xml:space="preserve">
+    <value>Lông Vũ Loch</value>
+  </data>
+  <data name="Fruits" xml:space="preserve">
+    <value>Trái Cây</value>
+  </data>
+  <data name="ScrollOfArchangel" xml:space="preserve">
+    <value>Cuộn Giấy Tổng Lãnh Thiên Thần</value>
+  </data>
+  <data name="BloodBone" xml:space="preserve">
+    <value>Huyết Cốt</value>
+  </data>
+  <data name="InvisibilityCloak" xml:space="preserve">
+    <value>Áo Choàng Tàng Hình</value>
+  </data>
+  <data name="WeaponOfArchangel" xml:space="preserve">
+    <value>Vũ Khí Tổng Lãnh Thiên Thần</value>
+  </data>
+  <data name="WizardSRing" xml:space="preserve">
+    <value>Nhẫn Phù Thủy</value>
+  </data>
+  <data name="RingOfFire" xml:space="preserve">
+    <value>Nhẫn Lửa</value>
+  </data>
+  <data name="RingOfEarth" xml:space="preserve">
+    <value>Nhẫn Đất</value>
+  </data>
+  <data name="RingOfWind" xml:space="preserve">
+    <value>Nhẫn Gió</value>
+  </data>
+  <data name="RingOfMagic" xml:space="preserve">
+    <value>Nhẫn Phép Thuật</value>
+  </data>
+  <data name="PendantOfIce" xml:space="preserve">
+    <value>Dây Chuyền Băng</value>
+  </data>
+  <data name="PendantOfWind" xml:space="preserve">
+    <value>Dây Chuyền Gió</value>
+  </data>
+  <data name="PendantOfWater" xml:space="preserve">
+    <value>Dây Chuyền Nước</value>
+  </data>
+  <data name="PendantOfAbility" xml:space="preserve">
+    <value>Dây Chuyền Năng Lực</value>
+  </data>
+  <data name="ArmorOfGuardsman" xml:space="preserve">
+    <value>Giáp Cận Vệ</value>
+  </data>
+  <data name="CapeOfLord" xml:space="preserve">
+    <value>Áo Choàng Chúa Tể</value>
+  </data>
+  <data name="Spirit" xml:space="preserve">
+    <value>Linh Hồn</value>
+  </data>
+  <data name="SplinterOfArmor" xml:space="preserve">
+    <value>Mảnh Giáp</value>
+  </data>
+  <data name="BlessOfGuardian" xml:space="preserve">
+    <value>Phước Lành Hộ Vệ</value>
+  </data>
+  <data name="ClawOfBeast" xml:space="preserve">
+    <value>Móng Vuốt Quái Thú</value>
+  </data>
+  <data name="FragmentOfHorn" xml:space="preserve">
+    <value>Mảnh Sừng</value>
+  </data>
+  <data name="BrokenHorn" xml:space="preserve">
+    <value>Sừng Gãy</value>
+  </data>
+  <data name="HornOfFenrir" xml:space="preserve">
+    <value>Sừng Fenrir</value>
+  </data>
+  <data name="MoonstonePendant" xml:space="preserve">
+    <value>Dây Chuyền Đá Mặt Trăng</value>
+  </data>
+  <data name="EliteSkeletonTransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình Bộ Xương Tinh Nhuệ</value>
+  </data>
+  <data name="JackOLanternTransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình Bí Ngô</value>
+  </data>
+  <data name="ChristmasTransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình Giáng Sinh</value>
+  </data>
+  <data name="GameMasterTransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình GM</value>
+  </data>
+  <data name="OldScroll" xml:space="preserve">
+    <value>Cuộn Giấy Cũ</value>
+  </data>
+  <data name="IllusionSorcererCovenant" xml:space="preserve">
+    <value>Giao Ước Pháp Sư Ảo Ảnh</value>
+  </data>
+  <data name="ScrollOfBlood" xml:space="preserve">
+    <value>Cuộn Giấy Máu</value>
+  </data>
+  <data name="FlameOfCondor" xml:space="preserve">
+    <value>Ngọn Lửa Condor</value>
+  </data>
+  <data name="FeatherOfCondor" xml:space="preserve">
+    <value>Lông Vũ Condor</value>
+  </data>
+  <data name="Demon" xml:space="preserve">
+    <value>Ác Ma</value>
+  </data>
+  <data name="SpiritOfGuardian" xml:space="preserve">
+    <value>Linh Hồn Hộ Vệ</value>
+  </data>
+  <data name="PetRudolf" xml:space="preserve">
+    <value>Thú Cưng Tuần Lộc Rudolf</value>
+  </data>
+  <data name="SnowmanTransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình Người Tuyết</value>
+  </data>
+  <data name="PandaTransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình Gấu Trúc</value>
+  </data>
+  <data name="PetPanda" xml:space="preserve">
+    <value>Thú Cưng Gấu Trúc</value>
+  </data>
+  <data name="PetUnicorn" xml:space="preserve">
+    <value>Thú Cưng Kỳ Lân</value>
+  </data>
+  <data name="SkeletonTransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình Bộ Xương</value>
+  </data>
+  <data name="PetSkeleton" xml:space="preserve">
+    <value>Thú Cưng Bộ Xương</value>
+  </data>
+  <data name="Apple" xml:space="preserve">
+    <value>Táo</value>
+  </data>
+  <data name="SmallHealingPotion" xml:space="preserve">
+    <value>Thuốc Hồi Máu Nhỏ</value>
+  </data>
+  <data name="MediumHealingPotion" xml:space="preserve">
+    <value>Thuốc Hồi Máu Vừa</value>
+  </data>
+  <data name="LargeHealingPotion" xml:space="preserve">
+    <value>Thuốc Hồi Máu Lớn</value>
+  </data>
+  <data name="SmallManaPotion" xml:space="preserve">
+    <value>Thuốc Mana Nhỏ</value>
+  </data>
+  <data name="MediumManaPotion" xml:space="preserve">
+    <value>Thuốc Mana Vừa</value>
+  </data>
+  <data name="LargeManaPotion" xml:space="preserve">
+    <value>Thuốc Mana Lớn</value>
+  </data>
+  <data name="PotionOfBlessPotionOfSoul" xml:space="preserve">
+    <value>Thuốc Ban Phước;Thuốc Linh Hồn</value>
+  </data>
+  <data name="Antidote" xml:space="preserve">
+    <value>Thuốc Giải Độc</value>
+  </data>
+  <data name="Ale" xml:space="preserve">
+    <value>Bia</value>
+  </data>
+  <data name="TownPortalScroll" xml:space="preserve">
+    <value>Cuộn Giấy Về Thành</value>
+  </data>
+  <data name="BoxOfLuck" xml:space="preserve">
+    <value>Hộp May Mắn</value>
+  </data>
+  <data name="JewelOfBless" xml:space="preserve">
+    <value>Ngọc Ước Nguyện</value>
+  </data>
+  <data name="JewelOfSoul" xml:space="preserve">
+    <value>Ngọc Tâm Linh</value>
+  </data>
+  <data name="JewelOfLife" xml:space="preserve">
+    <value>Ngọc Sinh Mệnh</value>
+  </data>
+  <data name="DevilSEye" xml:space="preserve">
+    <value>Mắt Quỷ</value>
+  </data>
+  <data name="DevilSKey" xml:space="preserve">
+    <value>Chìa Khóa Quỷ</value>
+  </data>
+  <data name="DevilSInvitation" xml:space="preserve">
+    <value>Thư Mời Quỷ</value>
+  </data>
+  <data name="Rena" xml:space="preserve">
+    <value>Rena</value>
+  </data>
+  <data name="JewelOfCreation" xml:space="preserve">
+    <value>Ngọc Sáng Tạo</value>
+  </data>
+  <data name="ScrollOfEmperorRingOfHonor" xml:space="preserve">
+    <value>Cuộn Giấy Hoàng Đế;Nhẫn Danh Dự</value>
+  </data>
+  <data name="BrokenSwordDarkStone" xml:space="preserve">
+    <value>Kiếm Gãy;Đá Bóng Tối</value>
+  </data>
+  <data name="TearOfElf" xml:space="preserve">
+    <value>Nước Mắt Tiên Nữ</value>
+  </data>
+  <data name="SoulShardOfWizard" xml:space="preserve">
+    <value>Mảnh Linh Hồn Pháp Sư</value>
+  </data>
+  <data name="LostMap" xml:space="preserve">
+    <value>Bản Đồ Thất Lạc</value>
+  </data>
+  <data name="SymbolOfKundun" xml:space="preserve">
+    <value>Biểu Tượng Kundun</value>
+  </data>
+  <data name="JewelOfGuardian" xml:space="preserve">
+    <value>Ngọc Hộ Vệ</value>
+  </data>
+  <data name="PinkChocolateBox" xml:space="preserve">
+    <value>Hộp Sô-cô-la Hồng</value>
+  </data>
+  <data name="RedChocolateBox" xml:space="preserve">
+    <value>Hộp Sô-cô-la Đỏ</value>
+  </data>
+  <data name="BlueChocolateBox" xml:space="preserve">
+    <value>Hộp Sô-cô-la Xanh</value>
+  </data>
+  <data name="SmallShieldPotion" xml:space="preserve">
+    <value>Thuốc Hồi Khiên Nhỏ</value>
+  </data>
+  <data name="MediumShieldPotion" xml:space="preserve">
+    <value>Thuốc Hồi Khiên Vừa</value>
+  </data>
+  <data name="LargeShieldPotion" xml:space="preserve">
+    <value>Thuốc Hồi Khiên Lớn</value>
+  </data>
+  <data name="SmallComplexPotion" xml:space="preserve">
+    <value>Thuốc Hỗn Hợp Nhỏ</value>
+  </data>
+  <data name="MediumComplexPotion" xml:space="preserve">
+    <value>Thuốc Hỗn Hợp Vừa</value>
+  </data>
+  <data name="LargeComplexPotion" xml:space="preserve">
+    <value>Thuốc Hỗn Hợp Lớn</value>
+  </data>
+  <data name="Gemstone" xml:space="preserve">
+    <value>Đá Quý</value>
+  </data>
+  <data name="JewelOfHarmony" xml:space="preserve">
+    <value>Ngọc Tạo Hóa</value>
+  </data>
+  <data name="LowerRefineStone" xml:space="preserve">
+    <value>Đá Tinh Luyện Thấp</value>
+  </data>
+  <data name="HigherRefineStone" xml:space="preserve">
+    <value>Đá Tinh Luyện Cao</value>
+  </data>
+  <data name="PumpkinOfLuck" xml:space="preserve">
+    <value>Bí Ngô May Mắn</value>
+  </data>
+  <data name="JackOLanternBlessings" xml:space="preserve">
+    <value>Phước Lành Bí Ngô</value>
+  </data>
+  <data name="JackOLanternWrath" xml:space="preserve">
+    <value>Cơn Thịnh Nộ Bí Ngô</value>
+  </data>
+  <data name="JackOLanternCry" xml:space="preserve">
+    <value>Tiếng Khóc Bí Ngô</value>
+  </data>
+  <data name="JackOLanternFood" xml:space="preserve">
+    <value>Thức Ăn Bí Ngô</value>
+  </data>
+  <data name="JackOLanternDrink" xml:space="preserve">
+    <value>Đồ Uống Bí Ngô</value>
+  </data>
+  <data name="ChristmasStar" xml:space="preserve">
+    <value>Ngôi Sao Giáng Sinh</value>
+  </data>
+  <data name="GMGift" xml:space="preserve">
+    <value>Quà Của GM</value>
+  </data>
+  <data name="Firecracker" xml:space="preserve">
+    <value>Pháo Hoa</value>
+  </data>
+  <data name="FlameOfDeathBeamKnight" xml:space="preserve">
+    <value>Ngọn Lửa Death Beam Knight</value>
+  </data>
+  <data name="HornOfHellMaine" xml:space="preserve">
+    <value>Sừng Hell Maine</value>
+  </data>
+  <data name="FeatherOfDarkPhoenix" xml:space="preserve">
+    <value>Lông Vũ Phượng Hoàng Đen</value>
+  </data>
+  <data name="EyeOfAbyssal" xml:space="preserve">
+    <value>Mắt Vực Thẳm</value>
+  </data>
+  <data name="CherryBlossomPlayBox" xml:space="preserve">
+    <value>Hộp Chơi Hoa Anh Đào</value>
+  </data>
+  <data name="CherryBlossomWine" xml:space="preserve">
+    <value>Rượu Hoa Anh Đào</value>
+  </data>
+  <data name="CherryBlossomRiceCake" xml:space="preserve">
+    <value>Bánh Gạo Hoa Anh Đào</value>
+  </data>
+  <data name="CherryBlossomFlowerPetal" xml:space="preserve">
+    <value>Cánh Hoa Anh Đào</value>
+  </data>
+  <data name="GoldenCherryBlossomBranch" xml:space="preserve">
+    <value>Cành Hoa Anh Đào Vàng</value>
+  </data>
+  <data name="ChristmasFirecracker" xml:space="preserve">
+    <value>Pháo Hoa Giáng Sinh</value>
+  </data>
+  <data name="SuspiciousScrapOfPaper" xml:space="preserve">
+    <value>Mẩu Giấy Khả Nghi</value>
+  </data>
+  <data name="GaionSOrder" xml:space="preserve">
+    <value>Mệnh Lệnh Của Gaion</value>
+  </data>
+  <data name="FirstSecromiconFragment" xml:space="preserve">
+    <value>Mảnh Secromicon Thứ Nhất</value>
+  </data>
+  <data name="SecondSecromiconFragment" xml:space="preserve">
+    <value>Mảnh Secromicon Thứ Hai</value>
+  </data>
+  <data name="ThirdSecromiconFragment" xml:space="preserve">
+    <value>Mảnh Secromicon Thứ Ba</value>
+  </data>
+  <data name="FourthSecromiconFragment" xml:space="preserve">
+    <value>Mảnh Secromicon Thứ Tư</value>
+  </data>
+  <data name="FifthSecromiconFragment" xml:space="preserve">
+    <value>Mảnh Secromicon Thứ Năm</value>
+  </data>
+  <data name="SixthSecromiconFragment" xml:space="preserve">
+    <value>Mảnh Secromicon Thứ Sáu</value>
+  </data>
+  <data name="CompleteSecromicon" xml:space="preserve">
+    <value>Secromicon Hoàn Chỉnh</value>
+  </data>
+  <data name="ScrollOfPoison" xml:space="preserve">
+    <value>Sách Độc</value>
+  </data>
+  <data name="ScrollOfMeteorite" xml:space="preserve">
+    <value>Sách Thiên Thạch</value>
+  </data>
+  <data name="ScrollOfLighting" xml:space="preserve">
+    <value>Sách Sấm Sét</value>
+  </data>
+  <data name="ScrollOfFireBall" xml:space="preserve">
+    <value>Sách Quả Cầu Lửa</value>
+  </data>
+  <data name="ScrollOfFlame" xml:space="preserve">
+    <value>Sách Ngọn Lửa</value>
+  </data>
+  <data name="ScrollOfTeleport" xml:space="preserve">
+    <value>Sách Dịch Chuyển</value>
+  </data>
+  <data name="ScrollOfIce" xml:space="preserve">
+    <value>Sách Băng</value>
+  </data>
+  <data name="ScrollOfTwister" xml:space="preserve">
+    <value>Sách Vòi Rồng</value>
+  </data>
+  <data name="ScrollOfEvilSpirit" xml:space="preserve">
+    <value>Sách Ác Linh</value>
+  </data>
+  <data name="ScrollOfHellfire" xml:space="preserve">
+    <value>Sách Lửa Địa Ngục</value>
+  </data>
+  <data name="ScrollOfPowerWave" xml:space="preserve">
+    <value>Sách Sóng Năng Lượng</value>
+  </data>
+  <data name="ScrollOfAquaBeam" xml:space="preserve">
+    <value>Sách Tia Nước</value>
+  </data>
+  <data name="ScrollOfCometfall" xml:space="preserve">
+    <value>Sách Sao Chổi Rơi</value>
+  </data>
+  <data name="ScrollOfInferno" xml:space="preserve">
+    <value>Sách Hỏa Ngục</value>
+  </data>
+  <data name="ScrollOfTeleportAlly" xml:space="preserve">
+    <value>Sách Dịch Chuyển Đồng Đội</value>
+  </data>
+  <data name="ScrollOfSoulBarrier" xml:space="preserve">
+    <value>Sách Kết Giới Linh Hồn</value>
+  </data>
+  <data name="ScrollOfDecay" xml:space="preserve">
+    <value>Sách Mục Rữa</value>
+  </data>
+  <data name="ScrollOfIceStorm" xml:space="preserve">
+    <value>Sách Bão Băng</value>
+  </data>
+  <data name="ScrollOfNova" xml:space="preserve">
+    <value>Sách Nova</value>
+  </data>
+  <data name="ChainLightningParchment" xml:space="preserve">
+    <value>Da Thuộc Sét Dây Chuyền</value>
+  </data>
+  <data name="DrainLifeParchment" xml:space="preserve">
+    <value>Da Thuộc Hút Sinh Lực</value>
+  </data>
+  <data name="LightningShockParchment" xml:space="preserve">
+    <value>Da Thuộc Sốc Sét</value>
+  </data>
+  <data name="DamageReflectionParchment" xml:space="preserve">
+    <value>Da Thuộc Phản Sát Thương</value>
+  </data>
+  <data name="BerserkerParchment" xml:space="preserve">
+    <value>Da Thuộc Cuồng Chiến</value>
+  </data>
+  <data name="SleepParchment" xml:space="preserve">
+    <value>Da Thuộc Ru Ngủ</value>
+  </data>
+  <data name="WeaknessParchment" xml:space="preserve">
+    <value>Da Thuộc Suy Yếu</value>
+  </data>
+  <data name="InnovationParchment" xml:space="preserve">
+    <value>Da Thuộc Đổi Mới</value>
+  </data>
+  <data name="ScrollOfWizardryEnhance" xml:space="preserve">
+    <value>Sách Tăng Phép Thuật</value>
+  </data>
+  <data name="ScrollOfGiganticStorm" xml:space="preserve">
+    <value>Sách Bão Khổng Lồ</value>
+  </data>
+  <data name="ChainDriveParchment" xml:space="preserve">
+    <value>Da Thuộc Liên Hoàn Quyền</value>
+  </data>
+  <data name="DarkSideParchment" xml:space="preserve">
+    <value>Da Thuộc Mặt Tối</value>
+  </data>
+  <data name="DragonRoarParchment" xml:space="preserve">
+    <value>Da Thuộc Rồng Gầm</value>
+  </data>
+  <data name="DragonSlasherParchment" xml:space="preserve">
+    <value>Da Thuộc Trảm Rồng</value>
+  </data>
+  <data name="IgnoreDefenseParchment" xml:space="preserve">
+    <value>Da Thuộc Xuyên Phòng Thủ</value>
+  </data>
+  <data name="IncreaseHealthParchment" xml:space="preserve">
+    <value>Da Thuộc Tăng Máu</value>
+  </data>
+  <data name="IncreaseBlockParchment" xml:space="preserve">
+    <value>Da Thuộc Tăng Đỡ Đòn</value>
+  </data>
+  <data name="SmallCapeOfLord" xml:space="preserve">
+    <value>Áo Choàng Chúa Tể Nhỏ</value>
+  </data>
+  <data name="SmallWingOfCurse" xml:space="preserve">
+    <value>Cánh Nguyền Rủa Nhỏ</value>
+  </data>
+  <data name="SmallWingsOfElf" xml:space="preserve">
+    <value>Cánh Tiên Nhỏ</value>
+  </data>
+  <data name="SmallWingsOfHeaven" xml:space="preserve">
+    <value>Cánh Thiên Đường Nhỏ</value>
+  </data>
+  <data name="SmallWingsOfSatan" xml:space="preserve">
+    <value>Cánh Satan Nhỏ</value>
+  </data>
+  <data name="LittleWarriorsCloak" xml:space="preserve">
+    <value>Áo Choàng Chiến Sĩ Nhỏ</value>
+  </data>
+  <data name="MagicBackpack" xml:space="preserve">
+    <value>Ba Lô Ma Thuật</value>
+  </data>
+  <data name="VaultExpansionCertificate" xml:space="preserve">
+    <value>Giấy Mở Rộng Rương Đồ</value>
+  </data>
+  <data name="SummonerCharacterCard" xml:space="preserve">
+    <value>Thẻ Nhân Vật Triệu Hồi Sư</value>
+  </data>
+  <data name="RageFighterCharacterCard" xml:space="preserve">
+    <value>Thẻ Nhân Vật Thiết Binh</value>
+  </data>
+  <data name="SignOfDimensions" xml:space="preserve">
+    <value>Dấu Ấn Không Gian</value>
+  </data>
+  <data name="DoppelgangerFreeTicket" xml:space="preserve">
+    <value>Vé Miễn Phí Doppelganger</value>
+  </data>
+  <data name="ResetFruitStrength" xml:space="preserve">
+    <value>Trái Reset (Sức mạnh)</value>
+  </data>
+  <data name="ResetFruitAgility" xml:space="preserve">
+    <value>Trái Reset (Nhanh nhẹn)</value>
+  </data>
+  <data name="ResetFruitVitality" xml:space="preserve">
+    <value>Trái Reset (Thể lực)</value>
+  </data>
+  <data name="ResetFruitEnergy" xml:space="preserve">
+    <value>Trái Reset (Năng lượng)</value>
+  </data>
+  <data name="ResetFruitCommand" xml:space="preserve">
+    <value>Trái Reset (Chỉ huy)</value>
+  </data>
+  <data name="DevilSquareFreeTicket" xml:space="preserve">
+    <value>Vé Quảng Trường Quỷ</value>
+  </data>
+  <data name="BloodCastleFreeTicket" xml:space="preserve">
+    <value>Vé Huyết Lâu</value>
+  </data>
+  <data name="IllusionTempleFreeTicket" xml:space="preserve">
+    <value>Vé Đền Ảo Ảnh</value>
+  </data>
+  <data name="ChaosCastleFreeTicket" xml:space="preserve">
+    <value>Vé Vào Tự Do Hỗn Nguyên Lâu</value>
+  </data>
+  <data name="MirrorOfDimensions" xml:space="preserve">
+    <value>Gương Không Gian</value>
+  </data>
+  <data name="ShiningJewelleryCase" xml:space="preserve">
+    <value>Hộp Trang Sức Lấp Lánh</value>
+  </data>
+  <data name="ElegantJewelleryCase" xml:space="preserve">
+    <value>Hộp Trang Sức Thanh Lịch</value>
+  </data>
+  <data name="SteelJewelleryCase" xml:space="preserve">
+    <value>Hộp Trang Sức Thép</value>
+  </data>
+  <data name="OldJewelleryCase" xml:space="preserve">
+    <value>Hộp Trang Sức Cũ</value>
+  </data>
+  <data name="CursedCastleWater" xml:space="preserve">
+    <value>Nước Lâu Đài Bị Nguyền</value>
+  </data>
+  <data name="SilverKey" xml:space="preserve">
+    <value>Chìa Khóa Bạc</value>
+  </data>
+  <data name="GoldKey" xml:space="preserve">
+    <value>Chìa Khóa Vàng</value>
+  </data>
+  <data name="SealedGoldenBox" xml:space="preserve">
+    <value>Hộp Vàng Niêm Phong</value>
+  </data>
+  <data name="SealedSilverBox" xml:space="preserve">
+    <value>Hộp Bạc Niêm Phong</value>
+  </data>
+  <data name="GoldenBox" xml:space="preserve">
+    <value>Hộp Vàng</value>
+  </data>
+  <data name="SilverBox" xml:space="preserve">
+    <value>Hộp Bạc</value>
+  </data>
+  <data name="KalimaTicket" xml:space="preserve">
+    <value>Vé Kalima</value>
+  </data>
+  <data name="LethalWizardsRing" xml:space="preserve">
+    <value>Nhẫn Phù Thủy Chết Chóc</value>
+  </data>
+  <data name="SapphireRing" xml:space="preserve">
+    <value>Nhẫn Lam Ngọc</value>
+  </data>
+  <data name="RubyRing" xml:space="preserve">
+    <value>Nhẫn Hồng Ngọc</value>
+  </data>
+  <data name="TopazRing" xml:space="preserve">
+    <value>Nhẫn Hoàng Ngọc</value>
+  </data>
+  <data name="AmethystRing" xml:space="preserve">
+    <value>Nhẫn Thạch Anh Tím</value>
+  </data>
+  <data name="RubyNecklace" xml:space="preserve">
+    <value>Dây Chuyền Hồng Ngọc</value>
+  </data>
+  <data name="EmeraldNecklace" xml:space="preserve">
+    <value>Dây Chuyền Lục Bảo</value>
+  </data>
+  <data name="SapphireNecklace" xml:space="preserve">
+    <value>Dây Chuyền Lam Ngọc</value>
+  </data>
+  <data name="EliteHealingPotion" xml:space="preserve">
+    <value>Thuốc Hồi Máu Thượng Hạng</value>
+  </data>
+  <data name="EliteManaPotion" xml:space="preserve">
+    <value>Thuốc Mana Thượng Hạng</value>
+  </data>
+  <data name="MediumEliteHealingPotion" xml:space="preserve">
+    <value>Thuốc Hồi Máu Thượng Hạng Vừa</value>
+  </data>
+  <data name="EliteShieldPotion" xml:space="preserve">
+    <value>Thuốc SD Thượng Hạng</value>
+  </data>
+  <data name="SphinxHelm" xml:space="preserve">
+    <value>Mũ Nhân Sư</value>
+  </data>
+  <data name="ViolentWindHelm" xml:space="preserve">
+    <value>Mũ Gió Dữ</value>
+  </data>
+  <data name="ViolentWindArmor" xml:space="preserve">
+    <value>Giáp Gió Dữ</value>
+  </data>
+  <data name="ViolentWindPants" xml:space="preserve">
+    <value>Quần Gió Dữ</value>
+  </data>
+  <data name="ViolentWindGloves" xml:space="preserve">
+    <value>Găng Gió Dữ</value>
+  </data>
+  <data name="ViolentWindBoots" xml:space="preserve">
+    <value>Giày Gió Dữ</value>
+  </data>
+  <data name="AtlansArmor" xml:space="preserve">
+    <value>Giáp Atlans</value>
+  </data>
+  <data name="AtlansPants" xml:space="preserve">
+    <value>Quần Atlans</value>
+  </data>
+  <data name="AtlansGloves" xml:space="preserve">
+    <value>Găng Atlans</value>
+  </data>
+  <data name="AtlansBoots" xml:space="preserve">
+    <value>Giày Atlans</value>
+  </data>
+  <data name="StormJahadHelm" xml:space="preserve">
+    <value>Mũ Bão Jahad</value>
+  </data>
+  <data name="StormJahadArmor" xml:space="preserve">
+    <value>Giáp Bão Jahad</value>
+  </data>
+  <data name="StormJahadPants" xml:space="preserve">
+    <value>Quần Bão Jahad</value>
+  </data>
+  <data name="StormJahadBoots" xml:space="preserve">
+    <value>Giày Bão Jahad</value>
+  </data>
+  <data name="FirstLuckyArmorTicket" xml:space="preserve">
+    <value>Vé Giáp May Mắn 1</value>
+  </data>
+  <data name="FirstLuckyPantsTicket" xml:space="preserve">
+    <value>Vé Quần May Mắn 1</value>
+  </data>
+  <data name="FirstLuckyHelmTicket" xml:space="preserve">
+    <value>Vé Mũ May Mắn 1</value>
+  </data>
+  <data name="FirstLuckyGlovesTicket" xml:space="preserve">
+    <value>Vé Găng May Mắn 1</value>
+  </data>
+  <data name="FirstLuckyBootsTicket" xml:space="preserve">
+    <value>Vé Giày May Mắn 1</value>
+  </data>
+  <data name="SecondLuckyArmorTicket" xml:space="preserve">
+    <value>Vé Giáp May Mắn 2</value>
+  </data>
+  <data name="SecondLuckyPantsTicket" xml:space="preserve">
+    <value>Vé Quần May Mắn 2</value>
+  </data>
+  <data name="SecondLuckyHelmTicket" xml:space="preserve">
+    <value>Vé Mũ May Mắn 2</value>
+  </data>
+  <data name="SecondLuckyGlovesTicket" xml:space="preserve">
+    <value>Vé Găng May Mắn 2</value>
+  </data>
+  <data name="SecondLuckyBootsTicket" xml:space="preserve">
+    <value>Vé Giày May Mắn 2</value>
+  </data>
+  <data name="JewelOfExtension" xml:space="preserve">
+    <value>Ngọc Mở Rộng</value>
+  </data>
+  <data name="JewelOfElevation" xml:space="preserve">
+    <value>Ngọc Thăng Cấp</value>
+  </data>
+  <data name="SealOfAscension" xml:space="preserve">
+    <value>Ấn Thăng Thiên</value>
+  </data>
+  <data name="SealOfWealth" xml:space="preserve">
+    <value>Ấn Phú Quý</value>
+  </data>
+  <data name="SealOfSustenance" xml:space="preserve">
+    <value>Ấn Duy Trì</value>
+  </data>
+  <data name="SealOfHealing" xml:space="preserve">
+    <value>Ấn Chữa Lành</value>
+  </data>
+  <data name="SealOfDivinity" xml:space="preserve">
+    <value>Ấn Thần Thánh</value>
+  </data>
+  <data name="MasterSealOfAscension" xml:space="preserve">
+    <value>Ấn Thăng Thiên Bậc Thầy</value>
+  </data>
+  <data name="MasterSealOfWealth" xml:space="preserve">
+    <value>Ấn Phú Quý Bậc Thầy</value>
+  </data>
+  <data name="MaxAgBoostAura" xml:space="preserve">
+    <value>Hào Quang Tăng AG Tối Đa</value>
+  </data>
+  <data name="MaxSdBoostAura" xml:space="preserve">
+    <value>Hào Quang Tăng SD Tối Đa</value>
+  </data>
+  <data name="ScrollOfQuickness" xml:space="preserve">
+    <value>Cuộn Giấy Nhanh Nhẹn</value>
+  </data>
+  <data name="ScrollOfDefense" xml:space="preserve">
+    <value>Cuộn Giấy Phòng Thủ</value>
+  </data>
+  <data name="ScrollOfWrath" xml:space="preserve">
+    <value>Cuộn Giấy Thịnh Nộ</value>
+  </data>
+  <data name="ScrollOfWizardry" xml:space="preserve">
+    <value>Cuộn Giấy Phép Thuật</value>
+  </data>
+  <data name="ScrollOfHealth" xml:space="preserve">
+    <value>Cuộn Giấy Sinh Lực</value>
+  </data>
+  <data name="ScrollOfMana" xml:space="preserve">
+    <value>Cuộn Giấy Mana</value>
+  </data>
+  <data name="ElixirOfStrength" xml:space="preserve">
+    <value>Thuốc Tiên Sức Mạnh</value>
+  </data>
+  <data name="ElixirOfAgility" xml:space="preserve">
+    <value>Thuốc Tiên Nhanh Nhẹn</value>
+  </data>
+  <data name="ElixirOfHealth" xml:space="preserve">
+    <value>Thuốc Tiên Sinh Lực</value>
+  </data>
+  <data name="ElixirOfEnergy" xml:space="preserve">
+    <value>Thuốc Tiên Năng Lượng</value>
+  </data>
+  <data name="ElixirOfControl" xml:space="preserve">
+    <value>Thuốc Tiên Chỉ Huy</value>
+  </data>
+  <data name="ScrollOfBattle" xml:space="preserve">
+    <value>Cuộn Giấy Chiến Đấu</value>
+  </data>
+  <data name="ScrollOfStrength" xml:space="preserve">
+    <value>Cuộn Giấy Sức Mạnh</value>
+  </data>
+  <data name="ScrollOfHealing" xml:space="preserve">
+    <value>Cuộn Giấy Chữa Lành</value>
+  </data>
+  <data name="TalismanOfLuck" xml:space="preserve">
+    <value>Bùa May Mắn</value>
+  </data>
+  <data name="TalismanOfChaosAssembly" xml:space="preserve">
+    <value>Bùa Ghép Hỗn Nguyên</value>
+  </data>
+  <data name="InvitationToSantaVillage" xml:space="preserve">
+    <value>Thư Mời Đến Làng Ông Già Noel</value>
+  </data>
+  <data name="TalismanOfGuardian" xml:space="preserve">
+    <value>Bùa Hộ Vệ</value>
+  </data>
+  <data name="TalismanOfItemProtection" xml:space="preserve">
+    <value>Bùa Bảo Vệ Vật Phẩm</value>
+  </data>
+  <data name="TalismanOfResurrection" xml:space="preserve">
+    <value>Bùa Hồi Sinh</value>
+  </data>
+  <data name="LuckyCoin" xml:space="preserve">
+    <value>Đồng Xu May Mắn</value>
+  </data>
+  <data name="GladiatorsHonor" xml:space="preserve">
+    <value>Danh Dự Đấu Sĩ</value>
+  </data>
+  <data name="HawkFigurine" xml:space="preserve">
+    <value>Tượng Chim Ưng</value>
+  </data>
+  <data name="GoatFigurine" xml:space="preserve">
+    <value>Tượng Dê</value>
+  </data>
+  <data name="OakCharm" xml:space="preserve">
+    <value>Bùa Gỗ Sồi</value>
+  </data>
+  <data name="MapleCharm" xml:space="preserve">
+    <value>Bùa Gỗ Phong</value>
+  </data>
+  <data name="GoldenOakCharm" xml:space="preserve">
+    <value>Bùa Gỗ Sồi Vàng</value>
+  </data>
+  <data name="GoldenMapleCharm" xml:space="preserve">
+    <value>Bùa Gỗ Phong Vàng</value>
+  </data>
+  <data name="TalismanOfMobility" xml:space="preserve">
+    <value>Bùa Di Chuyển</value>
+  </data>
+  <data name="WornHorseshoe" xml:space="preserve">
+    <value>Móng Ngựa Mòn</value>
+  </data>
+  <data name="CelestialDragonHelm" xml:space="preserve">
+    <value>Mũ Celestial Dragon</value>
+  </data>
+  <data name="CelestialDragonArmor" xml:space="preserve">
+    <value>Giáp Celestial Dragon</value>
+  </data>
+  <data name="CelestialDragonPants" xml:space="preserve">
+    <value>Quần Celestial Dragon</value>
+  </data>
+  <data name="CelestialDragonGloves" xml:space="preserve">
+    <value>Găng Celestial Dragon</value>
+  </data>
+  <data name="CelestialDragonBoots" xml:space="preserve">
+    <value>Giày Celestial Dragon</value>
+  </data>
+  <data name="WingOfCelestialDragon" xml:space="preserve">
+    <value>Cánh Celestial Dragon</value>
+  </data>
+  <data name="CelestialSpirit" xml:space="preserve">
+    <value>Celestial Spirit</value>
+  </data>
+</root>

@@ -1,0 +1,330 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Level2ndWingOptions" xml:space="preserve">
+    <value>Dòng cánh cấp 2</value>
+  </data>
+  <data name="Level3rdWingOptions" xml:space="preserve">
+    <value>Dòng cánh cấp 3</value>
+  </data>
+  <data name="AgnisAncientSet" xml:space="preserve">
+    <value>Agnis (Bộ Thần)</value>
+  </data>
+  <data name="AncientBonusOfTotalAgility" xml:space="preserve">
+    <value>Thưởng Thần theo tổng Nhanh nhẹn</value>
+  </data>
+  <data name="AncientBonusOfTotalEnergy" xml:space="preserve">
+    <value>Thưởng Thần theo tổng Năng lượng</value>
+  </data>
+  <data name="AncientBonusOfTotalStrength" xml:space="preserve">
+    <value>Thưởng Thần theo tổng Sức mạnh</value>
+  </data>
+  <data name="AncientBonusOfTotalVitality" xml:space="preserve">
+    <value>Thưởng Thần theo tổng Thể lực</value>
+  </data>
+  <data name="AnonymousAncientSet" xml:space="preserve">
+    <value>Vô Danh (Bộ Thần)</value>
+  </data>
+  <data name="AnubisAncientSet" xml:space="preserve">
+    <value>Anubis (Bộ Thần)</value>
+  </data>
+  <data name="ApolloAncientSet" xml:space="preserve">
+    <value>Apollo (Bộ Thần)</value>
+  </data>
+  <data name="ArgoAncientSet" xml:space="preserve">
+    <value>Argo (Bộ Thần)</value>
+  </data>
+  <data name="AruanAncientSet" xml:space="preserve">
+    <value>Aruan (Bộ Thần)</value>
+  </data>
+  <data name="BarnakeAncientSet" xml:space="preserve">
+    <value>Barnake (Bộ Thần)</value>
+  </data>
+  <data name="BaseDamageBonusPhysicalAndWizardryMinAndMaxOption" xml:space="preserve">
+    <value>Dòng tăng sát thương cơ bản (vật lý và phép, tối thiểu và tối đa)</value>
+  </data>
+  <data name="BaseDefenseOption" xml:space="preserve">
+    <value>Dòng phòng thủ cơ bản</value>
+  </data>
+  <data name="BerserkerAncientSet" xml:space="preserve">
+    <value>Cuồng Chiến (Bộ Thần)</value>
+  </data>
+  <data name="BroyAncientSet" xml:space="preserve">
+    <value>Broy (Bộ Thần)</value>
+  </data>
+  <data name="CapeOfEmperorOptions" xml:space="preserve">
+    <value>Dòng Áo Choàng Hoàng Đế</value>
+  </data>
+  <data name="CapeOfFighterOptions" xml:space="preserve">
+    <value>Dòng Áo Choàng Võ Sĩ</value>
+  </data>
+  <data name="CapeOfLordOptions" xml:space="preserve">
+    <value>Dòng Áo Choàng Chúa Tể</value>
+  </data>
+  <data name="CapeOfOverruleOptions" xml:space="preserve">
+    <value>Dòng Áo Choàng Thống Trị</value>
+  </data>
+  <data name="CetoAncientSet" xml:space="preserve">
+    <value>Ceto (Bộ Thần)</value>
+  </data>
+  <data name="ChronoAncientSet" xml:space="preserve">
+    <value>Chrono (Bộ Thần)</value>
+  </data>
+  <data name="CloudAncientSet" xml:space="preserve">
+    <value>Mây Trời (Bộ Thần)</value>
+  </data>
+  <data name="CompleteSetBonusLevel10" xml:space="preserve">
+    <value>Thưởng đủ bộ (cấp 10)</value>
+  </data>
+  <data name="CompleteSetBonusLevel11" xml:space="preserve">
+    <value>Thưởng đủ bộ (cấp 11)</value>
+  </data>
+  <data name="CompleteSetBonusLevel12" xml:space="preserve">
+    <value>Thưởng đủ bộ (cấp 12)</value>
+  </data>
+  <data name="CompleteSetBonusLevel13" xml:space="preserve">
+    <value>Thưởng đủ bộ (cấp 13)</value>
+  </data>
+  <data name="CompleteSetBonusLevel14" xml:space="preserve">
+    <value>Thưởng đủ bộ (cấp 14)</value>
+  </data>
+  <data name="CompleteSetBonusLevel15" xml:space="preserve">
+    <value>Thưởng đủ bộ (cấp 15)</value>
+  </data>
+  <data name="CompleteSetBonusAnyLevel" xml:space="preserve">
+    <value>Thưởng đủ bộ (mọi cấp)</value>
+  </data>
+  <data name="CurseBaseDamageMinAndMaxOption" xml:space="preserve">
+    <value>Dòng sát thương nguyền rủa cơ bản (tối thiểu và tối đa)</value>
+  </data>
+  <data name="DarkHorseOptions" xml:space="preserve">
+    <value>Dòng Chiến Mã</value>
+  </data>
+  <data name="DefenseRatePvMOption" xml:space="preserve">
+    <value>Dòng tỉ lệ phòng thủ (đánh quái)</value>
+  </data>
+  <data name="DinorantOptions" xml:space="preserve">
+    <value>Dòng Dinorant</value>
+  </data>
+  <data name="DrakeAncientSet" xml:space="preserve">
+    <value>Drake (Bộ Thần)</value>
+  </data>
+  <data name="EliteSkeletonTransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình Bộ Xương Tinh Nhuệ</value>
+  </data>
+  <data name="ElvianAncientSet" xml:space="preserve">
+    <value>Elvian (Bộ Thần)</value>
+  </data>
+  <data name="EnisAncientSet" xml:space="preserve">
+    <value>Enis (Bộ Thần)</value>
+  </data>
+  <data name="EpleteAncientSet" xml:space="preserve">
+    <value>Eplete (Bộ Thần)</value>
+  </data>
+  <data name="EvisAncientSet" xml:space="preserve">
+    <value>Evis (Bộ Thần)</value>
+  </data>
+  <data name="ExcellentDefenseOptions" xml:space="preserve">
+    <value>Dòng phòng thủ hoàn hảo</value>
+  </data>
+  <data name="ExcellentPhysicalAttackOptions" xml:space="preserve">
+    <value>Dòng tấn công vật lý hoàn hảo</value>
+  </data>
+  <data name="ExcellentWizardryAttackOptions" xml:space="preserve">
+    <value>Dòng tấn công phép hoàn hảo</value>
+  </data>
+  <data name="FaseAncientSet" xml:space="preserve">
+    <value>Fase (Bộ Thần)</value>
+  </data>
+  <data name="FenrirOptions" xml:space="preserve">
+    <value>Dòng Fenrir</value>
+  </data>
+  <data name="GaiaAncientSet" xml:space="preserve">
+    <value>Gaia (Bộ Thần)</value>
+  </data>
+  <data name="GaionAncientSet" xml:space="preserve">
+    <value>Gaion (Bộ Thần)</value>
+  </data>
+  <data name="GarudaAncientSet" xml:space="preserve">
+    <value>Garuda (Bộ Thần)</value>
+  </data>
+  <data name="GuardianOptionArmor" xml:space="preserve">
+    <value>Dòng Hộ Vệ (áo giáp)</value>
+  </data>
+  <data name="GuardianOptionBoots" xml:space="preserve">
+    <value>Dòng Hộ Vệ (giày)</value>
+  </data>
+  <data name="GuardianOptionGloves" xml:space="preserve">
+    <value>Dòng Hộ Vệ (găng tay)</value>
+  </data>
+  <data name="GuardianOptionHelm" xml:space="preserve">
+    <value>Dòng Hộ Vệ (mũ)</value>
+  </data>
+  <data name="GuardianOptionPants" xml:space="preserve">
+    <value>Dòng Hộ Vệ (quần)</value>
+  </data>
+  <data name="GuardianOptionWeapon" xml:space="preserve">
+    <value>Dòng Hộ Vệ (vũ khí)</value>
+  </data>
+  <data name="GywenAncientSet" xml:space="preserve">
+    <value>Gywen (Bộ Thần)</value>
+  </data>
+  <data name="HarmonyDefenseOptions" xml:space="preserve">
+    <value>Dòng Tạo Hóa phòng thủ</value>
+  </data>
+  <data name="HarmonyPhysicalAttackOptions" xml:space="preserve">
+    <value>Dòng Tạo Hóa tấn công vật lý</value>
+  </data>
+  <data name="HarmonyWizardryAttackOptions" xml:space="preserve">
+    <value>Dòng Tạo Hóa tấn công phép</value>
+  </data>
+  <data name="HealthRecoverForJewelery" xml:space="preserve">
+    <value>Hồi máu cho trang sức</value>
+  </data>
+  <data name="HerasAncientSet" xml:space="preserve">
+    <value>Heras (Bộ Thần)</value>
+  </data>
+  <data name="HyonAncientSet" xml:space="preserve">
+    <value>Hyon (Bộ Thần)</value>
+  </data>
+  <data name="HyperionAncientSet" xml:space="preserve">
+    <value>Hyperion (Bộ Thần)</value>
+  </data>
+  <data name="JeweleryOptionMaximumAbility" xml:space="preserve">
+    <value>Dòng trang sức: năng lực tối đa</value>
+  </data>
+  <data name="JeweleryOptionMaximumMana" xml:space="preserve">
+    <value>Dòng trang sức: mana tối đa</value>
+  </data>
+  <data name="KantataAncientSet" xml:space="preserve">
+    <value>Kantata (Bộ Thần)</value>
+  </data>
+  <data name="KarisAncientSet" xml:space="preserve">
+    <value>Karis (Bộ Thần)</value>
+  </data>
+  <data name="Luck" xml:space="preserve">
+    <value>May mắn</value>
+  </data>
+  <data name="MinetAncientSet" xml:space="preserve">
+    <value>Minet (Bộ Thần)</value>
+  </data>
+  <data name="MistAncientSet" xml:space="preserve">
+    <value>Sương Mù (Bộ Thần)</value>
+  </data>
+  <data name="MurenAncientSet" xml:space="preserve">
+    <value>Muren (Bộ Thần)</value>
+  </data>
+  <data name="OdinAncientSet" xml:space="preserve">
+    <value>Odin (Bộ Thần)</value>
+  </data>
+  <data name="PhysicalBaseDamageMinAndMaxOption" xml:space="preserve">
+    <value>Dòng sát thương vật lý cơ bản (tối thiểu và tối đa)</value>
+  </data>
+  <data name="RaveAncientSet" xml:space="preserve">
+    <value>Rave (Bộ Thần)</value>
+  </data>
+  <data name="SemedenAncientSet" xml:space="preserve">
+    <value>Semeden (Bộ Thần)</value>
+  </data>
+  <data name="SkeletonTransformationRing" xml:space="preserve">
+    <value>Nhẫn Biến Hình Bộ Xương</value>
+  </data>
+  <data name="SocketBonusOptionsArmors" xml:space="preserve">
+    <value>Dòng thưởng socket (giáp)</value>
+  </data>
+  <data name="SocketBonusOptionsPhysical" xml:space="preserve">
+    <value>Dòng thưởng socket (vật lý)</value>
+  </data>
+  <data name="SocketBonusOptionsWizardry" xml:space="preserve">
+    <value>Dòng thưởng socket (phép)</value>
+  </data>
+  <data name="SocketOptionsEarth" xml:space="preserve">
+    <value>Dòng socket (Đất)</value>
+  </data>
+  <data name="SocketOptionsFire" xml:space="preserve">
+    <value>Dòng socket (Lửa)</value>
+  </data>
+  <data name="SocketOptionsIce" xml:space="preserve">
+    <value>Dòng socket (Băng)</value>
+  </data>
+  <data name="SocketOptionsLightning" xml:space="preserve">
+    <value>Dòng socket (Sét)</value>
+  </data>
+  <data name="SocketOptionsWater" xml:space="preserve">
+    <value>Dòng socket (Nước)</value>
+  </data>
+  <data name="SocketOptionsWind" xml:space="preserve">
+    <value>Dòng socket (Gió)</value>
+  </data>
+  <data name="SylionAncientSet" xml:space="preserve">
+    <value>Sylion (Bộ Thần)</value>
+  </data>
+  <data name="ViciousAncientSet" xml:space="preserve">
+    <value>Hung Tợn (Bộ Thần)</value>
+  </data>
+  <data name="WarriorAncientSet" xml:space="preserve">
+    <value>Chiến Sĩ (Bộ Thần)</value>
+  </data>
+  <data name="WingOfDimensionOptions" xml:space="preserve">
+    <value>Dòng Cánh Không Gian</value>
+  </data>
+  <data name="WingOfEternalOptions" xml:space="preserve">
+    <value>Dòng Cánh Vĩnh Hằng</value>
+  </data>
+  <data name="WingOfIllusionOptions" xml:space="preserve">
+    <value>Dòng Cánh Ảo Ảnh</value>
+  </data>
+  <data name="WingOfRuinOptions" xml:space="preserve">
+    <value>Dòng Cánh Hủy Diệt</value>
+  </data>
+  <data name="WingOfStormOptions" xml:space="preserve">
+    <value>Dòng Cánh Bão Tố</value>
+  </data>
+  <data name="WingsOfCurseOptions" xml:space="preserve">
+    <value>Dòng Cánh Nguyền Rủa</value>
+  </data>
+  <data name="WingsOfDarknessOptions" xml:space="preserve">
+    <value>Dòng Cánh Bóng Tối</value>
+  </data>
+  <data name="WingsOfDespairOptions" xml:space="preserve">
+    <value>Dòng Cánh Tuyệt Vọng</value>
+  </data>
+  <data name="WingsOfDragonOptions" xml:space="preserve">
+    <value>Dòng Cánh Rồng</value>
+  </data>
+  <data name="WingsOfElfOptions" xml:space="preserve">
+    <value>Dòng Cánh Tiên</value>
+  </data>
+  <data name="WingsOfHeavenOptions" xml:space="preserve">
+    <value>Dòng Cánh Thiên Đường</value>
+  </data>
+  <data name="WingsOfSatanOptions" xml:space="preserve">
+    <value>Dòng Cánh Satan</value>
+  </data>
+  <data name="WingsOfSoulOptions" xml:space="preserve">
+    <value>Dòng Cánh Linh Hồn</value>
+  </data>
+  <data name="WingsOfSpiritsOptions" xml:space="preserve">
+    <value>Dòng Cánh Tinh Linh</value>
+  </data>
+  <data name="WizardryBaseDamageMinAndMaxOption" xml:space="preserve">
+    <value>Dòng sát thương phép cơ bản (tối thiểu và tối đa)</value>
+  </data>
+  <data name="VegaAncientSet" xml:space="preserve">
+    <value>Vega (Bộ Thần)</value>
+  </data>
+  <data name="ChamerAncientSet" xml:space="preserve">
+    <value>Chamer (Bộ Thần)</value>
+  </data>
+</root>

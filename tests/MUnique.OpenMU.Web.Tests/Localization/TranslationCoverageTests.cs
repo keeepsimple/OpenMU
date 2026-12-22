@@ -26,6 +26,7 @@ public class TranslationCoverageTests
     /// <param name="culture">The culture of the translations.</param>
     [TestCase("zh-CN")]
     [TestCase("de")]
+    [TestCase("vi")]
     public void ExistingResourcesMatchNeutralPlaceholders(string culture)
     {
         var sets = new (Type Anchor, string Resource)[]

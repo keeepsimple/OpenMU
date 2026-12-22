@@ -1,0 +1,144 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="ChaosWeapon" xml:space="preserve">
+    <value>Vũ khí Hỗn Nguyên</value>
+  </data>
+  <data name="DevilsSquareTicket" xml:space="preserve">
+    <value>Vé Quảng Trường Quỷ</value>
+  </data>
+  <data name="FirstWings" xml:space="preserve">
+    <value>Cánh cấp 1</value>
+  </data>
+  <data name="Plus11ItemCombination" xml:space="preserve">
+    <value>Ép đồ +11</value>
+  </data>
+  <data name="Plus10ItemCombination" xml:space="preserve">
+    <value>Ép đồ +10</value>
+  </data>
+  <data name="Dinorant" xml:space="preserve">
+    <value>Dinorant</value>
+  </data>
+  <data name="RestoreItemRemoveJOHOption" xml:space="preserve">
+    <value>Phục hồi vật phẩm (gỡ dòng Ngọc Tạo Hóa)</value>
+  </data>
+  <data name="RefineStone" xml:space="preserve">
+    <value>Đá Tinh Luyện</value>
+  </data>
+  <data name="CherryBlossomEventMix" xml:space="preserve">
+    <value>Ghép đồ sự kiện Hoa Anh Đào</value>
+  </data>
+  <data name="CompleteSecromicon" xml:space="preserve">
+    <value>Secromicon hoàn chỉnh</value>
+  </data>
+  <data name="GuardianOptionLevel380" xml:space="preserve">
+    <value>Dòng Hộ Vệ (cấp 380)</value>
+  </data>
+  <data name="ThirdWingsStage2" xml:space="preserve">
+    <value>Cánh cấp 3, giai đoạn 2</value>
+  </data>
+  <data name="ThirdWingsStage1" xml:space="preserve">
+    <value>Cánh cấp 3, giai đoạn 1</value>
+  </data>
+  <data name="SecondWings" xml:space="preserve">
+    <value>Cánh cấp 2</value>
+  </data>
+  <data name="CapeOfLordFighter" xml:space="preserve">
+    <value>Áo Choàng Chúa Tể/Võ Sĩ</value>
+  </data>
+  <data name="FenrirUpgradeStage4" xml:space="preserve">
+    <value>Nâng cấp Fenrir (giai đoạn 4)</value>
+  </data>
+  <data name="FenrirStage3" xml:space="preserve">
+    <value>Fenrir giai đoạn 3</value>
+  </data>
+  <data name="FenrirStage2" xml:space="preserve">
+    <value>Fenrir giai đoạn 2</value>
+  </data>
+  <data name="FenrirStage1" xml:space="preserve">
+    <value>Fenrir giai đoạn 1</value>
+  </data>
+  <data name="LargeShieldPotion" xml:space="preserve">
+    <value>Thuốc hồi khiên lớn</value>
+  </data>
+  <data name="MediumShieldPotion" xml:space="preserve">
+    <value>Thuốc hồi khiên vừa</value>
+  </data>
+  <data name="SmallShieldPotion" xml:space="preserve">
+    <value>Thuốc hồi khiên nhỏ</value>
+  </data>
+  <data name="LifeStone" xml:space="preserve">
+    <value>Đá Sinh Mệnh</value>
+  </data>
+  <data name="IllusionTempleTicket" xml:space="preserve">
+    <value>Vé Đền Ảo Ảnh</value>
+  </data>
+  <data name="BloodCastleTicket" xml:space="preserve">
+    <value>Vé Huyết Lâu</value>
+  </data>
+  <data name="Plus15ItemCombination" xml:space="preserve">
+    <value>Ép đồ +15</value>
+  </data>
+  <data name="Plus14ItemCombination" xml:space="preserve">
+    <value>Ép đồ +14</value>
+  </data>
+  <data name="Plus13ItemCombination" xml:space="preserve">
+    <value>Ép đồ +13</value>
+  </data>
+  <data name="Plus12ItemCombination" xml:space="preserve">
+    <value>Ép đồ +12</value>
+  </data>
+  <data name="PotionOfSoul" xml:space="preserve">
+    <value>Thuốc Linh Hồn</value>
+  </data>
+  <data name="PotionOfBless" xml:space="preserve">
+    <value>Thuốc Ban Phước</value>
+  </data>
+  <data name="Fruits" xml:space="preserve">
+    <value>Trái cây</value>
+  </data>
+  <data name="RemoveSeedSphere" xml:space="preserve">
+    <value>Gỡ Cầu Hạt Giống</value>
+  </data>
+  <data name="MountSeedSphere" xml:space="preserve">
+    <value>Gắn Cầu Hạt Giống</value>
+  </data>
+  <data name="SeedSphereCreation" xml:space="preserve">
+    <value>Tạo Cầu Hạt Giống</value>
+  </data>
+  <data name="SeedCreation" xml:space="preserve">
+    <value>Tạo Hạt Giống</value>
+  </data>
+  <data name="DarkRaven" xml:space="preserve">
+    <value>Quạ Đen</value>
+  </data>
+  <data name="DarkHorse" xml:space="preserve">
+    <value>Chiến Mã</value>
+  </data>
+  <data name="GemstoneRefinery" xml:space="preserve">
+    <value>Tinh luyện Đá Quý</value>
+  </data>
+  <data name="GoldenBoxCombination" xml:space="preserve">
+    <value>Ghép Hộp Vàng</value>
+  </data>
+  <data name="SilverBoxCombination" xml:space="preserve">
+    <value>Ghép Hộp Bạc</value>
+  </data>
+  <data name="LuckyItemExchange" xml:space="preserve">
+    <value>Đổi vật phẩm may mắn</value>
+  </data>
+  <data name="LordsMix" xml:space="preserve">
+    <value>Lord's Mix</value>
+  </data>
+</root>

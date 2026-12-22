@@ -1,0 +1,222 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="BoxOfLuckMoney" xml:space="preserve">
+    <value>Hộp May Mắn - Tiền</value>
+  </data>
+  <data name="RingOfWarrior80Money" xml:space="preserve">
+    <value>Nhẫn Chiến Sĩ 80 - Tiền</value>
+  </data>
+  <data name="RingOfWarrior80" xml:space="preserve">
+    <value>Nhẫn Chiến Sĩ 80</value>
+  </data>
+  <data name="RingOfWarrior40Money" xml:space="preserve">
+    <value>Nhẫn Chiến Sĩ 40 - Tiền</value>
+  </data>
+  <data name="RingOfWarrior40" xml:space="preserve">
+    <value>Nhẫn Chiến Sĩ 40</value>
+  </data>
+  <data name="HeartOfDarkLordMoney" xml:space="preserve">
+    <value>Trái Tim Chúa Tể - Tiền</value>
+  </data>
+  <data name="HeartOfDarkLord" xml:space="preserve">
+    <value>Trái Tim Chúa Tể</value>
+  </data>
+  <data name="BoxOfKundunPlus5Money" xml:space="preserve">
+    <value>Hộp Kundun+5 - Tiền</value>
+  </data>
+  <data name="BoxOfKundunPlus5" xml:space="preserve">
+    <value>Hộp Kundun+5</value>
+  </data>
+  <data name="BoxOfKundunPlus4Money" xml:space="preserve">
+    <value>Hộp Kundun+4 - Tiền</value>
+  </data>
+  <data name="BoxOfKundunPlus4" xml:space="preserve">
+    <value>Hộp Kundun+4</value>
+  </data>
+  <data name="BoxOfKundunPlus3Money" xml:space="preserve">
+    <value>Hộp Kundun+3 - Tiền</value>
+  </data>
+  <data name="BoxOfKundunPlus3" xml:space="preserve">
+    <value>Hộp Kundun+3</value>
+  </data>
+  <data name="BoxOfKundunPlus2Money" xml:space="preserve">
+    <value>Hộp Kundun+2 - Tiền</value>
+  </data>
+  <data name="BoxOfKundunPlus2" xml:space="preserve">
+    <value>Hộp Kundun+2</value>
+  </data>
+  <data name="BoxOfKundunPlus1Money" xml:space="preserve">
+    <value>Hộp Kundun+1 - Tiền</value>
+  </data>
+  <data name="BoxOfKundunPlus1" xml:space="preserve">
+    <value>Hộp Kundun+1</value>
+  </data>
+  <data name="BoxOfHeavenMoney" xml:space="preserve">
+    <value>Hộp Thiên Đường - Tiền</value>
+  </data>
+  <data name="BoxOfHeaven" xml:space="preserve">
+    <value>Hộp Thiên Đường</value>
+  </data>
+  <data name="GoldMedalMoney" xml:space="preserve">
+    <value>Huy Chương Vàng - Tiền</value>
+  </data>
+  <data name="GoldMedal" xml:space="preserve">
+    <value>Huy Chương Vàng</value>
+  </data>
+  <data name="SilverMedalMoney" xml:space="preserve">
+    <value>Huy Chương Bạc - Tiền</value>
+  </data>
+  <data name="SilverMedal" xml:space="preserve">
+    <value>Huy Chương Bạc</value>
+  </data>
+  <data name="HeartOfLoveItemsPlus7ToPlus9Money" xml:space="preserve">
+    <value>Trái Tim Tình Yêu (vật phẩm +7 đến +9) - Tiền</value>
+  </data>
+  <data name="HeartOfLoveItemsPlus7ToPlus9" xml:space="preserve">
+    <value>Trái Tim Tình Yêu (vật phẩm +7 đến +9)</value>
+  </data>
+  <data name="HeartOfLoveJewelsEtc" xml:space="preserve">
+    <value>Trái Tim Tình Yêu (ngọc, v.v.)</value>
+  </data>
+  <data name="FirecrackerItemsPlus7ToPlus9Money" xml:space="preserve">
+    <value>Pháo Hoa (vật phẩm +7 đến +9) - Tiền</value>
+  </data>
+  <data name="FirecrackerItemsPlus7ToPlus9" xml:space="preserve">
+    <value>Pháo Hoa (vật phẩm +7 đến +9)</value>
+  </data>
+  <data name="FirecrackerJewelsEtc" xml:space="preserve">
+    <value>Pháo Hoa (ngọc, v.v.)</value>
+  </data>
+  <data name="StarOfTheSacredBirth" xml:space="preserve">
+    <value>Ngôi Sao Thánh Đản</value>
+  </data>
+  <data name="FirecrackerDropEffect" xml:space="preserve">
+    <value>Pháo Hoa - hiệu ứng rơi</value>
+  </data>
+  <data name="ChristmasFirecrackerDropEffect" xml:space="preserve">
+    <value>Pháo Hoa Giáng Sinh - hiệu ứng rơi</value>
+  </data>
+  <data name="ChristmasStarDropEffect" xml:space="preserve">
+    <value>Ngôi Sao Giáng Sinh - hiệu ứng rơi</value>
+  </data>
+  <data name="BlueRibbonBoxMoney" xml:space="preserve">
+    <value>Hộp Nơ Xanh - Tiền</value>
+  </data>
+  <data name="BlueRibbonBoxExcellentItems" xml:space="preserve">
+    <value>Hộp Nơ Xanh - Vật phẩm hoàn hảo</value>
+  </data>
+  <data name="BlueRibbonBoxNormalItems" xml:space="preserve">
+    <value>Hộp Nơ Xanh - Vật phẩm thường</value>
+  </data>
+  <data name="GreenRibbonBoxMoney" xml:space="preserve">
+    <value>Hộp Nơ Lục - Tiền</value>
+  </data>
+  <data name="GreenRibbonBoxExcellentItems" xml:space="preserve">
+    <value>Hộp Nơ Lục - Vật phẩm hoàn hảo</value>
+  </data>
+  <data name="GreenRibbonBoxNormalItems" xml:space="preserve">
+    <value>Hộp Nơ Lục - Vật phẩm thường</value>
+  </data>
+  <data name="RedRibbonBoxMoney" xml:space="preserve">
+    <value>Hộp Nơ Đỏ - Tiền</value>
+  </data>
+  <data name="DeepBlueCandyBoxMoney" xml:space="preserve">
+    <value>Hộp Kẹo Xanh Thẫm - Tiền</value>
+  </data>
+  <data name="BlueChocolateBoxExcellentItems" xml:space="preserve">
+    <value>Hộp Sô-cô-la Xanh - Vật phẩm hoàn hảo</value>
+  </data>
+  <data name="BlueChocolateBoxMoney" xml:space="preserve">
+    <value>Hộp Sô-cô-la Xanh - Tiền</value>
+  </data>
+  <data name="VermilionCandyBoxMoney" xml:space="preserve">
+    <value>Hộp Kẹo Đỏ Son - Tiền</value>
+  </data>
+  <data name="VermilionCandyBoxExcellentItems" xml:space="preserve">
+    <value>Hộp Kẹo Đỏ Son - Vật phẩm hoàn hảo</value>
+  </data>
+  <data name="VermilionCandyBoxNormalItems" xml:space="preserve">
+    <value>Hộp Kẹo Đỏ Son - Vật phẩm thường</value>
+  </data>
+  <data name="RedChocolateBoxMoney" xml:space="preserve">
+    <value>Hộp Sô-cô-la Đỏ - Tiền</value>
+  </data>
+  <data name="RedChocolateBoxExcellentItems" xml:space="preserve">
+    <value>Hộp Sô-cô-la Đỏ - Vật phẩm hoàn hảo</value>
+  </data>
+  <data name="RedChocolateBoxNormalItems" xml:space="preserve">
+    <value>Hộp Sô-cô-la Đỏ - Vật phẩm thường</value>
+  </data>
+  <data name="LightPurpleCandyBoxMoney" xml:space="preserve">
+    <value>Hộp Kẹo Tím Nhạt - Tiền</value>
+  </data>
+  <data name="LightPurpleCandyBoxExcellentItems" xml:space="preserve">
+    <value>Hộp Kẹo Tím Nhạt - Vật phẩm hoàn hảo</value>
+  </data>
+  <data name="LightPurpleCandyBoxNormalItems" xml:space="preserve">
+    <value>Hộp Kẹo Tím Nhạt - Vật phẩm thường</value>
+  </data>
+  <data name="PinkChocolateBoxMoney" xml:space="preserve">
+    <value>Hộp Sô-cô-la Hồng - Tiền</value>
+  </data>
+  <data name="PinkChocolateBoxExcellentItems" xml:space="preserve">
+    <value>Hộp Sô-cô-la Hồng - Vật phẩm hoàn hảo</value>
+  </data>
+  <data name="PinkChocolateBoxNormalItems" xml:space="preserve">
+    <value>Hộp Sô-cô-la Hồng - Vật phẩm thường</value>
+  </data>
+  <data name="ShiningJewelleryCaseJewels" xml:space="preserve">
+    <value>Hộp Trang Sức Lấp Lánh - Ngọc</value>
+  </data>
+  <data name="ShiningJewelleryCaseMoney" xml:space="preserve">
+    <value>Hộp Trang Sức Lấp Lánh - Tiền</value>
+  </data>
+  <data name="ElegantJewelleryCaseJewels" xml:space="preserve">
+    <value>Hộp Trang Sức Thanh Lịch - Ngọc</value>
+  </data>
+  <data name="ElegantJewelleryCaseMoney" xml:space="preserve">
+    <value>Hộp Trang Sức Thanh Lịch - Tiền</value>
+  </data>
+  <data name="SteelJewelleryCaseJewels" xml:space="preserve">
+    <value>Hộp Trang Sức Thép - Ngọc</value>
+  </data>
+  <data name="SteelJewelleryCaseMoney" xml:space="preserve">
+    <value>Hộp Trang Sức Thép - Tiền</value>
+  </data>
+  <data name="OldJewelleryCaseJewels" xml:space="preserve">
+    <value>Hộp Trang Sức Cũ - Ngọc</value>
+  </data>
+  <data name="OldJewelleryCaseMoney" xml:space="preserve">
+    <value>Hộp Trang Sức Cũ - Tiền</value>
+  </data>
+  <data name="GoldenBoxExcellentItems" xml:space="preserve">
+    <value>Hộp Vàng - Vật phẩm hoàn hảo</value>
+  </data>
+  <data name="GoldenBoxJewels" xml:space="preserve">
+    <value>Hộp Vàng - Ngọc</value>
+  </data>
+  <data name="GoldenBoxMoney" xml:space="preserve">
+    <value>Hộp Vàng - Tiền</value>
+  </data>
+  <data name="SilverBoxExcellentItems" xml:space="preserve">
+    <value>Hộp Bạc - Vật phẩm hoàn hảo</value>
+  </data>
+  <data name="SilverBoxJewels" xml:space="preserve">
+    <value>Hộp Bạc - Ngọc</value>
+  </data>
+  <data name="SilverBoxMoney" xml:space="preserve">
+    <value>Hộp Bạc - Tiền</value>
+  </data>
+</root>

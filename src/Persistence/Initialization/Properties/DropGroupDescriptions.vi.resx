@@ -1,0 +1,234 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="TheJewelsDropItemGroup01PercentDropChance" xml:space="preserve">
+    <value>Nhóm rơi ngọc (tỉ lệ rơi 0.1 %)</value>
+  </data>
+  <data name="TheCommonDropItemGroupForRandomItems30PercentDropChance" xml:space="preserve">
+    <value>Nhóm rơi đồ ngẫu nhiên thông thường (tỉ lệ rơi 30 %)</value>
+  </data>
+  <data name="TheCommonMoneyDropItemGroup50PercentDropChance" xml:space="preserve">
+    <value>Nhóm rơi tiền thông thường (tỉ lệ rơi 50 %)</value>
+  </data>
+  <data name="TheCommonDropItemGroupForRandomExcellentItems001PercentDropChance" xml:space="preserve">
+    <value>Nhóm rơi đồ hoàn hảo ngẫu nhiên thông thường (tỉ lệ rơi 0.01 %)</value>
+  </data>
+  <data name="ItemsFromRedDragon" xml:space="preserve">
+    <value>Vật phẩm từ Rồng Đỏ</value>
+  </data>
+  <data name="BoxOfKundunPlus2" xml:space="preserve">
+    <value>Hộp Kundun +2</value>
+  </data>
+  <data name="BoxOfLuck" xml:space="preserve">
+    <value>Hộp May Mắn</value>
+  </data>
+  <data name="TheDropItemGroupForSymbolOfKundunLevel7" xml:space="preserve">
+    <value>Nhóm rơi đồ của Biểu Tượng Kundun (cấp 7)</value>
+  </data>
+  <data name="TheDropItemGroupForSymbolOfKundunLevel6" xml:space="preserve">
+    <value>Nhóm rơi đồ của Biểu Tượng Kundun (cấp 6)</value>
+  </data>
+  <data name="TheDropItemGroupForSymbolOfKundunLevel5" xml:space="preserve">
+    <value>Nhóm rơi đồ của Biểu Tượng Kundun (cấp 5)</value>
+  </data>
+  <data name="TheDropItemGroupForSymbolOfKundunLevel4" xml:space="preserve">
+    <value>Nhóm rơi đồ của Biểu Tượng Kundun (cấp 4)</value>
+  </data>
+  <data name="TheDropItemGroupForSymbolOfKundunLevel3" xml:space="preserve">
+    <value>Nhóm rơi đồ của Biểu Tượng Kundun (cấp 3)</value>
+  </data>
+  <data name="TheDropItemGroupForSymbolOfKundunLevel2" xml:space="preserve">
+    <value>Nhóm rơi đồ của Biểu Tượng Kundun (cấp 2)</value>
+  </data>
+  <data name="TheDropItemGroupForSymbolOfKundunLevel1" xml:space="preserve">
+    <value>Nhóm rơi đồ của Biểu Tượng Kundun (cấp 1)</value>
+  </data>
+  <data name="DarkRavenSpirit" xml:space="preserve">
+    <value>Linh Hồn Quạ Đen</value>
+  </data>
+  <data name="DarkHorseSpirit" xml:space="preserve">
+    <value>Linh Hồn Chiến Mã</value>
+  </data>
+  <data name="SignOfDimensions" xml:space="preserve">
+    <value>Dấu Ấn Không Gian</value>
+  </data>
+  <data name="QuestItemBrokenSwordDarkStoneBladeKnight" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Kiếm Gãy;Đá Bóng Tối' (Kiếm Sư)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorBloodySummoner" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Cuộn Giấy Hoàng Đế;Nhẫn Danh Dự' (Huyết Triệu Hồi Sư)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorMuseElf" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Cuộn Giấy Hoàng Đế;Nhẫn Danh Dự' (Tiên Nữ Nàng Thơ)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorSoulMaster" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Cuộn Giấy Hoàng Đế;Nhẫn Danh Dự' (Pháp Sư Linh Hồn)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorBladeKnight" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Cuộn Giấy Hoàng Đế;Nhẫn Danh Dự' (Kiếm Sư)</value>
+  </data>
+  <data name="CrestOfMonarch" xml:space="preserve">
+    <value>Huy Hiệu Quốc Vương</value>
+  </data>
+  <data name="LochsFeather" xml:space="preserve">
+    <value>Lông Vũ Loch</value>
+  </data>
+  <data name="QuestItemFeatherOfDarkPhoenix" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Lông Vũ Phượng Hoàng Đen' ()</value>
+  </data>
+  <data name="QuestItemHornOfHellMaine" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Sừng Hell Maine' ()</value>
+  </data>
+  <data name="QuestItemFlameOfDeathBeamKnight" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Ngọn Lửa Death Beam Knight' ()</value>
+  </data>
+  <data name="QuestItemEyeOfAbyssalSummoner" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Mắt Vực Thẳm' (Triệu Hồi Sư)</value>
+  </data>
+  <data name="QuestItemSoulShardOfWizardDarkWizard" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Mảnh Linh Hồn Pháp Sư' (Pháp Sư)</value>
+  </data>
+  <data name="QuestItemTearOfElfFairyElf" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Nước Mắt Tiên Nữ' (Tiên Nữ)</value>
+  </data>
+  <data name="QuestItemBrokenSwordDarkStoneDarkKnight" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Kiếm Gãy;Đá Bóng Tối' (Chiến Binh)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorSummoner" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Cuộn Giấy Hoàng Đế;Nhẫn Danh Dự' (Triệu Hồi Sư)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorDarkWizard" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Cuộn Giấy Hoàng Đế;Nhẫn Danh Dự' (Pháp Sư)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorFairyElf" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Cuộn Giấy Hoàng Đế;Nhẫn Danh Dự' (Tiên Nữ)</value>
+  </data>
+  <data name="QuestItemScrollOfEmperorRingOfHonorDarkKnight" xml:space="preserve">
+    <value>Vật phẩm nhiệm vụ 'Cuộn Giấy Hoàng Đế;Nhẫn Danh Dự' (Chiến Binh)</value>
+  </data>
+  <data name="JewelOfGuardian" xml:space="preserve">
+    <value>Ngọc Hộ Vệ</value>
+  </data>
+  <data name="RewardedAncientItemsForChaosCastle7" xml:space="preserve">
+    <value>Vật phẩm Thần thưởng cho Hỗn Nguyên Lâu 7</value>
+  </data>
+  <data name="RewardedJewelsForChaosCastle7" xml:space="preserve">
+    <value>Ngọc thưởng cho Hỗn Nguyên Lâu 7</value>
+  </data>
+  <data name="RewardedAncientItemsForChaosCastle6" xml:space="preserve">
+    <value>Vật phẩm Thần thưởng cho Hỗn Nguyên Lâu 6</value>
+  </data>
+  <data name="RewardedJewelsForChaosCastle6" xml:space="preserve">
+    <value>Ngọc thưởng cho Hỗn Nguyên Lâu 6</value>
+  </data>
+  <data name="RewardedAncientItemsForChaosCastle5" xml:space="preserve">
+    <value>Vật phẩm Thần thưởng cho Hỗn Nguyên Lâu 5</value>
+  </data>
+  <data name="RewardedJewelsForChaosCastle5" xml:space="preserve">
+    <value>Ngọc thưởng cho Hỗn Nguyên Lâu 5</value>
+  </data>
+  <data name="RewardedAncientItemsForChaosCastle4" xml:space="preserve">
+    <value>Vật phẩm Thần thưởng cho Hỗn Nguyên Lâu 4</value>
+  </data>
+  <data name="RewardedJewelsForChaosCastle4" xml:space="preserve">
+    <value>Ngọc thưởng cho Hỗn Nguyên Lâu 4</value>
+  </data>
+  <data name="RewardedAncientItemsForChaosCastle3" xml:space="preserve">
+    <value>Vật phẩm Thần thưởng cho Hỗn Nguyên Lâu 3</value>
+  </data>
+  <data name="RewardedJewelsForChaosCastle3" xml:space="preserve">
+    <value>Ngọc thưởng cho Hỗn Nguyên Lâu 3</value>
+  </data>
+  <data name="RewardedAncientItemsForChaosCastle2" xml:space="preserve">
+    <value>Vật phẩm Thần thưởng cho Hỗn Nguyên Lâu 2</value>
+  </data>
+  <data name="RewardedJewelsForChaosCastle2" xml:space="preserve">
+    <value>Ngọc thưởng cho Hỗn Nguyên Lâu 2</value>
+  </data>
+  <data name="RewardedJewelsForChaosCastle1" xml:space="preserve">
+    <value>Ngọc thưởng cho Hỗn Nguyên Lâu 1</value>
+  </data>
+  <data name="TheDropItemGroupForRena" xml:space="preserve">
+    <value>Nhóm rơi đồ của Rena</value>
+  </data>
+  <data name="ArchangelWeaponBloodCastle" xml:space="preserve">
+    <value>Vũ khí Tổng Lãnh Thiên Thần (Huyết Lâu)</value>
+  </data>
+  <data name="RewardedItemsForBloodCastle8" xml:space="preserve">
+    <value>Vật phẩm thưởng cho Huyết Lâu 8</value>
+  </data>
+  <data name="RewardedItemsForBloodCastle7" xml:space="preserve">
+    <value>Vật phẩm thưởng cho Huyết Lâu 7</value>
+  </data>
+  <data name="RewardedItemsForBloodCastle6" xml:space="preserve">
+    <value>Vật phẩm thưởng cho Huyết Lâu 6</value>
+  </data>
+  <data name="RewardedItemsForBloodCastle5" xml:space="preserve">
+    <value>Vật phẩm thưởng cho Huyết Lâu 5</value>
+  </data>
+  <data name="RewardedItemsForBloodCastle4" xml:space="preserve">
+    <value>Vật phẩm thưởng cho Huyết Lâu 4</value>
+  </data>
+  <data name="RewardedItemsForBloodCastle3" xml:space="preserve">
+    <value>Vật phẩm thưởng cho Huyết Lâu 3</value>
+  </data>
+  <data name="RewardedItemsForBloodCastle2" xml:space="preserve">
+    <value>Vật phẩm thưởng cho Huyết Lâu 2</value>
+  </data>
+  <data name="RewardedItemsForBloodCastle1" xml:space="preserve">
+    <value>Vật phẩm thưởng cho Huyết Lâu 1</value>
+  </data>
+  <data name="WizardsRingFromDestructiveOgreArcher" xml:space="preserve">
+    <value>Nhẫn Phù Thủy từ Cung Thủ Yêu Tinh Hủy Diệt</value>
+  </data>
+  <data name="WizardsRingFromDestructiveOgreSoldier" xml:space="preserve">
+    <value>Nhẫn Phù Thủy từ Lính Yêu Tinh Hủy Diệt</value>
+  </data>
+  <data name="JewelOfBlessFromWhiteWizard" xml:space="preserve">
+    <value>Ngọc Ước Nguyện từ Phù Thủy Trắng</value>
+  </data>
+  <data name="BoxOfKundunPlus5" xml:space="preserve">
+    <value>Hộp Kundun +5</value>
+  </data>
+  <data name="BoxOfKundunPlus4" xml:space="preserve">
+    <value>Hộp Kundun +4</value>
+  </data>
+  <data name="BoxOfKundunPlus3" xml:space="preserve">
+    <value>Hộp Kundun +3</value>
+  </data>
+  <data name="BoxOfKundunPlus1" xml:space="preserve">
+    <value>Hộp Kundun +1</value>
+  </data>
+  <data name="GoldenCompensationBoxCrestOfMonarch" xml:space="preserve">
+    <value>Hộp Đền Bù Vàng: Huy Hiệu Quốc Vương</value>
+  </data>
+  <data name="GoldenCompensationBoxLochsFeather" xml:space="preserve">
+    <value>Hộp Đền Bù Vàng: Lông Vũ Loch</value>
+  </data>
+  <data name="GoldenCompensationBoxJewel" xml:space="preserve">
+    <value>Hộp Đền Bù Vàng: Ngọc</value>
+  </data>
+  <data name="CompensationBoxCrestOfMonarch" xml:space="preserve">
+    <value>Hộp Đền Bù: Huy Hiệu Quốc Vương</value>
+  </data>
+  <data name="CompensationBoxLochsFeather" xml:space="preserve">
+    <value>Hộp Đền Bù: Lông Vũ Loch</value>
+  </data>
+  <data name="CompensationBoxJewel" xml:space="preserve">
+    <value>Hộp Đền Bù: Ngọc</value>
+  </data>
+  <data name="FlameOfCondor" xml:space="preserve">
+    <value>Ngọn Lửa Condor</value>
+  </data>
+</root>

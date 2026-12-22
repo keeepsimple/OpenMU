@@ -1,0 +1,156 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="AlcoholEffect" xml:space="preserve">
+    <value>Hiệu ứng say rượu</value>
+  </data>
+  <data name="HealEffect" xml:space="preserve">
+    <value>Hiệu ứng hồi máu</value>
+  </data>
+  <data name="GreaterDefenseBuffSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng phòng thủ</value>
+  </data>
+  <data name="GreaterDamageBuffSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng sát thương</value>
+  </data>
+  <data name="ShieldDefenseSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng phòng thủ bằng khiên</value>
+  </data>
+  <data name="Iced" xml:space="preserve">
+    <value>Đóng băng</value>
+  </data>
+  <data name="Poisoned" xml:space="preserve">
+    <value>Trúng độc</value>
+  </data>
+  <data name="Cold" xml:space="preserve">
+    <value>Lạnh cóng</value>
+  </data>
+  <data name="InfinityArrowSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng Mũi Tên Vô Tận</value>
+  </data>
+  <data name="ElfSoldierBuff" xml:space="preserve">
+    <value>Hỗ trợ của Lính Tiên</value>
+  </data>
+  <data name="CastleSiegeAttack3" xml:space="preserve">
+    <value>Công thành - tấn công 3</value>
+  </data>
+  <data name="CastleSiegeAttack2" xml:space="preserve">
+    <value>Công thành - tấn công 2</value>
+  </data>
+  <data name="CastleSiegeAttack1" xml:space="preserve">
+    <value>Công thành - tấn công 1</value>
+  </data>
+  <data name="CastleSiegeDefense" xml:space="preserve">
+    <value>Công thành - phòng thủ</value>
+  </data>
+  <data name="IncreaseBlockMasterySkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng đỡ đòn (thông thạo)</value>
+  </data>
+  <data name="IncreaseBlockPowerUpSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng đỡ đòn (cường hóa)</value>
+  </data>
+  <data name="IncreaseHealthStrengthenerSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng máu (cường hóa)</value>
+  </data>
+  <data name="WizardryEnhanceMasterySkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng phép thuật (thông thạo)</value>
+  </data>
+  <data name="WizardryEnhanceStrengthenerSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng phép thuật (cường hóa)</value>
+  </data>
+  <data name="LifeSwellProficiencySkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng sinh lực (thành thạo)</value>
+  </data>
+  <data name="CriticalDamageIncreaseMasterySkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng sát thương chí mạng (thông thạo)</value>
+  </data>
+  <data name="StunEffect" xml:space="preserve">
+    <value>Hiệu ứng choáng</value>
+  </data>
+  <data name="RequiemEffect" xml:space="preserve">
+    <value>Hiệu ứng Requiem</value>
+  </data>
+  <data name="ExplosionEffect" xml:space="preserve">
+    <value>Hiệu ứng nổ</value>
+  </data>
+  <data name="DecreaseBlockEffectPhoenixShot" xml:space="preserve">
+    <value>Hiệu ứng giảm đỡ đòn (Phoenix Shot)</value>
+  </data>
+  <data name="DefenseReductionEffectBeastUppercut" xml:space="preserve">
+    <value>Hiệu ứng giảm phòng thủ (Beast Uppercut)</value>
+  </data>
+  <data name="ReflectionEffect" xml:space="preserve">
+    <value>Hiệu ứng phản đòn</value>
+  </data>
+  <data name="InnovationEffect" xml:space="preserve">
+    <value>Hiệu ứng Innovation</value>
+  </data>
+  <data name="WeaknessEffectSummoner" xml:space="preserve">
+    <value>Hiệu ứng suy yếu (Triệu Hồi Sư)</value>
+  </data>
+  <data name="SleepEffect" xml:space="preserve">
+    <value>Hiệu ứng ngủ</value>
+  </data>
+  <data name="WeaknessEffectKillingBlow" xml:space="preserve">
+    <value>Hiệu ứng suy yếu (Killing Blow)</value>
+  </data>
+  <data name="BerserkerBuffSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng Cuồng Nộ</value>
+  </data>
+  <data name="PotionOfBlessEffect" xml:space="preserve">
+    <value>Hiệu ứng Thuốc Ban Phước</value>
+  </data>
+  <data name="PotionOfSoulEffect" xml:space="preserve">
+    <value>Hiệu ứng Thuốc Linh Hồn</value>
+  </data>
+  <data name="WizEnhanceSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng phép thuật</value>
+  </data>
+  <data name="IncreaseBlockSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng đỡ đòn</value>
+  </data>
+  <data name="IncreaseHealthSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng máu</value>
+  </data>
+  <data name="IgnoreDefenseSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng xuyên phòng thủ</value>
+  </data>
+  <data name="Invisible" xml:space="preserve">
+    <value>Tàng hình</value>
+  </data>
+  <data name="DefenseReductionEffectFireSlash" xml:space="preserve">
+    <value>Hiệu ứng giảm phòng thủ (Fire Slash)</value>
+  </data>
+  <data name="ShieldRecoverEffect" xml:space="preserve">
+    <value>Hiệu ứng hồi khiên</value>
+  </data>
+  <data name="CriticalDamageIncreaseSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng sát thương chí mạng</value>
+  </data>
+  <data name="LifeSwellSkillEffect" xml:space="preserve">
+    <value>Hiệu ứng kỹ năng tăng sinh lực</value>
+  </data>
+  <data name="SoulBarrier" xml:space="preserve">
+    <value>Kết giới linh hồn</value>
+  </data>
+  <data name="Freeze" xml:space="preserve">
+    <value>Đóng băng toàn thân</value>
+  </data>
+  <data name="IllusionTempleOrderOfProtection" xml:space="preserve">
+    <value>Đền Ảo Ảnh - Lệnh bảo hộ</value>
+  </data>
+  <data name="IllusionTempleRestraint" xml:space="preserve">
+    <value>Đền Ảo Ảnh - Trói buộc</value>
+  </data>
+</root>

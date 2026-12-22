@@ -1,0 +1,42 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="ThisOptionIsAddedByTheChaosMachineWithAJewelOfGuardianOnLevel380Items" xml:space="preserve">
+    <value>Dòng này được Máy Hỗn Nguyên thêm vào vật phẩm cấp 380 bằng Ngọc Hộ Vệ.</value>
+  </data>
+  <data name="BlackFenrirMovementSpeed" xml:space="preserve">
+    <value>Dòng Fenrir Đen: tốc độ di chuyển</value>
+  </data>
+  <data name="BlackFenrirUnderwaterMovementSpeed" xml:space="preserve">
+    <value>Dòng Fenrir Đen: tốc độ di chuyển dưới nước</value>
+  </data>
+  <data name="BlueFenrirMovementSpeed" xml:space="preserve">
+    <value>Dòng Fenrir Xanh: tốc độ di chuyển</value>
+  </data>
+  <data name="BlueFenrirUnderwaterMovementSpeed" xml:space="preserve">
+    <value>Dòng Fenrir Xanh: tốc độ di chuyển dưới nước</value>
+  </data>
+  <data name="GoldFenrirMovementSpeed" xml:space="preserve">
+    <value>Dòng Fenrir Vàng: tốc độ di chuyển</value>
+  </data>
+  <data name="GoldFenrirUnderwaterMovementSpeed" xml:space="preserve">
+    <value>Dòng Fenrir Vàng: tốc độ di chuyển dưới nước</value>
+  </data>
+  <data name="SocketPackageDoubleDamageChance" xml:space="preserve">
+    <value>Dòng gói socket: tỉ lệ nhân đôi sát thương 3%</value>
+  </data>
+  <data name="SocketPackageIgnoreDefenseChance" xml:space="preserve">
+    <value>Dòng gói socket: tỉ lệ xuyên phòng thủ 1%</value>
+  </data>
+</root>

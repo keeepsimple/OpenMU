@@ -1,0 +1,511 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+		Microsoft ResX Schema
+
+		Version 1.3
+
+		The primary goals of this format is to allow a simple XML format 
+		that is mostly human readable. The generation and parsing of the 
+		various data types are done through the TypeConverter classes 
+		associated with the data types.
+
+		Example:
+
+		... ado.net/XML headers & schema ...
+		<resheader name="resmimetype">text/microsoft-resx</resheader>
+		<resheader name="version">1.3</resheader>
+		<resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+		<resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+
+		There are any number of "resheader" rows that contain simple 
+		name/value pairs.
+
+		Each data row contains a name, and value. The row also contains a 
+		type or mimetype. Type corresponds to a .NET class that support 
+		text/value conversion through the TypeConverter architecture. 
+		Classes that don't support this are serialized and stored with the 
+		mimetype set.
+
+		The mimetype is used for serialized objects, and tells the 
+		ResXResourceReader how to depersist the object. This is currently not 
+		extensible. For a given mimetype the value must be set accordingly:
+
+		Note - application/x-microsoft.net.object.binary.base64 is the format 
+		that the ResXResourceWriter will generate, however the reader can 
+		read any of the formats listed below.
+
+		mimetype: application/x-microsoft.net.object.binary.base64
+		value   : The object must be serialized with 
+			: System.Serialization.Formatters.Binary.BinaryFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.soap.base64
+		value   : The object must be serialized with 
+			: System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.bytearray.base64
+		value   : The object must be serialized into a byte array 
+			: using a System.ComponentModel.TypeConverter
+			: and then encoded with base64 encoding.
+	-->
+	
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+  <data name="Bind_AllianceBound" xml:space="preserve">
+    <value>Kênh này giờ đã liên kết với kênh chat liên minh của {0}. Tin nhắn được chuyển qua lại cả hai chiều.</value>
+  </data>
+  <data name="Bind_ChannelInUse" xml:space="preserve">
+    <value>Kênh này đã liên kết với kênh chat của một bang hội hoặc liên minh khác.</value>
+  </data>
+  <data name="Bind_Created" xml:space="preserve">
+    <value>{1} là kênh chat của {0}. Các thành viên đã liên kết tài khoản Discord có thể thấy kênh này.</value>
+  </data>
+  <data name="Bind_GuildBound" xml:space="preserve">
+    <value>Kênh này giờ đã liên kết với kênh chat của bang hội {0}. Tin nhắn được chuyển qua lại cả hai chiều.</value>
+  </data>
+  <data name="Bind_HostedServerUnavailable" xml:space="preserve">
+    <value>Bot không truy cập được máy chủ Discord của game.</value>
+  </data>
+  <data name="Bind_ManageChannelRequired" xml:space="preserve">
+    <value>Bạn cần quyền quản lý kênh này.</value>
+  </data>
+  <data name="Bind_ModeNotAllowed" xml:space="preserve">
+    <value>Chủ máy chủ không cho phép kiểu liên kết này.</value>
+  </data>
+  <data name="Bind_NotAllianceMaster" xml:space="preserve">
+    <value>Chỉ minh chủ mới có thể liên kết kênh chat liên minh.</value>
+  </data>
+  <data name="Bind_NotBound" xml:space="preserve">
+    <value>Kênh này chưa liên kết với kênh chat nào trong game.</value>
+  </data>
+  <data name="Bind_NotGuildMaster" xml:space="preserve">
+    <value>Chỉ bang chủ mới làm được việc này. Hãy chọn nhân vật bang chủ của bạn bằng /character.</value>
+  </data>
+  <data name="Bind_NotInChannel" xml:space="preserve">
+    <value>Hãy dùng lệnh này trong một kênh văn bản của máy chủ Discord.</value>
+  </data>
+  <data name="Bind_ServerNotAllowed" xml:space="preserve">
+    <value>Chủ máy chủ không cho phép liên kết trên máy chủ Discord này.</value>
+  </data>
+  <data name="Bind_Title" xml:space="preserve">
+    <value>Chat bang hội</value>
+  </data>
+  <data name="Bind_TooManyMembers" xml:space="preserve">
+    <value>Discord chỉ cho phép {0} thành viên mỗi kênh, nên không phải mọi thành viên đã liên kết đều thấy được kênh.</value>
+  </data>
+  <data name="Bind_Unbound" xml:space="preserve">
+    <value>Đã gỡ liên kết của kênh này.</value>
+  </data>
+  <data name="Bind_UseCreate" xml:space="preserve">
+    <value>Trên máy chủ Discord của game, hãy dùng /guildchat create.</value>
+  </data>
+  <data name="BossKilled_Description" xml:space="preserve">
+    <value>**{0}** đã hạ **{1}** tại {2}!</value>
+  </data>
+  <data name="BossKilled_Title" xml:space="preserve">
+    <value>Boss bị hạ</value>
+  </data>
+  <data name="CastleSiege_Title" xml:space="preserve">
+    <value>Công Thành Chiến</value>
+  </data>
+  <data name="CastleSiegeEndedWithoutOwner_Description" xml:space="preserve">
+    <value>Trận chiến đã kết thúc. Không bang hội nào sở hữu lâu đài.</value>
+  </data>
+  <data name="CastleSiegeEndedWithOwner_Description" xml:space="preserve">
+    <value>Trận chiến đã kết thúc. **{0}** sở hữu lâu đài.</value>
+  </data>
+  <data name="CastleSiegeReady_Description" xml:space="preserve">
+    <value>Trận chiến giành lâu đài bắt đầu {0}.</value>
+  </data>
+  <data name="CastleSiegeRegistration_Description" xml:space="preserve">
+    <value>Đăng ký bang hội cho Công Thành Chiến mở tới {0}.</value>
+  </data>
+  <data name="CastleSiegeStarted_Description" xml:space="preserve">
+    <value>Trận chiến giành lâu đài đã bắt đầu! Kết thúc {0}.</value>
+  </data>
+  <data name="Character_Level" xml:space="preserve">
+    <value>Cấp {0}</value>
+  </data>
+  <data name="Character_MasterLevel" xml:space="preserve">
+    <value>Cấp master {0}</value>
+  </data>
+  <data name="Character_NotFound" xml:space="preserve">
+    <value>Không có nhân vật nào tên **{0}**.</value>
+  </data>
+  <data name="Character_NotOfAccount" xml:space="preserve">
+    <value>Tài khoản của bạn không có nhân vật tên {0}.</value>
+  </data>
+  <data name="Character_Offline" xml:space="preserve">
+    <value>Ngoại tuyến</value>
+  </data>
+  <data name="Character_OnlineOn" xml:space="preserve">
+    <value>Đang online ở {0}</value>
+  </data>
+  <data name="Character_Resets" xml:space="preserve">
+    <value>Reset {0}</value>
+  </data>
+  <data name="Character_Selected" xml:space="preserve">
+    <value>Giờ bạn xuất hiện với tên **{0}**.</value>
+  </data>
+  <data name="Chat_ChatBanned" xml:space="preserve">
+    <value>Bạn đang bị cấm chat.</value>
+  </data>
+  <data name="Chat_Empty" xml:space="preserve">
+    <value>Tin nhắn trống.</value>
+  </data>
+  <data name="Chat_Filtered" xml:space="preserve">
+    <value>Tin nhắn này không được phép trong game.</value>
+  </data>
+  <data name="Chat_NoCharacter" xml:space="preserve">
+    <value>Hãy chọn một nhân vật của tài khoản bằng /character trước.</value>
+  </data>
+  <data name="Chat_NotBridged" xml:space="preserve">
+    <value>Kênh này chưa liên kết với kênh chat nào trong game.</value>
+  </data>
+  <data name="Chat_NotMember" xml:space="preserve">
+    <value>Nhân vật {0} của bạn không phải thành viên của bang hội hoặc liên minh của kênh này. Hãy chọn nhân vật khác bằng /character.</value>
+  </data>
+  <data name="Chat_Sent" xml:space="preserve">
+    <value>Tin nhắn đã được gửi dưới tên {0}.</value>
+  </data>
+  <data name="Chat_Title" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="Chat_TooFast" xml:space="preserve">
+    <value>Bạn gửi tin nhắn quá nhanh. Vui lòng đợi một chút.</value>
+  </data>
+  <data name="Command_Announce_Description" xml:space="preserve">
+    <value>Gửi thông báo tới mọi người chơi trong game và vào kênh thông báo. Dành cho GM.</value>
+  </data>
+  <data name="Command_Announce_TextOption" xml:space="preserve">
+    <value>Nội dung thông báo.</value>
+  </data>
+  <data name="Command_Ban_Description" xml:space="preserve">
+    <value>Khóa tài khoản của một nhân vật đang online. Dành cho GM.</value>
+  </data>
+  <data name="Command_Character_Description" xml:space="preserve">
+    <value>Chọn nhân vật của tài khoản mà bạn xuất hiện dưới tên đó.</value>
+  </data>
+  <data name="Command_Character_NameOption" xml:space="preserve">
+    <value>Tên nhân vật.</value>
+  </data>
+  <data name="Command_Events_Description" xml:space="preserve">
+    <value>Hiện các sự kiện trong 24 giờ tới.</value>
+  </data>
+  <data name="Command_Failed" xml:space="preserve">
+    <value>Xin lỗi, không thực hiện được. Vui lòng thử lại sau.</value>
+  </data>
+  <data name="Command_Guild_Description" xml:space="preserve">
+    <value>Hiện thông tin về một bang hội.</value>
+  </data>
+  <data name="Command_Guild_GuildOption" xml:space="preserve">
+    <value>Tên bang hội.</value>
+  </data>
+  <data name="Command_GuildChat_Bind_Description" xml:space="preserve">
+    <value>Liên kết kênh này với kênh chat của bang hội hoặc liên minh của bạn.</value>
+  </data>
+  <data name="Command_GuildChat_Create_Description" xml:space="preserve">
+    <value>Tạo một kênh cho chat bang hội hoặc liên minh của bạn trên máy chủ Discord của game.</value>
+  </data>
+  <data name="Command_GuildChat_Description" xml:space="preserve">
+    <value>Liên kết chat bang hội hoặc liên minh của bạn với một kênh Discord.</value>
+  </data>
+  <data name="Command_GuildChat_ScopeAlliance" xml:space="preserve">
+    <value>Liên minh</value>
+  </data>
+  <data name="Command_GuildChat_ScopeGuild" xml:space="preserve">
+    <value>Bang hội</value>
+  </data>
+  <data name="Command_GuildChat_ScopeOption" xml:space="preserve">
+    <value>Chat của bang hội hay của liên minh.</value>
+  </data>
+  <data name="Command_GuildChat_Unbind_Description" xml:space="preserve">
+    <value>Gỡ liên kết của kênh này với kênh chat trong game.</value>
+  </data>
+  <data name="Command_Kick_Description" xml:space="preserve">
+    <value>Ngắt kết nối một nhân vật khỏi game. Dành cho GM.</value>
+  </data>
+  <data name="Command_Link_CodeOption" xml:space="preserve">
+    <value>Mã bạn nhận được trong game bằng /discord link.</value>
+  </data>
+  <data name="Command_Link_Description" xml:space="preserve">
+    <value>Liên kết tài khoản Discord với tài khoản game của bạn.</value>
+  </data>
+  <data name="Command_Notify_Description" xml:space="preserve">
+    <value>Bật hoặc tắt tin nhắn riêng về tài khoản game của bạn.</value>
+  </data>
+  <data name="Command_Notify_EnabledOption" xml:space="preserve">
+    <value>Bật hoặc tắt.</value>
+  </data>
+  <data name="Command_Notify_TypeOption" xml:space="preserve">
+    <value>Loại tin nhắn riêng.</value>
+  </data>
+  <data name="Command_Online_Description" xml:space="preserve">
+    <value>Hiện số người chơi đang online.</value>
+  </data>
+  <data name="Command_OpenMu_Description" xml:space="preserve">
+    <value>Quản trị tích hợp OpenMU của máy chủ Discord này.</value>
+  </data>
+  <data name="Command_Rank_Description" xml:space="preserve">
+    <value>Hiện các nhân vật mạnh nhất.</value>
+  </data>
+  <data name="Command_Say_Description" xml:space="preserve">
+    <value>Gửi tin nhắn từ kênh này vào kênh chat trong game.</value>
+  </data>
+  <data name="Command_Say_MessageOption" xml:space="preserve">
+    <value>Tin nhắn.</value>
+  </data>
+  <data name="Command_Setup_Description" xml:space="preserve">
+    <value>Tạo các kênh và vai trò còn thiếu của máy chủ Discord này.</value>
+  </data>
+  <data name="Command_Unlink_Description" xml:space="preserve">
+    <value>Gỡ liên kết với tài khoản game của bạn.</value>
+  </data>
+  <data name="Command_Who_CharacterOption" xml:space="preserve">
+    <value>Tên nhân vật.</value>
+  </data>
+  <data name="Command_Who_Description" xml:space="preserve">
+    <value>Hiện thông tin về một nhân vật.</value>
+  </data>
+  <data name="Dm_FriendOnline" xml:space="preserve">
+    <value>Bạn của bạn, {0}, đang online.</value>
+  </data>
+  <data name="Dm_LetterReceived" xml:space="preserve">
+    <value>{0} nhận được thư từ {1}: {2}</value>
+  </data>
+  <data name="Dm_LoginAttempt" xml:space="preserve">
+    <value>Có người vừa thử đăng nhập vào tài khoản của bạn ở {0} trong khi bạn đang đăng nhập. Nếu không phải bạn, hãy đổi mật khẩu.</value>
+  </data>
+  <data name="Event_CastleSiege_Description" xml:space="preserve">
+    <value>Trận chiến giành lâu đài trong game. Các bang hội đăng ký trong game.</value>
+  </data>
+  <data name="Event_CastleSiege_Name" xml:space="preserve">
+    <value>Công Thành Chiến</value>
+  </data>
+  <data name="Event_Location" xml:space="preserve">
+    <value>Trong game</value>
+  </data>
+  <data name="Events_None" xml:space="preserve">
+    <value>Không có sự kiện nào trong 24 giờ tới.</value>
+  </data>
+  <data name="Events_Title" xml:space="preserve">
+    <value>Sự kiện sắp tới</value>
+  </data>
+  <data name="GlobalNotice_Title" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="Gm_Announced" xml:space="preserve">
+    <value>Đã gửi thông báo: {0}</value>
+  </data>
+  <data name="Gm_AnnouncedPartially" xml:space="preserve">
+    <value>Đã gửi thông báo tới {1}/{2} máy chủ game: {0}</value>
+  </data>
+  <data name="Gm_AnnouncementTooLong" xml:space="preserve">
+    <value>Thông báo chỉ được tối đa {0} ký tự.</value>
+  </data>
+  <data name="Gm_Banned" xml:space="preserve">
+    <value>Đã khóa tài khoản của {0}.</value>
+  </data>
+  <data name="Gm_Kicked" xml:space="preserve">
+    <value>Đã ngắt kết nối {0}.</value>
+  </data>
+  <data name="Gm_NotAllowed" xml:space="preserve">
+    <value>Chỉ GM mới dùng được lệnh này. Bạn cần vai trò GM, và đã chọn nhân vật GM của tài khoản đã liên kết bằng /character.</value>
+  </data>
+  <data name="Gm_NotOnline" xml:space="preserve">
+    <value>{0} không online.</value>
+  </data>
+  <data name="Gm_Title" xml:space="preserve">
+    <value>GM</value>
+  </data>
+  <data name="Guild_Master" xml:space="preserve">
+    <value>Bang chủ: {0}</value>
+  </data>
+  <data name="Guild_Members" xml:space="preserve">
+    <value>Thành viên: {0}</value>
+  </data>
+  <data name="Guild_NotFound" xml:space="preserve">
+    <value>Không có bang hội nào tên **{0}**.</value>
+  </data>
+  <data name="Guild_OnlineMembers" xml:space="preserve">
+    <value>Online: {0}</value>
+  </data>
+  <data name="InvasionEnded_Description" xml:space="preserve">
+    <value>Cuộc xâm lăng đã kết thúc.</value>
+  </data>
+  <data name="InvasionStarted_Description" xml:space="preserve">
+    <value>Quái vật xâm lăng {0}!</value>
+  </data>
+  <data name="ItemDropped_Description" xml:space="preserve">
+    <value>**{0}** nhặt được **{1}** từ {2} tại {3}.</value>
+  </data>
+  <data name="ItemDropped_Title" xml:space="preserve">
+    <value>Đồ hiếm rơi</value>
+  </data>
+  <data name="ItemQuality_Ancient" xml:space="preserve">
+    <value>Thần</value>
+  </data>
+  <data name="ItemQuality_Excellent" xml:space="preserve">
+    <value>Hoàn hảo</value>
+  </data>
+  <data name="LevelMilestone_Description" xml:space="preserve">
+    <value>**{0}** ({1}) đã đạt cấp {2}!</value>
+  </data>
+  <data name="LevelMilestone_Title" xml:space="preserve">
+    <value>Cột mốc</value>
+  </data>
+  <data name="Link_InvalidCode" xml:space="preserve">
+    <value>Mã không hợp lệ hoặc đã hết hạn. Lấy mã mới trong game bằng /discord link.</value>
+  </data>
+  <data name="Link_Linked" xml:space="preserve">
+    <value>Tài khoản Discord của bạn đã liên kết với tài khoản game. Bạn xuất hiện với tên **{0}**; chọn nhân vật khác bằng /character.</value>
+  </data>
+  <data name="Link_NotLinked" xml:space="preserve">
+    <value>Tài khoản Discord của bạn chưa liên kết với tài khoản game nào. Lấy mã trong game bằng /discord link, rồi nhập ở đây bằng /link.</value>
+  </data>
+  <data name="Link_Title" xml:space="preserve">
+    <value>Tài khoản game</value>
+  </data>
+  <data name="Link_Unlinked" xml:space="preserve">
+    <value>Tài khoản Discord của bạn không còn liên kết với tài khoản game nào.</value>
+  </data>
+  <data name="MasterLevelMilestone_Description" xml:space="preserve">
+    <value>**{0}** ({1}) đã đạt cấp master {2}!</value>
+  </data>
+  <data name="MiniGameEntranceOpened_Description" xml:space="preserve">
+    <value>Lối vào đóng {0}.</value>
+  </data>
+  <data name="MiniGameEntranceOpened_Title" xml:space="preserve">
+    <value>{0} mở cửa</value>
+  </data>
+  <data name="MiniGameWon_Description" xml:space="preserve">
+    <value>**{0}** đã thắng {1}!</value>
+  </data>
+  <data name="Notify_Changed" xml:space="preserve">
+    <value>Bạn nhận tin nhắn riêng về: {0}</value>
+  </data>
+  <data name="Notify_None" xml:space="preserve">
+    <value>không gì cả</value>
+  </data>
+  <data name="Notify_Type_Friend" xml:space="preserve">
+    <value>Bạn bè online</value>
+  </data>
+  <data name="Notify_Type_Letter" xml:space="preserve">
+    <value>Thư</value>
+  </data>
+  <data name="Notify_Type_Login" xml:space="preserve">
+    <value>Lần thử đăng nhập</value>
+  </data>
+  <data name="Online_ServerLine" xml:space="preserve">
+    <value>{0}: **{1}** / {2}</value>
+  </data>
+  <data name="Online_ServerOffline" xml:space="preserve">
+    <value>{0}: ngoại tuyến</value>
+  </data>
+  <data name="Online_Title" xml:space="preserve">
+    <value>Người chơi online</value>
+  </data>
+  <data name="Online_Total" xml:space="preserve">
+    <value>Tổng: **{0}** người chơi</value>
+  </data>
+  <data name="Presence" xml:space="preserve">
+    <value>{0} người chơi online</value>
+  </data>
+  <data name="Rank_Empty" xml:space="preserve">
+    <value>Chưa có nhân vật nào.</value>
+  </data>
+  <data name="Rank_Title" xml:space="preserve">
+    <value>Bảng xếp hạng</value>
+  </data>
+  <data name="ServerFooter" xml:space="preserve">
+    <value>Máy chủ: {0}</value>
+  </data>
+  <data name="Setup_AdministratorRequired" xml:space="preserve">
+    <value>Chỉ quản trị viên mới thiết lập được máy chủ Discord này.</value>
+  </data>
+  <data name="Setup_Adopted" xml:space="preserve">
+    <value>**Đã có sẵn:** {0}</value>
+  </data>
+  <data name="Setup_Created" xml:space="preserve">
+    <value>**Đã tạo:** {0}</value>
+  </data>
+  <data name="Setup_Failed" xml:space="preserve">
+    <value>**Thất bại:** {0}</value>
+  </data>
+  <data name="Setup_FailedHint" xml:space="preserve">
+    <value>Hãy kiểm tra bot có quyền "Manage Channels" và "Manage Roles", và vai trò của bot nằm trên các vai trò mà nó cần quản lý.</value>
+  </data>
+  <data name="Setup_PublicCategories" xml:space="preserve">
+    <value>**Mọi người đều thấy:** {0}, vì không tạo được vai trò của chúng.</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Thiết lập máy chủ Discord</value>
+  </data>
+  <data name="StaffAlert_Text" xml:space="preserve">
+    <value>{0} ({1}) đã dùng /{2} {3}</value>
+  </data>
+  <data name="StaffAlert_Title" xml:space="preserve">
+    <value>Lệnh GM</value>
+  </data>
+  <data name="Status_NoServers" xml:space="preserve">
+    <value>Không có máy chủ game nào đang chạy.</value>
+  </data>
+  <data name="Status_Offline" xml:space="preserve">
+    <value>🔴 **{0}**: ngoại tuyến</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>🟢 **{0}**: {1} / {2} người chơi</value>
+  </data>
+  <data name="Status_Title" xml:space="preserve">
+    <value>Trạng thái máy chủ</value>
+  </data>
+  <data name="Test_Description" xml:space="preserve">
+    <value>Kênh này nhận thông báo thuộc nhóm {0}. Tin nhắn này được gửi từ trang quản trị để thử.</value>
+  </data>
+  <data name="Test_Title" xml:space="preserve">
+    <value>Tin nhắn thử</value>
+  </data>
+  <data name="Setup_PrivateRolesMissing" xml:space="preserve"><value>Đã bỏ qua các kênh riêng vì thiếu vai trò bắt buộc.</value></data>
+  <data name="Bind_AlreadyBound" xml:space="preserve">
+    <value>Chat của {0} đã liên kết với {1}. Hãy dùng /guildchat unbind trong kênh đó trước.</value>
+  </data>
+</root>

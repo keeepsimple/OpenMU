@@ -1,0 +1,525 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+		Microsoft ResX Schema
+
+		Version 1.3
+
+		The primary goals of this format is to allow a simple XML format 
+		that is mostly human readable. The generation and parsing of the 
+		various data types are done through the TypeConverter classes 
+		associated with the data types.
+
+		Example:
+
+		... ado.net/XML headers & schema ...
+		<resheader name="resmimetype">text/microsoft-resx</resheader>
+		<resheader name="version">1.3</resheader>
+		<resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+		<resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+
+		There are any number of "resheader" rows that contain simple 
+		name/value pairs.
+
+		Each data row contains a name, and value. The row also contains a 
+		type or mimetype. Type corresponds to a .NET class that support 
+		text/value conversion through the TypeConverter architecture. 
+		Classes that don't support this are serialized and stored with the 
+		mimetype set.
+
+		The mimetype is used for serialized objects, and tells the 
+		ResXResourceReader how to depersist the object. This is currently not 
+		extensible. For a given mimetype the value must be set accordingly:
+
+		Note - application/x-microsoft.net.object.binary.base64 is the format 
+		that the ResXResourceWriter will generate, however the reader can 
+		read any of the formats listed below.
+
+		mimetype: application/x-microsoft.net.object.binary.base64
+		value   : The object must be serialized with 
+			: System.Serialization.Formatters.Binary.BinaryFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.soap.base64
+		value   : The object must be serialized with 
+			: System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.bytearray.base64
+		value   : The object must be serialized into a byte array 
+			: using a System.ComponentModel.TypeConverter
+			: and then encoded with base64 encoding.
+	-->
+	
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+  <data name="DataInitialization075_Name" xml:space="preserve">
+    <value>Khởi tạo phiên bản 0.75</value>
+  </data>
+  <data name="DataInitialization075_Description" xml:space="preserve">
+    <value>Cung cấp dữ liệu ban đầu cho phiên bản 0.75</value>
+  </data>
+  <data name="DataInitialization095d_Name" xml:space="preserve">
+    <value>Khởi tạo phiên bản 0.95d</value>
+  </data>
+  <data name="DataInitialization095d_Description" xml:space="preserve">
+    <value>Cung cấp dữ liệu ban đầu cho phiên bản 0.95d</value>
+  </data>
+  <data name="DataInitialization_Name" xml:space="preserve">
+    <value>Khởi tạo Season 6 Episode 3</value>
+  </data>
+  <data name="DataInitialization_Description" xml:space="preserve">
+    <value>Cung cấp dữ liệu ban đầu cho Season 6 Episode 3.</value>
+  </data>
+  <data name="AddArrowsForFairyElf_Name" xml:space="preserve">
+    <value>Thêm mũi tên cho Tiên Nữ</value>
+  </data>
+  <data name="AddArrowsForFairyElf_Description" xml:space="preserve">
+    <value>Thêm mũi tên cho nhân vật Tiên Nữ mới tạo.</value>
+  </data>
+  <data name="AddChargeForRageFighter_Name" xml:space="preserve">
+    <value>Thêm Xung Phong cho Thiết Binh</value>
+  </data>
+  <data name="AddChargeForRageFighter_Description" xml:space="preserve">
+    <value>Thêm kỹ năng Xung Phong cho nhân vật Thiết Binh mới tạo.</value>
+  </data>
+  <data name="AddEnergyBallForDarkWizard_Name" xml:space="preserve">
+    <value>Thêm Cầu Năng Lượng cho Pháp Sư</value>
+  </data>
+  <data name="AddEnergyBallForDarkWizard_Description" xml:space="preserve">
+    <value>Thêm kỹ năng Cầu Năng Lượng cho nhân vật Pháp Sư mới tạo.</value>
+  </data>
+  <data name="AddForceForDarkLord_Name" xml:space="preserve">
+    <value>Thêm Lực cho Chúa Tể</value>
+  </data>
+  <data name="AddForceForDarkLord_Description" xml:space="preserve">
+    <value>Thêm kỹ năng Lực cho nhân vật Chúa Tể mới tạo.</value>
+  </data>
+  <data name="AddLanceForSummoner_Name" xml:space="preserve">
+    <value>Thêm Phóng Giáo cho Triệu Hồi Sư</value>
+  </data>
+  <data name="AddLanceForSummoner_Description" xml:space="preserve">
+    <value>Thêm kỹ năng Phóng Giáo cho nhân vật Triệu Hồi Sư mới tạo.</value>
+  </data>
+  <data name="AddRingOfWarriorLevel40ForNewCharacters_Name" xml:space="preserve">
+    <value>Thêm Nhẫn Chiến Sĩ cấp 40 cho nhân vật mới</value>
+  </data>
+  <data name="AddRingOfWarriorLevel40ForNewCharacters_Description" xml:space="preserve">
+    <value>Thêm chiếc nhẫn có thể vứt ra ở cấp 40.</value>
+  </data>
+  <data name="AddRingOfWarriorLevel80ForNewCharacters_Name" xml:space="preserve">
+    <value>Thêm Nhẫn Chiến Sĩ cấp 80 cho nhân vật mới</value>
+  </data>
+  <data name="AddRingOfWarriorLevel80ForNewCharacters_Description" xml:space="preserve">
+    <value>Thêm chiếc nhẫn có thể vứt ra ở cấp 80.</value>
+  </data>
+  <data name="AddShortBowForFairyElf_Name" xml:space="preserve">
+    <value>Thêm Cung Ngắn cho Tiên Nữ</value>
+  </data>
+  <data name="AddShortBowForFairyElf_Description" xml:space="preserve">
+    <value>Thêm một Cung Ngắn cho nhân vật Tiên Nữ mới tạo.</value>
+  </data>
+  <data name="AddShortSwordForDarkLord_Name" xml:space="preserve">
+    <value>Thêm Kiếm Ngắn cho Chúa Tể</value>
+  </data>
+  <data name="AddShortSwordForDarkLord_Description" xml:space="preserve">
+    <value>Thêm một Kiếm Ngắn cho nhân vật Chúa Tể mới tạo.</value>
+  </data>
+  <data name="AddShortSwordForMagicGladiator_Name" xml:space="preserve">
+    <value>Thêm Kiếm Ngắn cho Đấu Sĩ</value>
+  </data>
+  <data name="AddShortSwordForMagicGladiator_Description" xml:space="preserve">
+    <value>Thêm một Kiếm Ngắn cho nhân vật Đấu Sĩ mới tạo.</value>
+  </data>
+  <data name="AddSmallAxeForDarkKnight_Name" xml:space="preserve">
+    <value>Thêm Rìu Nhỏ cho Chiến Binh</value>
+  </data>
+  <data name="AddSmallAxeForDarkKnight_Description" xml:space="preserve">
+    <value>Thêm một Rìu Nhỏ cho nhân vật Chiến Binh mới tạo.</value>
+  </data>
+  <data name="AddSmallShieldForDarkLord_Name" xml:space="preserve">
+    <value>Thêm Khiên Nhỏ cho Chúa Tể</value>
+  </data>
+  <data name="AddSmallShieldForDarkLord_Description" xml:space="preserve">
+    <value>Thêm một Khiên Nhỏ cho nhân vật Chúa Tể mới tạo.</value>
+  </data>
+  <data name="AddSmallShieldForMagicGladiator_Name" xml:space="preserve">
+    <value>Thêm Khiên Nhỏ cho Đấu Sĩ</value>
+  </data>
+  <data name="AddSmallShieldForMagicGladiator_Description" xml:space="preserve">
+    <value>Thêm một Khiên Nhỏ cho nhân vật Đấu Sĩ mới tạo.</value>
+  </data>
+  <data name="AddCrescentMoonSlashForDarkKnight_Name" xml:space="preserve"><value>Thêm Chém Trăng Khuyết cho Chiến Binh</value></data>
+  <data name="AddCrescentMoonSlashForDarkKnight_Description" xml:space="preserve"><value>Thêm kỹ năng Chém Trăng Khuyết (dùng trong công thành) cho nhân vật Chiến Binh mới tạo.</value></data>
+  <data name="AddStarfallForFairyElf_Name" xml:space="preserve"><value>Thêm Mưa Sao cho Tiên Nữ</value></data>
+  <data name="AddStarfallForFairyElf_Description" xml:space="preserve"><value>Thêm kỹ năng Mưa Sao (dùng trong công thành) cho nhân vật Tiên Nữ mới tạo.</value></data>
+  <data name="AddManaRaysForMagicGladiator_Name" xml:space="preserve"><value>Thêm Tia Mana cho Đấu Sĩ</value></data>
+  <data name="AddManaRaysForMagicGladiator_Description" xml:space="preserve"><value>Thêm kỹ năng Tia Mana (dùng trong công thành) cho nhân vật Đấu Sĩ mới tạo.</value></data>
+  <data name="AddFireBlastForDarkLord_Name" xml:space="preserve"><value>Thêm Nổ Lửa cho Chúa Tể</value></data>
+  <data name="AddFireBlastForDarkLord_Description" xml:space="preserve"><value>Thêm kỹ năng Nổ Lửa (dùng trong công thành) cho nhân vật Chúa Tể mới tạo.</value></data>
+  <data name="AddSpiralSlashForMagicGladiator_Name" xml:space="preserve"><value>Thêm Chém Xoắn Ốc cho Đấu Sĩ</value></data>
+  <data name="AddSpiralSlashForMagicGladiator_Description" xml:space="preserve"><value>Thêm kỹ năng Chém Xoắn Ốc (dùng trong công thành) cho nhân vật Đấu Sĩ mới tạo.</value></data>
+  <data name="FixWeaponRisePercentagePlugInSeason6_Name" xml:space="preserve"><value>Sửa phần trăm tăng sức mạnh vũ khí, dòng phép/nguyền rủa của đồ Triệu Hồi Sư và tỉ lệ sát thương của vài cánh cấp 3</value></data>
+  <data name="FixWeaponRisePercentagePlugInSeason6_Description" xml:space="preserve"><value>Bản cập nhật này sửa phần trăm tăng sức mạnh của vũ khí (gậy, đoản trượng, sách, quyền trượng); dòng phép/nguyền rủa của vũ khí và cánh Triệu Hồi Sư; và tỉ lệ sát thương của Cánh Không Gian (tăng/giảm), Áo Choàng Thống Trị (tăng/giảm), Áo Choàng Hoàng Đế (giảm). Kèm theo các sửa lỗi cho Thần Gậy Tổng Lãnh Thiên Thần và Đoản Trượng Cánh Vĩnh Hằng.</value></data>
+  <data name="AddMissingMerchantStoresPlugIn_Name" xml:space="preserve"><value>Thêm các cửa hàng NPC còn thiếu</value></data>
+  <data name="AddMissingMerchantStoresPlugIn_Description" xml:space="preserve"><value>Tạo cửa hàng tạp hóa cho Thương nhân tạp hóa Christine (545), vốn có cửa sổ cửa hàng nhưng không có hàng, sao chép từ Thương nhân Thompson (231).</value></data>
+  <data name="FixEventItemsDropFromMonstersUpdatePlugInSeason6_Name" xml:space="preserve"><value>Sửa DropsFromMonsters của vật phẩm sự kiện Season 6</value></data>
+  <data name="FixEventItemsDropFromMonstersUpdatePlugInSeason6_Description" xml:space="preserve"><value>Bản cập nhật này sửa các vật phẩm sự kiện có DropsFromMonsters bằng true, khiến chúng rơi ở cấp 0 thay vì dùng DropItemGroups riêng.</value></data>
+  <data name="InfinityArrowSkillOnQuestCompletionPlugIn_Name" xml:space="preserve"><value>Thêm kỹ năng Mũi Tên Vô Tận qua nhiệm vụ</value></data>
+  <data name="InfinityArrowSkillOnQuestCompletionPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm kỹ năng Mũi Tên Vô Tận làm phần thưởng nhiệm vụ 'Đạt danh hiệu Anh Hùng (Tiên Nữ Nàng Thơ)'.</value></data>
+  <data name="RegenerationsRefactorPlugInBase_Name" xml:space="preserve"><value>Làm lại cơ chế hồi phục</value></data>
+  <data name="RegenerationsRefactorPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa và làm lại một số thuộc tính hồi phục (máu, mana, AG).</value></data>
+  <data name="AddDuelConfigurationPlugIn_Name" xml:space="preserve"><value>Thêm cấu hình đấu tay đôi</value></data>
+  <data name="AddDuelConfigurationPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm dữ liệu cấu hình đấu tay đôi</value></data>
+  <data name="FixBloodCastleMonsterAttributesUpdatePlugIn_Name" xml:space="preserve"><value>Thuộc tính quái Huyết Lâu Season 6</value></data>
+  <data name="FixBloodCastleMonsterAttributesUpdatePlugIn_Description" xml:space="preserve"><value>Đặt cấp, máu, sát thương, phòng thủ, tỉ lệ tấn công và phòng thủ, tầm đánh và độ trễ của quái Huyết Lâu 1 đến 8 theo dữ liệu Season 6, để độ khó tăng dần theo cấp. Các giá trị đã tùy chỉnh của những chỉ số này sẽ bị ghi đè.</value></data>
+  <data name="AddDoppelgangerDataUpdatePlugIn_Name" xml:space="preserve"><value>Thêm dữ liệu Doppelganger</value></data>
+  <data name="AddDoppelgangerDataUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm cấu hình sự kiện Doppelganger.</value></data>
+  <data name="FinishSummonerMasterTreePlugIn_Name" xml:space="preserve"><value>Hoàn thiện cây Master của Triệu Hồi Sư</value></data>
+  <data name="FinishSummonerMasterTreePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này hoàn thiện cây Master của Triệu Hồi Sư và sửa một số giá trị kỹ năng.</value></data>
+  <data name="AddMaximumAllianceSizeUpdatePlugInSeason6_Name" xml:space="preserve"><value>Thêm thuộc tính số bang tối đa trong liên minh (Season 6)</value></data>
+  <data name="AddMaximumAllianceSizeUpdatePlugInSeason6_Description" xml:space="preserve"><value>Thêm thuộc tính cơ bản toàn cục MaximumAllianceSize với giá trị mặc định 5 vào cấu hình game Season 6.</value></data>
+  <data name="FixAncientDiscriminatorsUpdatePlugIn_Name" xml:space="preserve"><value>Sửa mã phân biệt đồ Thần</value></data>
+  <data name="FixAncientDiscriminatorsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này sửa mã phân biệt của một số đồ Thần.</value></data>
+  <data name="AddSummonerBuffSkillsPlugIn_Name" xml:space="preserve"><value>Thêm kỹ năng hỗ trợ của Triệu Hồi Sư</value></data>
+  <data name="AddSummonerBuffSkillsPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm các kỹ năng hỗ trợ Ru Ngủ, Đổi Mới, Phản Sát Thương và Suy Yếu của Triệu Hồi Sư. Đồng thời sửa dòng phản đòn toàn phần của cánh cấp 3.</value></data>
+  <data name="WizEnhanceAndRagefighterSkillsUpdatePlugIn_Name" xml:space="preserve"><value>Một số kỹ năng được thêm</value></data>
+  <data name="WizEnhanceAndRagefighterSkillsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm các kỹ năng: Tăng Phép Thuật, Tăng Máu, Tăng Đỡ Đòn, Xuyên Phòng Thủ.</value></data>
+  <data name="FixJeweleryPetsDamageCalcsPlugInBase_Name" xml:space="preserve"><value>Sửa cách tính kháng của trang sức</value></data>
+  <data name="FixJeweleryPetsDamageCalcsPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa giá trị kháng của trang sức.</value></data>
+  <data name="FixChaosMixesPlugInBase_Name" xml:space="preserve"><value>Sửa thiết lập ghép đồ Hỗn Nguyên</value></data>
+  <data name="FixChaosMixesPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa thiết lập chế tạo Vũ khí Hỗn Nguyên.</value></data>
+  <data name="FixDamageAbsorbItemsUpdatePlugIn_Name" xml:space="preserve"><value>Sửa vật phẩm/kỹ năng hấp thụ sát thương</value></data>
+  <data name="FixDamageAbsorbItemsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này sửa thiết lập hấp thụ sát thương cho vật phẩm và kỹ năng.</value></data>
+  <data name="AddHarmonyOptionWeightsUpdateSeason6_Name" xml:space="preserve"><value>Thêm trọng số dòng Tạo Hóa</value></data>
+  <data name="AddHarmonyOptionWeightsUpdateSeason6_Description" xml:space="preserve"><value>Bản cập nhật này thêm trọng số dòng Ngọc Tạo Hóa dùng khi gán dòng, sửa một số dòng và sửa công thức phục hồi vật phẩm</value></data>
+  <data name="AddQuestItemLimitPlugIn_Name" xml:space="preserve"><value>Thêm giới hạn vật phẩm nhiệm vụ</value></data>
+  <data name="AddQuestItemLimitPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm giới hạn cho vật phẩm nhiệm vụ, để chỉ nhặt được một vật phẩm.</value></data>
+  <data name="FinishDarkKnightMasterTreePlugInSeason6_Name" xml:space="preserve"><value>Hoàn thiện cây Master của Chiến Binh</value></data>
+  <data name="FinishDarkKnightMasterTreePlugInSeason6_Description" xml:space="preserve"><value>Bản cập nhật này hoàn thiện kỹ năng và hiệu ứng cây Master của Chiến Binh. Đồng thời sửa cách tính sát thương khi cầm hai vũ khí.</value></data>
+  <data name="AddLorenMarketJuliaWarpPlugIn_Name" xml:space="preserve"><value>Thêm dịch chuyển Julia ở Chợ Loren</value></data>
+  <data name="AddLorenMarketJuliaWarpPlugIn_Description" xml:space="preserve"><value>Biến Thành viên Hội Chợ Julia (547) thành NPC dịch chuyển giữa Lorencia và Chợ Loren ở cả hai phía, thay vì một thương nhân trống.</value></data>
+  <data name="LimitWhiteWizardDropsUpdatePlugIn_Name" xml:space="preserve"><value>Giới hạn đồ rơi của Phù Thủy Trắng</value></data>
+  <data name="LimitWhiteWizardDropsUpdatePlugIn_Description" xml:space="preserve"><value>Giới hạn Nhẫn Phù Thủy chỉ một chiếc mỗi nhân vật.</value></data>
+  <data name="ChaosCastleDataUpdatePlugIn_Name" xml:space="preserve"><value>Dữ liệu Hỗn Nguyên Lâu</value></data>
+  <data name="ChaosCastleDataUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này tạo dữ liệu cấu hình cho sự kiện Hỗn Nguyên Lâu.</value></data>
+  <data name="FinishDarkLordMasterTreePlugIn_Name" xml:space="preserve"><value>Hoàn thiện cây Master của Chúa Tể</value></data>
+  <data name="FinishDarkLordMasterTreePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này hoàn thiện kỹ năng và hiệu ứng cây Master của Chúa Tể.</value></data>
+  <data name="FixWingsAndCapesCraftingsUpdatePlugIn_Name" xml:space="preserve"><value>Sửa chế tạo cánh và áo choàng</value></data>
+  <data name="FixWingsAndCapesCraftingsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này đặt đúng thiết lập chế tạo cánh và áo choàng.</value></data>
+  <data name="AddRenaItemUpdatePlugIn_Name" xml:space="preserve"><value>Thêm vật phẩm Rena</value></data>
+  <data name="AddRenaItemUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm vật phẩm Rena còn thiếu, cần cho tính năng đăng ký vật phẩm.</value></data>
+  <data name="AddCrestOfMonarchDropGroupUpdateSeason6_Name" xml:space="preserve"><value>Thêm nhóm rơi Huy Hiệu Quốc Vương</value></data>
+  <data name="AddCrestOfMonarchDropGroupUpdateSeason6_Description" xml:space="preserve"><value>Thêm nhóm rơi Huy Hiệu Quốc Vương (Lông Vũ Loch +1) vào Icarus.</value></data>
+  <data name="FixSummonerCurseSkillsPlugIn_Name" xml:space="preserve"><value>Sửa kỹ năng nguyền rủa của Triệu Hồi Sư</value></data>
+  <data name="FixSummonerCurseSkillsPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm thiết lập kỹ năng vùng còn thiếu cho kỹ năng nguyền rủa (sách) và Sốc Sét của Triệu Hồi Sư.</value></data>
+  <data name="AddAreaSkillSettingsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm thiết lập kỹ năng vùng</value></data>
+  <data name="AddAreaSkillSettingsUpdatePlugIn_Description" xml:space="preserve"><value>Thêm thiết lập kỹ năng vùng mới cho các kỹ năng như Ác Linh, v.v. để chúng hoạt động đúng trở lại.</value></data>
+  <data name="FinishDarkWizardMasterTreePlugIn_Name" xml:space="preserve"><value>Hoàn thiện cây Master của Pháp Sư</value></data>
+  <data name="FinishDarkWizardMasterTreePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này hoàn thiện hiệu ứng Mở Rộng Phép Thuật trong cây Master của Pháp Sư.</value></data>
+  <data name="RemoveJewelDropLevelGapPlugInBase_Name" xml:space="preserve"><value>Bỏ chênh lệch cấp rơi ngọc</value></data>
+  <data name="RemoveJewelDropLevelGapPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này bỏ điều kiện chênh lệch cấp khi rơi cho ngọc và các vật phẩm tương tự luôn phải rơi.</value></data>
+  <data name="FixSetBonusesPlugIn_Name" xml:space="preserve"><value>Sửa thưởng bộ đồ</value></data>
+  <data name="FixSetBonusesPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này sửa thưởng bộ đồ về phòng thủ cộng thêm của bộ +10~15 và tỉ lệ phòng thủ.</value></data>
+  <data name="AddElfSoldierBuffPlugIn_Name" xml:space="preserve"><value>Thêm hỗ trợ Lính Tiên</value></data>
+  <data name="AddElfSoldierBuffPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm hỗ trợ của Lính Tiên (tăng phòng thủ và sát thương) dưới dạng hiệu ứng có thể cấu hình.</value></data>
+  <data name="FixSocketSeedCraftingUpdatePlugIn_Name" xml:space="preserve"><value>Sửa chế tạo hạt giống socket</value></data>
+  <data name="FixSocketSeedCraftingUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này đặt đúng thiết lập chế tạo hạt giống socket.</value></data>
+  <data name="FixWarriorMorningStarPlugIn_Name" xml:space="preserve"><value>Sửa Chùy Gai của bộ Chiến Sĩ</value></data>
+  <data name="FixWarriorMorningStarPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này sửa vũ khí của bộ Thần Chiến Sĩ. Rìu Tay được thay bằng Chùy Gai.</value></data>
+  <data name="SpawnFixesUpdatePlugIn_Name" xml:space="preserve"><value>Sửa điểm xuất hiện</value></data>
+  <data name="SpawnFixesUpdatePlugIn_Description" xml:space="preserve"><value>Cập nhật điểm xuất hiện của NPC. 1) Sửa tượng Crywolf. 2) Thương nhân lang thang và Marlon. 3) Kích hoạt xuất hiện ở Hỗn Nguyên Lâu 1</value></data>
+  <data name="FixJeweleryPetsDamageCalcsPlugInSeason6_Name" xml:space="preserve"><value>Sửa cách tính sát thương của trang sức và thú cưng</value></data>
+  <data name="FixJeweleryPetsDamageCalcsPlugInSeason6_Description" xml:space="preserve"><value>Bản cập nhật này sửa các dòng liên quan đến sát thương của trang sức và thú cưng, cùng giá trị kháng của trang sức.</value></data>
+  <data name="RemoveDuplicateStatAttributesPlugInBase_Name" xml:space="preserve"><value>Bỏ thuộc tính chỉ số trùng lặp</value></data>
+  <data name="RemoveDuplicateStatAttributesPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này bỏ các thuộc tính chỉ số được định nghĩa nhiều lần cho một lớp nhân vật.</value></data>
+  <data name="FixWeaponRisePercentagePlugInBase_Name" xml:space="preserve"><value>Sửa phần trăm tăng sức mạnh vũ khí</value></data>
+  <data name="FixWeaponRisePercentagePlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa phần trăm tăng sức mạnh của vũ khí (gậy)</value></data>
+  <data name="FixItemRequirementsPlugIn_Name" xml:space="preserve"><value>Sửa yêu cầu vật phẩm (cung Tiên)</value></data>
+  <data name="FixItemRequirementsPlugIn_Description" xml:space="preserve"><value>Cập nhật một số yêu cầu vật phẩm của cung Tiên vốn bị khởi tạo sai.</value></data>
+  <data name="AddCastleSiegeDataUpdatePlugIn_Name" xml:space="preserve"><value>Thêm dữ liệu Công thành</value></data>
+  <data name="AddCastleSiegeDataUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm cấu hình Công thành và trạng thái lưu trữ.</value></data>
+  <data name="AddCashShopUpdatePlugIn_Name" xml:space="preserve"><value>Thêm cash shop</value></data>
+  <data name="AddCashShopUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm cấu hình cash shop với các gói theo script cash shop 512.2012.084 của game client, cùng các vật phẩm được áp dụng khi dùng từ kho cash shop (thẻ nhân vật, mở rộng rương đồ và hòm đồ).</value></data>
+  <data name="FixAttackSpeedCalculationUpdate_Name" xml:space="preserve"><value>Sửa cách tính tốc độ tấn công</value></data>
+  <data name="FixAttackSpeedCalculationUpdate_Description" xml:space="preserve"><value>Thêm thuộc tính và quan hệ cho tốc độ tấn công. Thêm hiệu ứng cho Bia và Thuốc Linh Hồn.</value></data>
+  <data name="FixItemOptionsAndAttackSpeedPlugInBase_Name" xml:space="preserve"><value>Sửa dòng vật phẩm và tốc độ tấn công</value></data>
+  <data name="FixItemOptionsAndAttackSpeedPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa một số dòng vật phẩm (sát thương, tỉ lệ phòng thủ) và tốc độ tấn công của vũ khí.</value></data>
+  <data name="FinishDarkKnightMasterTreePlugInBase_Name" xml:space="preserve"><value>Hoàn thiện cây Master của Chiến Binh</value></data>
+  <data name="FinishDarkKnightMasterTreePlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này hoàn thiện kỹ năng và hiệu ứng cây Master của Chiến Binh. Đồng thời sửa cách tính sát thương khi cầm hai vũ khí.</value></data>
+  <data name="AddGlobalMoneyAmountRateAttributePlugInBase_Name" xml:space="preserve"><value>Thêm thuộc tính toàn cục tỉ lệ tiền rơi</value></data>
+  <data name="AddGlobalMoneyAmountRateAttributePlugInBase_Description" xml:space="preserve"><value>Chuyển thuộc tính MoneyAmountRate từ thuộc tính cơ bản của lớp nhân vật sang thuộc tính cơ bản toàn cục.</value></data>
+  <data name="FixDamageCalcsPlugInBase_Name" xml:space="preserve"><value>Sửa cách tính sát thương</value></data>
+  <data name="FixDamageCalcsPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa chỉ số nhân vật, hiệu ứng phép, vật phẩm và dòng liên quan đến sát thương.</value></data>
+  <data name="FixEventItemsDropFromMonstersUpdatePlugIn095d_Name" xml:space="preserve"><value>Sửa DropsFromMonsters của vật phẩm sự kiện 0.95d</value></data>
+  <data name="FixEventItemsDropFromMonstersUpdatePlugIn095d_Description" xml:space="preserve"><value>Bản cập nhật này sửa các vật phẩm sự kiện có DropsFromMonsters bằng true, khiến chúng rơi ở cấp 0 thay vì dùng DropItemGroups riêng.</value></data>
+  <data name="AddItemDropGroupForJewelsUpdate075_Name" xml:space="preserve"><value>Tạo nhóm rơi đồ cho ngọc</value></data>
+  <data name="AddItemDropGroupForJewelsUpdate075_Description" xml:space="preserve"><value>Bản cập nhật này tạo nhóm rơi đồ riêng cho ngọc với tỉ lệ mặc định 5%.</value></data>
+  <data name="FixCharStatsForceWavePlugInBase_Name" xml:space="preserve"><value>Sửa hệ số phòng thủ của Pháp Sư</value></data>
+  <data name="FixCharStatsForceWavePlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa hệ số quy đổi nhanh nhẹn sang phòng thủ của Pháp Sư.</value></data>
+  <data name="FixOrbRequirementsPlugInBase_Name" xml:space="preserve"><value>Sửa yêu cầu của ngọc kỹ năng</value></data>
+  <data name="FixOrbRequirementsPlugInBase_Description" xml:space="preserve"><value>Sửa yêu cầu năng lượng, sức mạnh và nhanh nhẹn của ngọc kỹ năng, pha lê và sách dùng để học kỹ năng. Ví dụ Ngọc Kỹ Năng Hồi Máu, Tăng Phòng Thủ và Tăng Sát Thương cần 100 năng lượng thay vì 52, 72 và 92.</value></data>
+  <data name="FinishElfMasterTreePlugIn_Name" xml:space="preserve"><value>Hoàn thiện cây Master của Tiên Nữ</value></data>
+  <data name="FinishElfMasterTreePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này hoàn thiện cây Master của Tiên Nữ và sửa một số giá trị kỹ năng. Đồng thời thêm mũi tên phụ (thứ 4) còn thiếu cho một số cung/nỏ cấp cao.</value></data>
+  <data name="ScopeExtraProjectilesPlugIn_Name" xml:space="preserve"><value>Giới hạn mũi tên phụ theo kỹ năng</value></data>
+  <data name="ScopeExtraProjectilesPlugIn_Description" xml:space="preserve"><value>Mũi tên phụ của thông thạo Bắn Ba Tên chỉ áp dụng cho kỹ năng Bắn Ba Tên, còn việc trang bị một số cung/nỏ vẫn tăng cho mọi kỹ năng bắn nhiều tên.</value></data>
+  <data name="AddItemRegistrationAttributesUpdatePlugIn_Name" xml:space="preserve"><value>Thêm thuộc tính đăng ký vật phẩm</value></data>
+  <data name="AddItemRegistrationAttributesUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm dữ liệu cho các thuộc tính đăng ký vật phẩm.</value></data>
+  <data name="FixWingsDmgRatesUpdatePlugInBase_Name" xml:space="preserve"><value>Sửa tỉ lệ sát thương của cánh</value></data>
+  <data name="FixWingsDmgRatesUpdatePlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa giá trị bảng thưởng theo cấp về hấp thụ và tăng sát thương của cánh.</value></data>
+  <data name="FixLifeSwellEffectUpdatePlugIn_Name" xml:space="preserve"><value>Sửa hiệu ứng Tăng Sinh Lực</value></data>
+  <data name="FixLifeSwellEffectUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này đặt đúng thiết lập cho hiệu ứng Tăng Sinh Lực.</value></data>
+  <data name="AddPointsPerResetAttributePlugIn_Name" xml:space="preserve"><value>Thêm thuộc tính PointsPerReset</value></data>
+  <data name="AddPointsPerResetAttributePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm thuộc tính PointsPerReset.</value></data>
+  <data name="ChainLightningUpdatePlugIn_Name" xml:space="preserve"><value>Kỹ năng Sét Dây Chuyền</value></data>
+  <data name="ChainLightningUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này đặt đúng thiết lập cho kỹ năng Sét Dây Chuyền.</value></data>
+  <data name="FixDefenseCalcsPlugInBase_Name" xml:space="preserve"><value>Sửa cách tính phòng thủ</value></data>
+  <data name="FixDefenseCalcsPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa chỉ số nhân vật, hiệu ứng phép và dòng liên quan đến phòng thủ.</value></data>
+  <data name="FixDuelArenaSafezoneMapUpdate_Name" xml:space="preserve"><value>Sửa bản đồ vùng an toàn của Đấu Trường Tay Đôi</value></data>
+  <data name="FixDuelArenaSafezoneMapUpdate_Description" xml:space="preserve"><value>Đặt vùng an toàn của Đấu Trường Tay Đôi là Lorencia.</value></data>
+  <data name="AddMovementSpeedAttributesPlugInBase_Name" xml:space="preserve"><value>Thêm thuộc tính tốc độ di chuyển</value></data>
+  <data name="AddMovementSpeedAttributesPlugInBase_Description" xml:space="preserve"><value>Thêm cấu hình tốc độ di chuyển theo thuộc tính cho người chơi, quái vật, vật phẩm, hiệu ứng và bản đồ dưới nước.</value></data>
+  <data name="AddShieldRatioAttributesPlugIn_Name" xml:space="preserve"><value>Thêm thuộc tính tỉ lệ khiên</value></data>
+  <data name="AddShieldRatioAttributesPlugIn_Description" xml:space="preserve"><value>Thêm tỉ lệ sát thương vào khiên (SD) có thể cấu hình và ngưỡng vỡ khi vượt khiên.</value></data>
+  <data name="SystemConfigurationAddedPlugInBase_Name" xml:space="preserve"><value>Thêm cấu hình hệ thống</value></data>
+  <data name="SystemConfigurationAddedPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này thêm cấu hình hệ thống mới.</value></data>
+  <data name="AddKanturuDataUpdatePlugIn_Name" xml:space="preserve"><value>Thêm dữ liệu Kanturu</value></data>
+  <data name="AddKanturuDataUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm cấu hình sự kiện Tháp Tinh Luyện Kanturu.</value></data>
+  <data name="StandardizeEventEnterDurationPlugInBase_Name" xml:space="preserve"><value>Chuẩn hóa thời gian vào sự kiện</value></data>
+  <data name="StandardizeEventEnterDurationPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này nâng thời gian vào của các sự kiện dùng chung lối vào, như Huyết Lâu, Quảng Trường Quỷ và Kanturu, lên năm phút như mọi lối vào sự kiện vẫn thông báo.</value></data>
+  <data name="FixDrainLifeSkillUpdate_Name" xml:space="preserve"><value>Sửa kỹ năng Hút Sinh Lực</value></data>
+  <data name="FixDrainLifeSkillUpdate_Description" xml:space="preserve"><value>Cập nhật thuộc tính kỹ năng Hút Sinh Lực của Triệu Hồi Sư để nó hoạt động đúng.</value></data>
+  <data name="FinishRageFighterMasterTreePlugIn_Name" xml:space="preserve"><value>Hoàn thiện cây Master của Thiết Binh</value></data>
+  <data name="FinishRageFighterMasterTreePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này hoàn thiện cây Master của Thiết Binh và sửa một số giá trị kỹ năng.</value></data>
+  <data name="FixIgnoreDefenseSkillUpdatePlugIn_Name" xml:space="preserve"><value>Sửa kỹ năng Xuyên Phòng Thủ</value></data>
+  <data name="FixIgnoreDefenseSkillUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm định nghĩa hiệu ứng phép cho kỹ năng Xuyên Phòng Thủ.</value></data>
+  <data name="FixMaxManaAndAbilityJewelryOptionsUpdateSeason6_Name" xml:space="preserve"><value>Sửa dòng trang sức tăng % mana/AG tối đa</value></data>
+  <data name="FixMaxManaAndAbilityJewelryOptionsUpdateSeason6_Description" xml:space="preserve"><value>Bản cập nhật này sửa cách tính % tăng mana/AG tối đa từ dòng của Nhẫn Phép Thuật/Dây Chuyền Năng Lực</value></data>
+  <data name="AddRandomExperienceConfigAttributesPlugInBase_Name" xml:space="preserve"><value>Thêm thuộc tính cấu hình kinh nghiệm ngẫu nhiên</value></data>
+  <data name="AddRandomExperienceConfigAttributesPlugInBase_Description" xml:space="preserve"><value>Thêm các thuộc tính cấu hình kinh nghiệm ngẫu nhiên mới vào cấu hình game.</value></data>
+  <data name="FixCharStatsForceWavePlugInSeason6_Name" xml:space="preserve"><value>Sửa chỉ số nhân vật và kỹ năng Cường hóa Sóng Lực của Chúa Tể</value></data>
+  <data name="FixCharStatsForceWavePlugInSeason6_Description" xml:space="preserve"><value>Bản cập nhật này sửa một số giá trị chỉ số nhân vật và kỹ năng Master Cường hóa Sóng Lực của Chúa Tể.</value></data>
+  <data name="FixWarpLevelUpdatePlugIn_Name" xml:space="preserve"><value>Sửa mức giảm cấp dịch chuyển</value></data>
+  <data name="FixWarpLevelUpdatePlugIn_Description" xml:space="preserve"><value>Plugin này cập nhật LevelWarpRequirementReductionPercent cho Đấu Sĩ, Chúa Tể và Thiết Binh.</value></data>
+  <data name="FixSkillMultipliersPlugIn_Name" xml:space="preserve"><value>Sửa hệ số kỹ năng</value></data>
+  <data name="FixSkillMultipliersPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này sửa hệ số kỹ năng của Thiết Binh và thêm một số hệ số riêng cho từng kỹ năng.</value></data>
+  <data name="AddWhiteWizardInvasionMobsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm quái xâm lược Phù Thủy Trắng</value></data>
+  <data name="AddWhiteWizardInvasionMobsUpdatePlugIn_Description" xml:space="preserve"><value>Thêm Phù Thủy Trắng (135), Lính Yêu Tinh Hủy Diệt (136), Cung Thủ Yêu Tinh Hủy Diệt (137) và nhóm rơi đồ cho cơ sở dữ liệu hiện có.</value></data>
+  <data name="AddKalimaPlugIn_Name" xml:space="preserve"><value>Thêm Kalima</value></data>
+  <data name="AddKalimaPlugIn_Description" xml:space="preserve"><value>Thêm các vật phẩm cần để vào bản đồ Kalima.</value></data>
+  <data name="FixEventItemsDropFromMonstersUpdatePlugInBase_Name" xml:space="preserve"><value>Sửa DropsFromMonsters của vật phẩm sự kiện</value></data>
+  <data name="FixEventItemsDropFromMonstersUpdatePlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này sửa các vật phẩm sự kiện có DropsFromMonsters bằng true, khiến chúng rơi ở cấp 0 thay vì dùng DropItemGroups riêng.</value></data>
+  <data name="FixCharStatsForceWavePlugIn095d_Name" xml:space="preserve"><value>Sửa chỉ số nhân vật Pháp Sư và Đấu Sĩ</value></data>
+  <data name="FixCharStatsForceWavePlugIn095d_Description" xml:space="preserve"><value>Bản cập nhật này sửa hệ số nhanh nhẹn sang phòng thủ (Pháp Sư) và năng lượng cơ bản (Đấu Sĩ).</value></data>
+  <data name="FixHorseFenrirOptionsSoulBarrierPlugIn_Name" xml:space="preserve"><value>Sửa dòng Chiến Mã, Fenrir Vàng và hiệu ứng Kết Giới Linh Hồn</value></data>
+  <data name="FixHorseFenrirOptionsSoulBarrierPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm dòng Chiến Mã, sửa dòng Fenrir Vàng và hiệu ứng Kết Giới Linh Hồn.</value></data>
+  <data name="FixLevelDiv20ExcOptionUpdatePlugIn_Name" xml:space="preserve"><value>Sửa dòng hoàn hảo sát thương cấp/20</value></data>
+  <data name="FixLevelDiv20ExcOptionUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này sửa dòng hoàn hảo cộng cấp / 20 vào sát thương phép</value></data>
+  <data name="AddGuardsDataPlugIn_Name" xml:space="preserve"><value>Thêm dữ liệu NPC lính gác</value></data>
+  <data name="AddGuardsDataPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm dữ liệu cho NPC lính gác để chúng có thể tấn công và di chuyển.</value></data>
+  <data name="FixRageFighterMultipleHitSkillsPlugIn_Name" xml:space="preserve"><value>Sửa kỹ năng đánh nhiều đòn của Thiết Binh</value></data>
+  <data name="FixRageFighterMultipleHitSkillsPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm số đòn đánh còn thiếu cho các kỹ năng Đòn Kết Liễu, Đánh Hất Thú Dữ, Liên Hoàn Quyền, Rồng Gầm và Phát Bắn Phượng Hoàng của Thiết Binh, cùng hiệu ứng phép của chúng.</value></data>
+  <data name="FixChaosMixesPlugInSeason6_Name" xml:space="preserve"><value>Sửa thiết lập ghép Hỗn Nguyên và một số dòng</value></data>
+  <data name="FixChaosMixesPlugInSeason6_Description" xml:space="preserve"><value>Bản cập nhật này sửa thiết lập chế tạo Vũ khí Hỗn Nguyên, Cánh cấp 1, Dinorant, nâng cấp vật phẩm, Cánh cấp 2, Cánh cấp 3, Áo Choàng, thuốc SD, dòng Hộ Vệ và Secromicon; giá trị dòng giảm sát thương của Fenrir Xanh (bảo vệ); dòng phép của Nhẫn Phù Thủy; dòng Hộ Vệ của đồ cấp 380 cho Triệu Hồi Sư và Thiết Binh.</value></data>
+  <data name="AddFenrirMaterialDropGroupsUpdateSeason6_Name" xml:space="preserve"><value>Thêm nhóm rơi nguyên liệu Fenrir</value></data>
+  <data name="AddFenrirMaterialDropGroupsUpdateSeason6_Description" xml:space="preserve"><value>Thêm việc rơi Mảnh Giáp (5 %), Phước Lành Hộ Vệ (2 %) và Móng Vuốt Quái Thú (0.5 %) cho mọi quái ở Crywolf. Nguyên liệu đã rơi ở Crywolf qua nhóm khác sẽ được bỏ qua.</value></data>
+  <data name="AddGensRewardItemsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm vật phẩm thưởng Gens</value></data>
+  <data name="AddGensRewardItemsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm các hộp trang sức (14/141 đến 14/144) mà thành viên Gens nhận làm phần thưởng hằng tháng.</value></data>
+  <data name="FixVulcanusWarpIndexUpdatePlugIn_Name" xml:space="preserve"><value>Sửa chỉ số dịch chuyển Vulcanus</value></data>
+  <data name="FixVulcanusWarpIndexUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này sửa chỉ số điểm dịch chuyển Vulcanus thành 42, đúng như game client season 6 yêu cầu.</value></data>
+  <data name="FixFireScreamRequirementsUpdatePlugIn_Name" xml:space="preserve"><value>Sửa yêu cầu của Tiếng Thét Lửa</value></data>
+  <data name="FixFireScreamRequirementsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này sửa yêu cầu năng lượng và chỉ huy của kỹ năng Tiếng Thét Lửa thành 150 và 70. Trước đây hai giá trị bị đảo, nên Chúa Tể có dưới 150 chỉ huy học được kỹ năng nhưng không dùng được.</value></data>
+  <data name="AddCrywolfEventUpdatePlugIn_Name" xml:space="preserve"><value>Thêm sự kiện Crywolf</value></data>
+  <data name="AddCrywolfEventUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm quái của sự kiện Crywolf và điểm xuất hiện của chúng, để tượng và các tế đàn của pháo đài luôn có trên bản đồ, thêm điểm dịch chuyển tới pháo đài và địa hình của các trạng thái chiếm đóng.</value></data>
+  <data name="AddSmallWingsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm cánh và áo choàng nhỏ</value></data>
+  <data name="AddSmallWingsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm các cánh và áo choàng nhỏ còn thiếu của cửa hàng trong game: Áo Choàng Chúa Tể Nhỏ, Cánh Nguyền Rủa Nhỏ, Cánh Tiên Nhỏ, Cánh Thiên Đường Nhỏ, Cánh Satan Nhỏ và Áo Choàng Chiến Sĩ Nhỏ. Vật phẩm đã có cùng số hiệu được giữ nguyên.</value></data>
+  <data name="SetIntroducedGameVersionsPlugInBase_Name" xml:space="preserve"><value>Đặt phiên bản game của nội dung</value></data>
+  <data name="SetIntroducedGameVersionsPlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này đặt phiên bản game gốc mà bản đồ, lớp nhân vật, quái vật, vật phẩm và mini game được giới thiệu. Nhờ đó có thể bật hoặc tắt nội dung của từng phiên bản theo lô. Các phiên bản đã đặt được giữ nguyên.</value></data>
+  <data name="FixDinorantOptionNumbersPlugIn_Name" xml:space="preserve"><value>Sửa số hiệu dòng Dinorant</value></data>
+  <data name="FixDinorantOptionNumbersPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này gán cho mỗi dòng Dinorant một số hiệu riêng, là bit của nó trong trường dòng mà client cần.</value></data>
+  <data name="ConfigureNpcTalkPlugInsPlugIn_Name" xml:space="preserve"><value>Cấu hình NPC cho plugin hội thoại</value></data>
+  <data name="ConfigureNpcTalkPlugInsPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này cấu hình NPC cho các plugin xử lý việc nói chuyện với NPC, ví dụ NPC reset hoặc Tổng Lãnh Thiên Thần ở Huyết Lâu.</value></data>
+  <data name="AddIronKnightStabUpdatePlugIn_Name" xml:space="preserve"><value>Cho Hiệp Sĩ Sắt dùng đòn đâm</value></data>
+  <data name="AddIronKnightStabUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này cho Hiệp Sĩ Sắt ở Raklion tấn công bằng đòn đâm, được client hiển thị với hiệu ứng combo.</value></data>
+  <data name="FixFlameOfCondorDropLevelUpdatePlugIn_Name" xml:space="preserve"><value>Cho Ngọn Lửa Condor rơi ra</value></data>
+  <data name="FixFlameOfCondorDropLevelUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này bỏ cấp rơi của Ngọn Lửa Condor, vốn cao hơn cấp quái ở Doanh Trại Balgass nên vật phẩm không thể rơi.</value></data>
+  <data name="AddLorenMarketRaulJewelBundlePlugIn_Name" xml:space="preserve"><value>Thêm gộp ngọc ở Thợ kim hoàn Raul tại Chợ Loren</value></data>
+  <data name="AddLorenMarketRaulJewelBundlePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này cho Thợ kim hoàn Raul (546) ở Chợ Loren mở cửa sổ gộp ngọc, để gộp ngọc thành bó và tách bó, giống Lahap.</value></data>
+  <data name="MoveServerPortsOutOfDynamicRangePlugInBase_Name" xml:space="preserve"><value>Chuyển cổng máy chủ ra khỏi dải cổng động</value></data>
+  <data name="MoveServerPortsOutOfDynamicRangePlugInBase_Description" xml:space="preserve"><value>Bản cập nhật này chuyển cổng của các máy chủ game và máy chủ chat từ 55900 – 55999 sang 45900 – 45999 (ví dụ 55901 thành 45901 và 55980 thành 45980), vì các cổng cũ nằm trong dải cổng động của hệ điều hành và có thể đã bị dùng. Hãy chỉnh lại tường lửa, chuyển tiếp cổng và các file docker compose cho phù hợp.</value></data>
+  <data name="FixTransformationRingRulesUpdatePlugIn_Name" xml:space="preserve"><value>Sửa quy tắc nhẫn biến hình</value></data>
+  <data name="FixTransformationRingRulesUpdatePlugIn_Description" xml:space="preserve"><value>Yêu cầu nhân vật cấp 50 cho nhẫn biến hình cấp 3 đến 5 và thêm thưởng 20% máu tối đa của nhẫn Bò Tử Thần.</value></data>
+  <data name="AddRageFighterAncientSetsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm bộ Thần của Thiết Binh</value></data>
+  <data name="AddRageFighterAncientSetsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm bộ Thần Vega và Chamer của đồ Thiêng Liêng.</value></data>
+  <data name="ConfigureCastleSiegeGuardTalkPlugInsUpdatePlugIn_Name" xml:space="preserve"><value>Cấu hình lính gác Công thành</value></data>
+  <data name="ConfigureCastleSiegeGuardTalkPlugInsUpdatePlugIn_Description" xml:space="preserve"><value>Cận vệ ở cây cầu của bản đồ Công thành mở cửa sổ đăng ký, còn lính gác ở lối vào Vùng Đất Thử Thách trở thành NPC thụ động mở hộp thoại Vùng Đất Thử Thách.</value></data>
+  <data name="ConfigureIllusionTempleNpcTalkPlugInsUpdatePlugIn_Name" xml:space="preserve"><value>Cấu hình NPC Đền Ảo Ảnh</value></data>
+  <data name="ConfigureIllusionTempleNpcTalkPlugInsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật Đền Ảo Ảnh để trống NPC của tượng đá và hai kho vật phẩm trong cấu hình plugin hội thoại của chúng, nên nói chuyện với chúng không có tác dụng. Bản cập nhật này đặt các NPC còn trống.</value></data>
+  <data name="AddItemStatProfilesUpdatePlugIn_Name" xml:space="preserve">
+    <value>Thêm hồ sơ chỉ số vật phẩm</value>
+  </data>
+  <data name="AddItemStatProfilesUpdatePlugIn_Description" xml:space="preserve">
+    <value>Thêm hồ sơ chỉ số vật phẩm, lưu công thức vật phẩm (yêu cầu tăng thế nào, đồ hoàn hảo và đồ Thần được thêm gì) dưới dạng dữ liệu, và gán cho mỗi vật phẩm hồ sơ theo loại. Giá trị game tính ra vẫn như cũ; hồ sơ đã có và vật phẩm đã có hồ sơ được giữ nguyên.</value>
+  </data>
+  <data name="AddCraftingBonusPercentageAttributePlugInBase_Name" xml:space="preserve"><value>Thêm thuộc tính % thưởng chế tạo</value></data>
+  <data name="AddCraftingBonusPercentageAttributePlugInBase_Description" xml:space="preserve"><value>Thêm thuộc tính xác định số điểm phần trăm được cộng vào tỉ lệ thành công khi chế tạo vật phẩm.</value></data>
+  <data name="FixSeedSphereMaximumItemLevelUpdatePlugIn_Name" xml:space="preserve"><value>Sửa cấp vật phẩm tối đa của Cầu Hạt Giống</value></data>
+  <data name="FixSeedSphereMaximumItemLevelUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này đặt cấp vật phẩm tối đa của Cầu Hạt Giống bằng số dòng cao nhất của nguyên tố đó. Cấp vật phẩm của Cầu Hạt Giống quyết định dòng của nó, nên trước đây không tạo được Cầu Hạt Giống với dòng khác dòng đầu tiên, ví dụ bằng lệnh chat tạo vật phẩm.</value></data>
+  <data name="AddItemPriceDefinitionsPlugIn_Name" xml:space="preserve"><value>Thêm định nghĩa giá vật phẩm</value></data>
+  <data name="AddItemPriceDefinitionsPlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm định nghĩa giá của các vật phẩm đặc biệt như ngọc, thuốc và vé sự kiện, trước đây được viết cứng trong code. Nếu không có, các vật phẩm này được định giá như trang bị thông thường.</value></data>
+  <data name="AddCrystalSwordIceChanceUpdatePlugIn_Name" xml:space="preserve"><value>Thêm tỉ lệ băng của Kiếm Pha Lê</value></data>
+  <data name="AddCrystalSwordIceChanceUpdatePlugIn_Description" xml:space="preserve"><value>Thêm tỉ lệ băng của Kiếm Pha Lê, biến một đòn đánh thành kỹ năng băng.</value></data>
+  <data name="AddResetFruitsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm trái reset</value></data>
+  <data name="AddResetFruitsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm trái reset sức mạnh, nhanh nhẹn, thể lực, năng lượng và chỉ huy, giúp lấy lại điểm đã cộng vào một chỉ số và trả về thành điểm lên cấp. Các gói trong cửa hàng game chứa chúng được mở bán.</value></data>
+  <data name="AddFreeTicketItemsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm vé sự kiện miễn phí</value></data>
+  <data name="AddFreeTicketItemsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm vé miễn phí Quảng Trường Quỷ, Huyết Lâu, Đền Ảo Ảnh và Hỗn Nguyên Lâu, cho phép vào sự kiện ở mọi cấp. Các gói trong cửa hàng game chứa chúng được mở bán.</value></data>
+  <data name="AddGoblinBoxesUpdatePlugIn_Name" xml:space="preserve"><value>Thêm hộp vàng và hộp bạc</value></data>
+  <data name="AddGoblinBoxesUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm Chìa Khóa Vàng và Chìa Khóa Bạc, Hộp Vàng Niêm Phong và Hộp Bạc Niêm Phong (mở bằng chìa ở Goblin Hỗn Nguyên), cùng Hộp Vàng và Hộp Bạc cho ra vật phẩm hoặc tiền khi được vứt xuống. Các gói trong cửa hàng game chứa chìa khóa được mở bán.</value></data>
+  <data name="AddKalimaTicketUpdatePlugIn_Name" xml:space="preserve"><value>Thêm vé Kalima</value></data>
+  <data name="AddKalimaTicketUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm vé Kalima, mở cổng đến tầng Kalima phù hợp với cấp nhân vật. Các gói trong cửa hàng game chứa nó được mở bán.</value></data>
+  <data name="AddCashShopJeweleryUpdatePlugIn_Name" xml:space="preserve">
+    <value>Thêm nhẫn và dây chuyền cash shop</value>
+  </data>
+  <data name="AddCashShopJeweleryUpdatePlugIn_Description" xml:space="preserve">
+    <value>Bản cập nhật này thêm Nhẫn Phù Thủy Chết Chóc, các nhẫn Lam Ngọc, Hồng Ngọc, Hoàng Ngọc và Thạch Anh Tím, cùng dây chuyền Hồng Ngọc, Lục Bảo và Lam Ngọc của cửa hàng game, với thưởng cố định. Các gói của chúng chưa mở bán, vì cửa hàng bán chúng có thời hạn, điều chưa được hỗ trợ.</value>
+  </data>
+  <data name="AddLuckyItemsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm đồ may mắn</value></data>
+  <data name="AddLuckyItemsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm các bộ giáp may mắn, vé đồ may mắn và Ngọc Mở Rộng, Ngọc Thăng Cấp. David ở Xứ Tiên đổi vé lấy giáp may mắn hợp với lớp nhân vật. Các gói trong cửa hàng game chứa vé được mở bán.</value></data>
+  <data name="AddBuffItemsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm vật phẩm hỗ trợ</value></data>
+  <data name="AddBuffItemsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm ấn, cuộn giấy, thuốc tiên và hào quang của cửa hàng game, tạo hiệu ứng có thời hạn khi dùng. Vật phẩm đã có cùng số hiệu được giữ nguyên.</value></data>
+  <data name="AddElitePotionsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm thuốc thượng hạng</value></data>
+  <data name="AddElitePotionsUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm thuốc hồi máu, mana và SD thượng hạng của cửa hàng game, hồi máu, mana hoặc khiên ngay lập tức. Các gói trong cửa hàng game chứa chúng được mở bán.</value></data>
+  <data name="AddCraftingTalismansUpdatePlugIn_Name" xml:space="preserve"><value>Thêm bùa chế tạo</value></data>
+  <data name="AddCraftingTalismansUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm Bùa May Mắn, tăng tỉ lệ thành công khi chế tạo thêm số phần trăm bằng độ bền của bùa, và Bùa Ghép Hỗn Nguyên, giữ lại vật phẩm khi ép đồ +10 đến +15 thất bại. Chúng được thêm vào các công thức chấp nhận chúng, và các gói trong cửa hàng game chứa chúng được mở bán.</value></data>
+  <data name="FixMurenRingOfFireBonusPlugIn_Name" xml:space="preserve"><value>Sửa thưởng Nhẫn Lửa của bộ Muren</value></data>
+  <data name="FixMurenRingOfFireBonusPlugIn_Description" xml:space="preserve"><value>Trả lại thưởng năng lượng cho Nhẫn Lửa của bộ Thần Muren, vốn bị khởi tạo thành thể lực.</value></data>
+  <data name="RestrictWarpsOutsideOfOriginalWarpWindowPlugIn_Name" xml:space="preserve"><value>Giới hạn điểm dịch chuyển ngoài cửa sổ dịch chuyển gốc</value></data>
+  <data name="RestrictWarpsOutsideOfOriginalWarpWindowPlugIn_Description" xml:space="preserve"><value>Các điểm dịch chuyển mà client gốc không có trong cửa sổ dịch chuyển (Crywolf, Chợ Loren và điểm LaCleon thứ hai) chỉ dành cho GM.</value></data>
+  <data name="FixDestroyPhantomArmorNamesPlugIn_Name" xml:space="preserve"><value>Sửa tên giáp Hủy Diệt và Bóng Ma</value></data>
+  <data name="FixDestroyPhantomArmorNamesPlugIn_Description" xml:space="preserve"><value>Đổi lại tên của bộ giáp Bóng Ma (47) và Hủy Diệt (48) cùng thưởng bộ của chúng, vốn bị khởi tạo nhầm tên của nhau, và sửa lỗi chính tả "Destory".</value></data>
+  <data name="HideSkillEffectTimesPlugIn_Name" xml:space="preserve"><value>Ẩn thời gian hiệu ứng kỹ năng</value></data>
+  <data name="HideSkillEffectTimesPlugIn_Description" xml:space="preserve"><value>Tắt việc gửi thời lượng của các hiệu ứng kỹ năng mà dữ liệu Season 6 có gửi: Mũi Tên Vô Tận và giảm phòng thủ của Chém Lửa và Đánh Hất Thú Dữ. Game gốc không hiện thời gian cho hiệu ứng kỹ năng. Thiết lập hiện tại bị ghi đè, kể cả thiết lập đặt ở trang thời gian hiệu ứng.</value></data>
+  <data name="AddSantaVillageInvitationUpdatePlugIn_Name" xml:space="preserve"><value>Thêm thư mời đến Làng Ông Già Noel</value></data>
+  <data name="AddSantaVillageInvitationUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm thư mời đến Làng Ông Già Noel, đưa người chơi đến Làng Ông Già Noel, và một cổng xuất hiện tới làng.</value></data>
+  <data name="AddHitShockSettingsPlugIn_Name" xml:space="preserve"><value>Thêm thiết lập choáng khi trúng đòn</value></data>
+  <data name="AddHitShockSettingsPlugIn_Description" xml:space="preserve"><value>Thêm thiết lập toàn cục về tỉ lệ choáng khi trúng đòn và ngưỡng sát thương, cùng đánh dấu Uniria để người chơi cưỡi Uniria không bị choáng khi trúng đòn.</value></data>
+  <data name="FixKanturuRuins3LandingUpdatePlugIn_Name" xml:space="preserve"><value>Sửa vùng đáp xuống Tàn Tích Kanturu 3</value></data>
+  <data name="FixKanturuRuins3LandingUpdatePlugIn_Description" xml:space="preserve"><value>Thu hẹp vùng đáp gốc của điểm dịch chuyển Tàn Tích Kanturu 3 vào địa hình đi được. Đích đến đã tùy chỉnh và các thiết lập không liên quan được giữ nguyên.</value></data>
+  <data name="AddSealItemDropRateUpdatePlugIn_Name" xml:space="preserve"><value>Thêm tỉ lệ rơi đồ của ấn</value></data>
+  <data name="AddSealItemDropRateUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm tỉ lệ rơi đồ 150 % cho Ấn Phú Quý, Ấn Thần Thánh và Ấn Phú Quý Bậc Thầy, và thêm Ấn Phú Quý thứ hai (13/116) chỉ tăng tỉ lệ rơi đồ.</value></data>
+  <data name="AddTalismanOfMobilityUpdatePlugIn_Name" xml:space="preserve"><value>Thêm Bùa Di Chuyển</value></data>
+  <data name="AddTalismanOfMobilityUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm Bùa Di Chuyển, lưu một vị trí và đưa nhân vật quay về đó. Các gói trong cửa hàng game chứa nó được mở bán.</value></data>
+  <data name="AddCustomItemsDkUpdatePlugIn_Name" xml:space="preserve"><value>Thêm đồ custom DK (đợt 1)</value></data>
+  <data name="AddCustomItemsDkUpdatePlugIn_Description" xml:space="preserve"><value>Thêm bộ giáp Celestial Dragon, cánh Wing of Celestial Dragon và pet Celestial Spirit cho DK.</value></data>
+  <data name="AdjustIceArrowFreezeDurationUpdatePlugIn_Name" xml:space="preserve"><value>Chỉnh thời gian đóng băng của Mũi Tên Băng</value></data>
+  <data name="AdjustIceArrowFreezeDurationUpdatePlugIn_Description" xml:space="preserve"><value>Kéo dài thời gian đóng băng mặc định của Mũi Tên Băng và thêm việc giảm thời gian khi đánh trúng. Thời gian đã tùy chỉnh được giữ nguyên. Đồng thời căn chỉnh Cường hóa Mũi Tên Băng, Liên Hoàn Quyền, Đòn Hủy Diệt và Độc theo hiệu ứng phép của kỹ năng gốc.</value></data>
+  <data name="FieldMonsterSpawnsUpdatePlugInSeason6_Name" xml:space="preserve"><value>Điểm xuất hiện quái ngoài bản đồ thường Season 6</value></data>
+  <data name="FieldMonsterSpawnsUpdatePlugInSeason6_Description" xml:space="preserve"><value>Đưa điểm xuất hiện quái của các bản đồ thường về dữ liệu Season 6: Devias, Noria và Xứ Tiên dùng bố cục vùng nhỏ và điểm đơn thay vì chia bản đồ làm bốn, có nhện ở Noria và Xứ Tiên. Thêm điểm xuất hiện còn thiếu ở Hầm Ngục, Tháp Lạc Lối, Icarus, Kalima 3, 6 và 7, Vùng Đất Thử Thách, Aida, Pháo Đài Crywolf, Di Tích Kanturu và Doanh Trại Balgass, bỏ điểm thừa, và sửa điểm sai tọa độ ở Pháo Đài Crywolf, Doanh Trại Balgass, Đầm Lầy Tĩnh Lặng, Vulcanus và Karutan. Đồng thời bỏ các điểm xuất hiện quái trùng ở Hầm Ngục (254) và Tháp Lạc Lối (2). Điểm xuất hiện đã tùy chỉnh của quái ngoài Devias, Noria và Xứ Tiên bị ghi đè.</value></data>
+  <data name="FieldMonsterSpawnsUpdatePlugInBase_Name" xml:space="preserve"><value>Điểm xuất hiện quái ngoài bản đồ thường Season 6</value></data>
+  <data name="FieldMonsterSpawnsUpdatePlugInBase_Description" xml:space="preserve"><value>Đưa điểm xuất hiện quái của các bản đồ thường về dữ liệu Season 6, mà phiên bản này cũng dùng: Devias và Noria dùng bố cục vùng nhỏ và điểm đơn thay vì chia bản đồ làm bốn, không có nhện của Season 6. Thêm điểm xuất hiện còn thiếu ở Hầm Ngục, Tháp Lạc Lối và Icarus, bỏ điểm thừa. Đồng thời bỏ các điểm xuất hiện quái trùng ở Hầm Ngục (254) và Tháp Lạc Lối (2). Điểm xuất hiện đã tùy chỉnh của quái ngoài Devias và Noria bị ghi đè.</value></data>
+  <data name="MonsterStatsUpdatePlugInBase_Name" xml:space="preserve"><value>Chỉ số quái Season 6</value></data>
+  <data name="MonsterStatsUpdatePlugInBase_Description" xml:space="preserve"><value>Đặt cấp, máu, sát thương, phòng thủ, tỉ lệ tấn công và phòng thủ, tầm đánh, độ trễ và thời gian hồi sinh của quái theo dữ liệu Season 6, mà phiên bản này cũng dùng. Sửa quái ngoài bản đồ, quái xâm lược và lính gác, và ở Season 6 là Hỗn Nguyên Lâu 4 và 7 cùng Quảng Trường Quỷ 7. Các giá trị đã tùy chỉnh của những chỉ số này bị ghi đè. Ở Season 6, đổi tên quái 275 ở Kalima 7 từ "Illusion of Kundun 7" thành "Kundun".</value></data>
+  <data name="MonsterResistancesUpdatePlugInBase_Name" xml:space="preserve"><value>Kháng nguyên tố của quái</value></data>
+  <data name="MonsterResistancesUpdatePlugInBase_Description" xml:space="preserve"><value>Đổi kháng nguyên tố của quái sang số nguyên từ 0 đến 255 như phép kiểm tra kháng cần; trước đây quái chỉ kháng hiệu ứng băng, độc và sét ở khoảng 1 đến 2 % số đòn. Sửa các kháng mà việc nhập dữ liệu quái gán nhầm nguyên tố (băng và độc bị đảo, sét lưu thành nước) và đặt giá trị Season 6. Kháng đã tùy chỉnh được đổi sang thang mới nhưng không bị thay đổi khác.</value></data>
+  <data name="AddProtectionTalismansUpdatePlugIn_Name" xml:space="preserve"><value>Thêm bùa bảo vệ</value></data>
+  <data name="AddProtectionTalismansUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm Bùa Hộ Vệ, bảo vệ khỏi hình phạt khi chết, và Bùa Bảo Vệ Vật Phẩm, giữ độ bền của đồ đang trang bị.</value></data>
+  <data name="FixCrywolfGateTerrainUpdatePlugIn_Name" xml:space="preserve"><value>Sửa lối vào Crywolf ở Thung Lũng Loren</value></data>
+  <data name="FixCrywolfGateTerrainUpdatePlugIn_Description" xml:space="preserve"><value>Cho phép đi qua lối vào phía nam của cổng đến Pháo Đài Crywolf ở Thung Lũng Loren, lối người chơi dùng ngoài giờ Công thành. Lối phía bắc và mọi ô khác được giữ nguyên.</value></data>
+  <data name="AddTalismanOfResurrectionUpdatePlugIn_Name" xml:space="preserve"><value>Thêm Bùa Hồi Sinh</value></data>
+  <data name="AddTalismanOfResurrectionUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm Bùa Hồi Sinh, cho người chơi đã chết hồi sinh ngay tại chỗ chết. Các gói trong cửa hàng game chứa nó được mở bán.</value></data>
+  <data name="AddLuckyCoinUpdatePlugIn_Name" xml:space="preserve"><value>Thêm đồng xu may mắn</value></data>
+  <data name="AddLuckyCoinUpdatePlugIn_Description" xml:space="preserve"><value>Bản cập nhật này thêm đồng xu may mắn, được đăng ký hoặc đổi lấy vật phẩm ở NPC Delgado tại Devias, và mở hộp thoại đồng xu may mắn của ông ấy.</value></data>
+  <data name="AddGladiatorsHonorUpdatePlugIn_Name" xml:space="preserve">
+    <value>Thêm Danh Dự Đấu Sĩ</value>
+  </data>
+  <data name="AddGladiatorsHonorUpdatePlugIn_Description" xml:space="preserve">
+    <value>Bản cập nhật này thêm Danh Dự Đấu Sĩ, tăng 20 % kinh nghiệm ở Vulcanus trong 30 phút.</value>
+  </data>
+  <data name="AddRentalItemRulesUpdatePlugIn_Name" xml:space="preserve">
+    <value>Bán vật phẩm thuê của cash shop</value>
+  </data>
+  <data name="AddRentalItemRulesUpdatePlugIn_Description" xml:space="preserve">
+    <value>Bản cập nhật này mở bán thú cưng, nhẫn, dây chuyền và cánh nhỏ có thời hạn của cash shop, được giao dưới dạng vật phẩm hết hạn, và cho phép bán chúng cho NPC sau khi hết hạn với giá cố định thấp mà client hiển thị.</value>
+  </data>
+  <data name="NpcSpawnsUpdatePlugInSeason6_Name" xml:space="preserve"><value>Điểm xuất hiện NPC Season 6</value></data>
+  <data name="NpcSpawnsUpdatePlugInSeason6_Description" xml:space="preserve"><value>Đưa NPC về vị trí và hướng nhìn Season 6 (Lorencia, Devias, Noria, Đấu Trường, Atlans, Xứ Tiên, Aida, Pháo Đài Crywolf, Thung Lũng Loren, Karutan, Kanturu và Đền Ảo Ảnh), thêm Lính Tiên còn thiếu ở Devias, hai Lính Tiên còn thiếu ở Noria và Cung Thủ Vàng ở Devias, và bỏ các NPC mà Season 6 không có: các Cô Bán Thuốc ở Noria và Tháp Lạc Lối, các Hộ Vệ An Toàn ở Tháp Lạc Lối, Đấu Trường và Atlans, lính gác ở 114/125 và Cung Thủ Vàng ở Lorencia của các phiên bản cũ; Lugard, Tu Sĩ Devin và Mirage ở Devias, mà Season 6 chỉ có ở Xứ Tiên và Pháo Đài Crywolf; và Vương Miện thứ hai ở Thung Lũng Loren. Vị trí và hướng đã tùy chỉnh của các NPC này bị ghi đè.</value></data>
+  <data name="IllusionTempleDataUpdatePlugIn_Name" xml:space="preserve">
+    <value>Dữ liệu Đền Ảo Ảnh</value>
+  </data>
+  <data name="IllusionTempleDataUpdatePlugIn_Description" xml:space="preserve">
+    <value>Bản cập nhật này tạo dữ liệu cấu hình cho sự kiện Đền Ảo Ảnh và gán hộp thoại sự kiện cho NPC Mirage. Nếu vật phẩm 13/50 và 13/51 bị đảo dữ liệu (Cuộn Giấy Máu và Giao Ước Pháp Sư Ảo Ảnh), nó trả lại dữ liệu gốc: tên, kích thước, độ bền, cấp và việc rơi, nhóm rơi đồ, vé đền và hàng của thương nhân cho 13/51. Nếu cả hai đã có tên gốc nhưng kích thước vẫn bị đảo, Hầu bàn Lumen bán 13/51 thay vì 13/50, hoặc nhóm rơi của giao ước chứa 13/51 thay vì 13/50, nó đặt lại kích thước gốc, trỏ vé đền của 13/50 sang 13/51, và chỉ chuyển các mặt hàng đó của Hầu bàn Lumen và nhóm rơi của giao ước từ 13/51 sang 13/50. Cuộn Giấy Máu mà bạn thêm cạnh giao ước được giữ nguyên. Nếu chỉ một trong hai có tên bị đảo, nó không thay đổi gì. Các tham chiếu đến hai vật phẩm này do bạn tự thêm (chế tạo, nhiệm vụ, rơi đồ, thiết lập plugin) giữ nguyên: hãy kiểm tra lại sau khi cập nhật.</value>
+  </data>
+  <data name="NpcSpawnsUpdatePlugIn075_Name" xml:space="preserve"><value>Điểm xuất hiện NPC 0.75</value></data>
+  <data name="NpcSpawnsUpdatePlugIn075_Description" xml:space="preserve"><value>Đưa NPC của 0.75 về dữ liệu Season 6: bỏ hai Cô Bán Thuốc ở Noria, Cô Bán Thuốc và Hộ Vệ An Toàn ở Tháp Lạc Lối, các Hộ Vệ An Toàn ở Đấu Trường và Atlans và Lính Gác Nỏ ở 114/125 tại Lorencia, và chuyển Quả Bóng cùng Lính Gác Đấu Trường về vị trí Season 6.</value></data>
+  <data name="NpcSpawnsUpdatePlugIn095d_Name" xml:space="preserve"><value>Điểm xuất hiện NPC 0.95d</value></data>
+  <data name="NpcSpawnsUpdatePlugIn095d_Description" xml:space="preserve"><value>Đưa NPC của 0.95d về dữ liệu Season 6: bỏ hai Cô Bán Thuốc ở Noria, Cô Bán Thuốc và Hộ Vệ An Toàn ở Tháp Lạc Lối, các Hộ Vệ An Toàn ở Đấu Trường và Atlans và Lính Gác Nỏ ở 114/125 tại Lorencia, chuyển Quả Bóng cùng Lính Gác Đấu Trường về vị trí Season 6 và Cung Thủ Vàng từ Lorencia sang Devias (226/66).</value></data>
+  <data name="AddSocketCountTablesUpdatePlugIn_Name" xml:space="preserve"><value>Bảng số lỗ socket</value></data>
+  <data name="AddSocketCountTablesUpdatePlugIn_Description" xml:space="preserve"><value>Đồ socket thường rơi với một lỗ, hiếm khi có ba (năm với vũ khí hai tay), thay vì bất kỳ số lỗ nào đến tối đa với cùng tỉ lệ. Nâng số lỗ tối đa của đồ socket lên năm; các bảng giới hạn việc rơi. Đồ socket đã có bảng số lỗ được giữ nguyên.</value></data>
+  <data name="AddFigurinesAndCharmsUpdatePlugIn_Name" xml:space="preserve">
+    <value>Thêm tượng nhỏ và bùa</value>
+  </data>
+  <data name="AddFigurinesAndCharmsUpdatePlugIn_Description" xml:space="preserve">
+    <value>Bản cập nhật này thêm Tượng Chim Ưng, Tượng Dê và Bùa Gỗ Sồi, Bùa Gỗ Phong (Vàng), cho thưởng khi đặt trong hòm đồ.</value>
+  </data>
+  <data name="AddLordsMixUpdatePlugIn_Name" xml:space="preserve">
+    <value>Lord's Mix</value>
+  </data>
+  <data name="AddLordsMixUpdatePlugIn_Description" xml:space="preserve">
+    <value>Thêm Lord's Mix cho trưởng lão lâu đài: mỗi ngày một lần, chủ bang hội sở hữu thành ghép 30 Ngọc Hộ Vệ, một Ngọc Ước Nguyện (gói) và một Ngọc Tâm Linh (gói) (mỗi gói 30 viên) và 1,000,000,000 zen thành một vũ khí hoặc giáp hoàn hảo có hai đến bốn dòng hoàn hảo, hoặc một món thường. Đặt giới hạn một lần ghép mỗi ngày nếu chưa có giới hạn.</value>
+  </data>
+  <data name="AddWornHorseshoeUpdatePlugIn_Name" xml:space="preserve">
+    <value>Thêm móng ngựa mòn</value>
+  </data>
+  <data name="AddWornHorseshoeUpdatePlugIn_Description" xml:space="preserve">
+    <value>Bản cập nhật này thêm Móng Ngựa Mòn, tăng 20 % tỉ lệ rơi đồ khi đặt trong hòm đồ.</value>
+  </data>
+  <data name="FixMiniGameZenDropsUpdatePlugIn_Name" xml:space="preserve">
+    <value>Sửa zen rơi trong mini game</value>
+  </data>
+  <data name="FixMiniGameZenDropsUpdatePlugIn_Description" xml:space="preserve">
+    <value>Zen của quái bị giết trong mini game rơi ra như mọi nơi khác thay vì được cộng thẳng vào hòm đồ. Bản cập nhật này bỏ zen rơi ở các bản đồ mà quái không cho zen (Quảng Trường Quỷ, Đền Ảo Ảnh) và đánh dấu quái sự kiện không rơi zen (Doppelganger, Hộ Vệ Hoàng Gia, Kanturu).</value>
+  </data>
+  <data name="DevilSquareRewardTiersUpdatePlugIn_Name" xml:space="preserve">
+    <value>Phần thưởng Quảng Trường Quỷ cho mọi hạng</value>
+  </data>
+  <data name="DevilSquareRewardTiersUpdatePlugIn_Description" xml:space="preserve">
+    <value>Cấu hình phần thưởng Quảng Trường Quỷ theo bậc, để mọi người chơi có hạng đều được thưởng thay vì chỉ hạng 1 đến 4: tối đa sáu người theo hạng, nhiều hơn thì theo phần trăm hạng. Mức thưởng của hạng 1 đến 4 được giữ làm mức thưởng của bậc 1 đến 4.</value>
+  </data>
+</root>

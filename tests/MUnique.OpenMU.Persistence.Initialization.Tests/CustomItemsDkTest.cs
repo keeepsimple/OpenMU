@@ -176,19 +176,41 @@ internal class CustomItemsDkTest
     {
         foreach (var group in ArmorGroups)
         {
-            Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = group, Number = 100 }), Is.True);
-            Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = group, Number = 29 }), Is.False);
+            foreach (var number in new short[] { 77, 80, 90 })
+            {
+                Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = group, Number = number }), Is.True, $"{group}/{number}");
+            }
+
+            foreach (var number in new short[] { 29, 76, 91, 100 })
+            {
+                Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = group, Number = number }), Is.False, $"{group}/{number}");
+            }
         }
 
-        Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 12, Number = 200 }), Is.True);
-        Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 13, Number = 200 }), Is.True);
+        Assert.That(CustomItemNumbers.ArmorNumber, Is.EqualTo(80));
+        Assert.That(CustomItemNumbers.WingNumber, Is.EqualTo(247));
+        Assert.That(CustomItemNumbers.PetNumber, Is.EqualTo(200));
+        foreach (var number in new short[] { 243, 247, 250 })
+        {
+            Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 12, Number = number }), Is.True);
+            Assert.That(CustomItemNumbers.IsCustomWing(new ItemDefinition { Group = 12, Number = number }), Is.True);
+            Assert.That(CustomItemNumbers.IsCustomPet(new ItemDefinition { Group = 12, Number = number }), Is.False);
+        }
+
+        foreach (var number in new short[] { 191, 200, 209 })
+        {
+            Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 13, Number = number }), Is.True);
+            Assert.That(CustomItemNumbers.IsCustomPet(new ItemDefinition { Group = 13, Number = number }), Is.True);
+            Assert.That(CustomItemNumbers.IsCustomWing(new ItemDefinition { Group = 13, Number = number }), Is.False);
+        }
+
+        Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 12, Number = 200 }), Is.False);
         Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 12, Number = 36 }), Is.False);
+        Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 12, Number = 251 }), Is.False);
+        Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 13, Number = 190 }), Is.False);
+        Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 13, Number = 210 }), Is.False);
         Assert.That(CustomItemNumbers.IsCustom(new ItemDefinition { Group = 13, Number = 64 }), Is.False);
         Assert.That(CustomItemNumbers.IsCustom(null), Is.False);
-        Assert.That(CustomItemNumbers.IsCustomWing(new ItemDefinition { Group = 12, Number = 200 }), Is.True);
-        Assert.That(CustomItemNumbers.IsCustomWing(new ItemDefinition { Group = 13, Number = 200 }), Is.False);
-        Assert.That(CustomItemNumbers.IsCustomPet(new ItemDefinition { Group = 13, Number = 200 }), Is.True);
-        Assert.That(CustomItemNumbers.IsCustomPet(new ItemDefinition { Group = 12, Number = 200 }), Is.False);
     }
 
     private static ItemDefinition? Find(GameConfiguration configuration, byte group, short number)

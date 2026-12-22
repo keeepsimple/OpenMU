@@ -8,21 +8,25 @@ using MUnique.OpenMU.DataModel.Configuration.Items;
 
 /// <summary>
 /// The numbers of the custom items, which don't exist in the original game.
+/// The ranges are reserved for custom items, free in both the client item.bmd and the server data.
 /// </summary>
 public static class CustomItemNumbers
 {
     /// <summary>
     /// The number of the custom armor pieces (item groups 7 to 11).
+    /// Reserved range for custom armor pieces: 77 to 90.
     /// </summary>
-    public const short ArmorNumber = 100;
+    public const short ArmorNumber = 80;
 
     /// <summary>
     /// The number of the custom wing (item group 12).
+    /// Reserved range for custom wings: 243 to 250.
     /// </summary>
-    public const short WingNumber = 200;
+    public const short WingNumber = 247;
 
     /// <summary>
     /// The number of the custom pet (item group 13).
+    /// Reserved range for custom pets: 191 to 209.
     /// </summary>
     public const short PetNumber = 200;
 
@@ -30,24 +34,24 @@ public static class CustomItemNumbers
     /// Determines whether the item is a custom item.
     /// </summary>
     /// <param name="definition">The item definition.</param>
-    /// <returns><c>true</c>, if the item is a custom armor piece, wing or pet.</returns>
+    /// <returns><c>true</c>, if the item is in the reserved range of custom armor pieces, wings or pets.</returns>
     public static bool IsCustom(ItemDefinition? definition)
     {
         return definition is { } item
-            && (item is { Group: >= 7 and <= 11, Number: >= ArmorNumber } || IsCustomWing(item) || IsCustomPet(item));
+            && (item is { Group: >= 7 and <= 11, Number: >= 77 and <= 90 } || IsCustomWing(item) || IsCustomPet(item));
     }
 
     /// <summary>
-    /// Determines whether the item is the custom wing.
+    /// Determines whether the item is in the reserved range of custom wings.
     /// </summary>
     /// <param name="definition">The item definition.</param>
     /// <returns><c>true</c>, if the item is a custom wing.</returns>
-    public static bool IsCustomWing(ItemDefinition? definition) => definition is { Group: 12, Number: >= WingNumber };
+    public static bool IsCustomWing(ItemDefinition? definition) => definition is { Group: 12, Number: >= 243 and <= 250 };
 
     /// <summary>
-    /// Determines whether the item is the custom pet.
+    /// Determines whether the item is in the reserved range of custom pets.
     /// </summary>
     /// <param name="definition">The item definition.</param>
     /// <returns><c>true</c>, if the item is a custom pet.</returns>
-    public static bool IsCustomPet(ItemDefinition? definition) => definition is { Group: 13, Number: >= PetNumber };
+    public static bool IsCustomPet(ItemDefinition? definition) => definition is { Group: 13, Number: >= 191 and <= 209 };
 }

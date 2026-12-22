@@ -268,7 +268,7 @@ internal class ItemStatProfilesDataTest
             ("copied helm", Create(7, 200, helmSlot), BuiltInItemStatProfiles.Armor),
             ("second wing", Create(12, 3, wingsSlot), BuiltInItemStatProfiles.SecondTierWing),
             ("unknown wing", Create(12, 150, wingsSlot), ItemStatProfile.DefaultName),
-            ("custom wing", Create(12, 200, wingsSlot), BuiltInItemStatProfiles.ThirdTierWing),
+            ("custom wing", Create(12, 247, wingsSlot), BuiltInItemStatProfiles.ThirdTierWing),
             ("orb", Create(12, 201, null, null, (Stats.TotalEnergy, 100, null)), BuiltInItemStatProfiles.Orb),
             ("jewel", Create(12, 202, null), ItemStatProfile.DefaultName),
             ("scroll", Create(15, 200, null, null, (Stats.Level, 50, null)), BuiltInItemStatProfiles.Scroll),

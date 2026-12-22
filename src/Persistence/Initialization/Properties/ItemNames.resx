@@ -2499,4 +2499,13 @@
   <data name="CapeOfCelestialPhoenix" xml:space="preserve">
     <value>Cape of Celestial Phoenix</value>
   </data>
+  <data name="EarringOfVitality" xml:space="preserve">
+    <value>Earring of Vitality</value>
+  </data>
+  <data name="EarringOfFury" xml:space="preserve">
+    <value>Earring of Fury</value>
+  </data>
+  <data name="CelestialEarring" xml:space="preserve">
+    <value>Celestial Earring</value>
+  </data>
 </root>

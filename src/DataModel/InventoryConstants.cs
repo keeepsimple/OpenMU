@@ -85,6 +85,17 @@ public static class InventoryConstants
     public static readonly byte Ring2Slot = 11;
 
     /// <summary>
+    /// The left earring inventory slot index.
+    /// It's outside of the range of the other equippable slots, because their indexes position the stored items.
+    /// </summary>
+    public static readonly byte EarringLeftSlot = 236;
+
+    /// <summary>
+    /// The right earring inventory slot index.
+    /// </summary>
+    public static readonly byte EarringRightSlot = 237;
+
+    /// <summary>
     /// The size of a row.
     /// </summary>
     public static readonly int RowSize = 8;
@@ -161,6 +172,18 @@ public static class InventoryConstants
     /// The number of warehouse item slots.
     /// </summary>
     public static readonly byte WarehouseSize = (byte)(WarehouseRows * RowSize);
+
+    /// <summary>
+    /// Determines whether the slot is one of the slots of worn items: the equippable slots and the earring slots.
+    /// </summary>
+    /// <param name="slot">The inventory slot index.</param>
+    /// <returns><c>true</c>, if an item in this slot is worn.</returns>
+    public static bool IsEquippedSlot(int slot)
+    {
+        return (slot >= FirstEquippableItemSlotIndex && slot <= LastEquippableItemSlotIndex)
+            || slot == EarringLeftSlot
+            || slot == EarringRightSlot;
+    }
 
     /// <summary>
     /// Gets the size of the inventory with the specified number of extensions.

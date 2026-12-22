@@ -2313,4 +2313,13 @@
   <data name="CelestialSpirit" xml:space="preserve">
     <value>Himmlischer Geist</value>
   </data>
+  <data name="EarringOfVitality" xml:space="preserve">
+    <value>Ohrring der Vitalität</value>
+  </data>
+  <data name="EarringOfFury" xml:space="preserve">
+    <value>Ohrring der Wut</value>
+  </data>
+  <data name="CelestialEarring" xml:space="preserve">
+    <value>Himmlischer Ohrring</value>
+  </data>
 </root>

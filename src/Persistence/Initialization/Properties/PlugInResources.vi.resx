@@ -526,4 +526,6 @@
   </data>
   <data name="UpdateWorldBossRaidDefaultsUpdatePlugIn_Name" xml:space="preserve"><value>Cập nhật mặc định World Boss (lịch 24h, boss hiếm, quà custom)</value></data>
   <data name="UpdateWorldBossRaidDefaultsUpdatePlugIn_Description" xml:space="preserve"><value>Đặt mặc định mới của World Boss cho cơ sở dữ liệu còn giữ mặc định cũ: lịch mỗi giờ thay vì mỗi 4 giờ, boss cao cấp xuất hiện hiếm hơn và quà vật phẩm custom của Kundun. Các giá trị đã được chỉnh trong trang quản trị sẽ được giữ nguyên.</value></data>
+  <data name="AddEarringsUpdatePlugIn_Name" xml:space="preserve"><value>Thêm khuyên tai</value></data>
+  <data name="AddEarringsUpdatePlugIn_Description" xml:space="preserve"><value>Thêm loại ô khuyên tai và các khuyên tai custom: Khuyên Sinh Lực, Khuyên Cuồng Nộ và Khuyên Thiên Giới. Cần bản cập nhật đồ custom cho mọi class.</value></data>
 </root>

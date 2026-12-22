@@ -2499,4 +2499,13 @@
   <data name="CapeOfCelestialPhoenix" xml:space="preserve">
     <value>天凤凰披风</value>
   </data>
+  <data name="EarringOfVitality" xml:space="preserve">
+    <value>活力耳环</value>
+  </data>
+  <data name="EarringOfFury" xml:space="preserve">
+    <value>狂怒耳环</value>
+  </data>
+  <data name="CelestialEarring" xml:space="preserve">
+    <value>天界耳环</value>
+  </data>
 </root>

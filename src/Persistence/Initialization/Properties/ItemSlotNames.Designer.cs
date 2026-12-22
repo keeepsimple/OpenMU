@@ -132,5 +132,12 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("Wings", resourceCulture);
             }
         }
+
+        /// <summary>Gets Earring from the configuration name resources.</summary>
+        public static string Earring {
+            get {
+                return ResourceManager.GetString("Earring", resourceCulture);
+            }
+        }
     }
 }

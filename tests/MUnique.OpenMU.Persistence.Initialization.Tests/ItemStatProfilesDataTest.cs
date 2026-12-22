@@ -206,7 +206,7 @@ internal class ItemStatProfilesDataTest
             "book: 3",
             "default: 254",
             "firstTierWing: 4",
-            "helper: 28",
+            "helper: 31",
             "orb: 12",
             "sceptre: 10",
             "scroll: 36",

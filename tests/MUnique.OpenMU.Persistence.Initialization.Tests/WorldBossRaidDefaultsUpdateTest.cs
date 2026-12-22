@@ -35,7 +35,7 @@ internal class WorldBossRaidDefaultsUpdateTest
         var result = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!;
         Assert.That(result.Timetable, Is.EqualTo(WorldBossRaidConfiguration.CreateDefault().Timetable));
         Assert.That(result.Bosses.ToDictionary(b => b.BossMonsterNumber, b => b.SpawnWeight), Is.EqualTo(new Dictionary<ushort, int> { [44] = 40, [49] = 25, [59] = 20, [459] = 10, [275] = 5 }));
-        Assert.That(result.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards, Has.Count.EqualTo(41));
+        Assert.That(result.Bosses.Single(b => b.BossMonsterNumber == 275).ItemRewards, Has.Count.EqualTo(44));
     }
 
     /// <summary>

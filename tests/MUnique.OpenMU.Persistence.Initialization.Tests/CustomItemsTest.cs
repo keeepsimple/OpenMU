@@ -39,7 +39,7 @@ internal class CustomItemsTest
     ];
 
     /// <summary>
-    /// Tests that all 41 custom items exist with the names of the specification and don't drop from monsters.
+    /// Tests that all 44 custom items exist with the names of the specification and don't drop from monsters.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
@@ -49,10 +49,11 @@ internal class CustomItemsTest
         using var _ = context;
 
         var custom = configuration.Items.Where(CustomItemNumbers.IsCustom).ToList();
-        Assert.That(custom, Has.Count.EqualTo(41));
+        Assert.That(custom, Has.Count.EqualTo(44));
         Assert.That(custom.Select(i => (i.Group, i.Number)), Is.EquivalentTo(CustomItemNumbers.AllCustomItems));
-        Assert.That(CustomItemNumbers.AllCustomItems, Has.Count.EqualTo(41));
-        Assert.That(custom, Has.All.Matches<ItemDefinition>(i => !i.DropsFromMonsters && i.Name.ValueInNeutralLanguage.Contains("Celestial", StringComparison.Ordinal)));
+        Assert.That(CustomItemNumbers.AllCustomItems, Has.Count.EqualTo(44));
+        Assert.That(custom, Has.All.Matches<ItemDefinition>(i => !i.DropsFromMonsters));
+        Assert.That(custom.Where(i => !CustomItemNumbers.IsCustomEarring(i.Group, i.Number)), Has.All.Matches<ItemDefinition>(i => i.Name.ValueInNeutralLanguage.Contains("Celestial", StringComparison.Ordinal)));
         Assert.That(Find(configuration, 7, 83), Is.Null, "Magic Gladiator has no helm");
         Assert.That(Find(configuration, 10, 86), Is.Null, "Rage Fighter has no gloves");
         Assert.That(Find(configuration, 8, 81)!.Name.ValueInNeutralLanguage, Is.EqualTo("Celestial Arcane Armor"));
@@ -223,7 +224,7 @@ internal class CustomItemsTest
         await new AddCustomItemsAllClassesUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
 
         Assert.That(configuration.Items.Where(CustomItemNumbers.IsCustom).GroupBy(i => (i.Group, i.Number)), Has.All.Matches<IGrouping<(byte, short), ItemDefinition>>(g => g.Count() == 1));
-        Assert.That(configuration.Items.Count(CustomItemNumbers.IsCustom), Is.EqualTo(41));
+        Assert.That(configuration.Items.Count(CustomItemNumbers.IsCustom), Is.EqualTo(44));
     }
 
     /// <summary>
@@ -297,7 +298,7 @@ internal class CustomItemsTest
     public void CustomItemKeysAreConsistent()
     {
         var all = CustomItemNumbers.AllCustomItems;
-        Assert.That(all, Has.Count.EqualTo(41));
+        Assert.That(all, Has.Count.EqualTo(44));
         Assert.That(all, Is.Unique);
         Assert.That(all, Is.SupersetOf(CustomItemNumbers.ArmorItems).And.SupersetOf(CustomItemNumbers.WingItems));
         Assert.That(CustomItemNumbers.ArmorItems, Has.Count.EqualTo(33));

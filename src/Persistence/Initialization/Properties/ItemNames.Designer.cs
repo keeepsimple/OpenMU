@@ -5847,5 +5847,26 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("CapeOfCelestialPhoenix", resourceCulture);
             }
         }
+
+        /// <summary>Gets EarringOfVitality from the configuration name resources.</summary>
+        public static string EarringOfVitality {
+            get {
+                return ResourceManager.GetString("EarringOfVitality", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets EarringOfFury from the configuration name resources.</summary>
+        public static string EarringOfFury {
+            get {
+                return ResourceManager.GetString("EarringOfFury", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialEarring from the configuration name resources.</summary>
+        public static string CelestialEarring {
+            get {
+                return ResourceManager.GetString("CelestialEarring", resourceCulture);
+            }
+        }
     }
 }

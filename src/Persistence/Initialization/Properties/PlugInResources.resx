@@ -534,4 +534,6 @@
   </data>
   <data name="UpdateWorldBossRaidDefaultsUpdatePlugIn_Name" xml:space="preserve"><value>Update World Boss defaults (24h timetable, rare bosses, custom rewards)</value></data>
   <data name="UpdateWorldBossRaidDefaultsUpdatePlugIn_Description" xml:space="preserve"><value>Sets the new World Boss raid defaults on databases which still have the old ones: an hourly timetable instead of every 4 hours, rarer spawns for the higher bosses and the custom item rewards of Kundun. Values which were customized in the admin panel are left untouched.</value></data>
+  <data name="AddEarringsUpdatePlugIn_Name" xml:space="preserve"><value>Add earrings</value></data>
+  <data name="AddEarringsUpdatePlugIn_Description" xml:space="preserve"><value>Adds the earring slot type and the custom earrings: Earring of Vitality, Earring of Fury and Celestial Earring. Requires the update for the custom items of all classes.</value></data>
 </root>

@@ -2499,4 +2499,13 @@
   <data name="CapeOfCelestialPhoenix" xml:space="preserve">
     <value>Áo choàng Celestial Phoenix</value>
   </data>
+  <data name="EarringOfVitality" xml:space="preserve">
+    <value>Khuyên Sinh Lực</value>
+  </data>
+  <data name="EarringOfFury" xml:space="preserve">
+    <value>Khuyên Cuồng Nộ</value>
+  </data>
+  <data name="CelestialEarring" xml:space="preserve">
+    <value>Khuyên Thiên Giới</value>
+  </data>
 </root>

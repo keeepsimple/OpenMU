@@ -41,7 +41,7 @@ public class WorldBossItemRewardTest
         var kundun = GetKundun();
 
         Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.5, _ => true), Is.Empty);
-        Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.01, _ => true).Count(), Is.EqualTo(41));
+        Assert.That(WorldBossRaidPlugIn.RollItemRewards(kundun, 1, () => 0.01, _ => true).Count(), Is.EqualTo(44));
     }
 
     /// <summary>
@@ -108,7 +108,7 @@ public class WorldBossItemRewardTest
         var bosses = WorldBossRaidConfiguration.CreateDefault().Bosses;
         var rewards = GetKundun().ItemRewards;
 
-        Assert.That(rewards, Has.Count.EqualTo(41));
+        Assert.That(rewards, Has.Count.EqualTo(44));
         Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(CustomItemNumbers.AllCustomItems));
         Assert.That(rewards.Where(r => CustomItemNumbers.ArmorItems.Contains((r.ItemGroup, r.ItemNumber))).All(r => r.Chance == 0.06 && r.MaximumRank == 3), Is.True);
         Assert.That(rewards.Where(r => !CustomItemNumbers.ArmorItems.Contains((r.ItemGroup, r.ItemNumber))).All(r => r.Chance == 0.02 && r.MaximumRank == 1), Is.True);

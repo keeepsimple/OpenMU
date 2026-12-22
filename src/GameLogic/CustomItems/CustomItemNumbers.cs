@@ -91,6 +91,22 @@ public static class CustomItemNumbers
     public const short PetNumber = 200;
 
     /// <summary>
+    /// The number of the Earring of Vitality (item group 13).
+    /// Reserved range for custom earrings: 191 to 193, which is part of the range of the custom pets.
+    /// </summary>
+    public const short EarringOfVitalityNumber = 191;
+
+    /// <summary>
+    /// The number of the Earring of Fury.
+    /// </summary>
+    public const short EarringOfFuryNumber = 192;
+
+    /// <summary>
+    /// The number of the Celestial Earring.
+    /// </summary>
+    public const short CelestialEarringNumber = 193;
+
+    /// <summary>
     /// Gets the keys (group, number) of all custom armor pieces of all classes.
     /// </summary>
     public static IReadOnlyList<(byte Group, short Number)> ArmorItems { get; } = CreateArmorItems();
@@ -104,9 +120,17 @@ public static class CustomItemNumbers
             .ToList();
 
     /// <summary>
-    /// Gets the keys (group, number) of all custom items: armor pieces, wings and the pet.
+    /// Gets the keys (group, number) of all custom earrings.
     /// </summary>
-    public static IReadOnlyList<(byte Group, short Number)> AllCustomItems { get; } = [.. ArmorItems, .. WingItems, (13, PetNumber)];
+    public static IReadOnlyList<(byte Group, short Number)> EarringNumbers { get; } =
+        new short[] { EarringOfVitalityNumber, EarringOfFuryNumber, CelestialEarringNumber }
+            .Select(number => ((byte)13, number))
+            .ToList();
+
+    /// <summary>
+    /// Gets the keys (group, number) of all custom items: armor pieces, wings, the pet and the earrings.
+    /// </summary>
+    public static IReadOnlyList<(byte Group, short Number)> AllCustomItems { get; } = [.. ArmorItems, .. WingItems, (13, PetNumber), .. EarringNumbers];
 
     /// <summary>
     /// Determines whether the item is a custom item.
@@ -132,6 +156,14 @@ public static class CustomItemNumbers
     /// <param name="definition">The item definition.</param>
     /// <returns><c>true</c>, if the item is a custom pet.</returns>
     public static bool IsCustomPet(ItemDefinition? definition) => definition is { Group: 13, Number: >= 191 and <= 209 };
+
+    /// <summary>
+    /// Determines whether the item is one of the custom earrings.
+    /// </summary>
+    /// <param name="group">The item group.</param>
+    /// <param name="number">The item number.</param>
+    /// <returns><c>true</c>, if the item is a custom earring.</returns>
+    public static bool IsCustomEarring(byte group, short number) => EarringNumbers.Contains((group, number));
 
     private static List<(byte Group, short Number)> CreateArmorItems()
     {

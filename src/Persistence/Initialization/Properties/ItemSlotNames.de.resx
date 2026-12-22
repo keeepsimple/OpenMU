@@ -42,4 +42,7 @@
   <data name="Wings" xml:space="preserve">
     <value>Flügel</value>
   </data>
+  <data name="Earring" xml:space="preserve">
+    <value>Ohrring</value>
+  </data>
 </root>

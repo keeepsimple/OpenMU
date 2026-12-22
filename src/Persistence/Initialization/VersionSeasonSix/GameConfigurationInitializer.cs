@@ -68,6 +68,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new GuardianOptions(this.Context, this.GameConfiguration).Initialize();
         new Armors(this.Context, this.GameConfiguration).Initialize();
         new CustomItems(this.Context, this.GameConfiguration).Initialize();
+        new Earrings(this.Context, this.GameConfiguration).Initialize();
         new LuckyItems(this.Context, this.GameConfiguration).Initialize();
         new Weapons(this.Context, this.GameConfiguration).Initialize();
         new Potions(this.Context, this.GameConfiguration).Initialize();

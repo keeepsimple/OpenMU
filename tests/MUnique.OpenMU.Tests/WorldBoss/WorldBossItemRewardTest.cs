@@ -95,6 +95,20 @@ public class WorldBossItemRewardTest
         }).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// An escaped boss gives no item rewards.
+    /// </summary>
+    /// <returns>The async task.</returns>
+    [Test]
+    public async ValueTask EscapedBossGivesNoItem()
+    {
+        await RunRaidAsync(fillInventory: false, killBoss: false, (hero, definition) =>
+        {
+            Assert.That(hero.Inventory!.Items.Any(i => i.Definition == definition), Is.False);
+            Assert.That(hero.CurrentMap!.GetDropsInRange(hero.Position, 10).OfType<DroppedItem>(), Is.Empty);
+        }).ConfigureAwait(false);
+    }
+
     private static async ValueTask RunRaidAsync(bool fillInventory, bool killBoss, Action<Player, ItemDefinition> assert)
     {
         var (gameContext, plugIn) = WorldBossRaidPlugInTest.CreateRaidContext();

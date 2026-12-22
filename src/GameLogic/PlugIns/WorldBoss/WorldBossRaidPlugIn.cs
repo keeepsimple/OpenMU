@@ -697,10 +697,13 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
                     await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.WorldBossRaidRewardMessage), reward.Zen, reward.Experience).ConfigureAwait(false);
                 }
 
-                var rank = state.DamageTracker.GetRank(player, includeBots: false);
-                foreach (var itemReward in RollItemRewards(boss, rank, this.ItemRewardRoll))
+                if (outcome == WorldBossRaidOutcome.Defeated)
                 {
-                    await GiveItemRewardAsync(player, itemReward).ConfigureAwait(false);
+                    var rank = state.DamageTracker.GetRank(player, includeBots: false);
+                    foreach (var itemReward in RollItemRewards(boss, rank, this.ItemRewardRoll))
+                    {
+                        await GiveItemRewardAsync(player, itemReward).ConfigureAwait(false);
+                    }
                 }
             }
             catch (Exception ex)

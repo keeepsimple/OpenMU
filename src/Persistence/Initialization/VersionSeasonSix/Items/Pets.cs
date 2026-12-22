@@ -314,7 +314,7 @@ public class Pets : InitializerBase
         BaseMapInitializer.RegisterDefaultDropItemGroup(ravenDrop);
     }
 
-    private ItemDefinition CreatePet(byte number, SkillNumber skillNumber, byte width, byte height, LocalizedString name, int dropLevelAndLevelRequirement, bool dropsFromMonsters, bool addAllCharacterClasses, params (AttributeDefinition, float, AggregateType)[] basePowerUps)
+    internal ItemDefinition CreatePet(byte number, SkillNumber skillNumber, byte width, byte height, LocalizedString name, int dropLevelAndLevelRequirement, bool dropsFromMonsters, bool addAllCharacterClasses, params (AttributeDefinition, float, AggregateType)[] basePowerUps)
     {
         var pet = this.Context.CreateNew<ItemDefinition>();
         pet.SetGuid(13, number);

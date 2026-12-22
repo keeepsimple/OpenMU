@@ -5560,5 +5560,54 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("WornHorseshoe", resourceCulture);
             }
         }
+
+        /// <summary>Gets CelestialDragonHelm from the configuration name resources.</summary>
+        public static string CelestialDragonHelm {
+            get {
+                return ResourceManager.GetString("CelestialDragonHelm", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialDragonArmor from the configuration name resources.</summary>
+        public static string CelestialDragonArmor {
+            get {
+                return ResourceManager.GetString("CelestialDragonArmor", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialDragonPants from the configuration name resources.</summary>
+        public static string CelestialDragonPants {
+            get {
+                return ResourceManager.GetString("CelestialDragonPants", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialDragonGloves from the configuration name resources.</summary>
+        public static string CelestialDragonGloves {
+            get {
+                return ResourceManager.GetString("CelestialDragonGloves", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialDragonBoots from the configuration name resources.</summary>
+        public static string CelestialDragonBoots {
+            get {
+                return ResourceManager.GetString("CelestialDragonBoots", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets WingOfCelestialDragon from the configuration name resources.</summary>
+        public static string WingOfCelestialDragon {
+            get {
+                return ResourceManager.GetString("WingOfCelestialDragon", resourceCulture);
+            }
+        }
+
+        /// <summary>Gets CelestialSpirit from the configuration name resources.</summary>
+        public static string CelestialSpirit {
+            get {
+                return ResourceManager.GetString("CelestialSpirit", resourceCulture);
+            }
+        }
     }
 }

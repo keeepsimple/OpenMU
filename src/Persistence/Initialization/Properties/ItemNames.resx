@@ -2376,4 +2376,25 @@
   <data name="WornHorseshoe" xml:space="preserve">
     <value>Worn Horseshoe</value>
   </data>
+  <data name="CelestialDragonHelm" xml:space="preserve">
+    <value>Celestial Dragon Helm</value>
+  </data>
+  <data name="CelestialDragonArmor" xml:space="preserve">
+    <value>Celestial Dragon Armor</value>
+  </data>
+  <data name="CelestialDragonPants" xml:space="preserve">
+    <value>Celestial Dragon Pants</value>
+  </data>
+  <data name="CelestialDragonGloves" xml:space="preserve">
+    <value>Celestial Dragon Gloves</value>
+  </data>
+  <data name="CelestialDragonBoots" xml:space="preserve">
+    <value>Celestial Dragon Boots</value>
+  </data>
+  <data name="WingOfCelestialDragon" xml:space="preserve">
+    <value>Wing of Celestial Dragon</value>
+  </data>
+  <data name="CelestialSpirit" xml:space="preserve">
+    <value>Celestial Spirit</value>
+  </data>
 </root>

@@ -9,6 +9,7 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.CustomItems;
 
 /// <summary>
 /// Creates the item stat profiles of a configuration and gives its items their profile.
@@ -314,7 +315,7 @@ internal static class ItemStatProfiles
             ((byte)ItemGroups.Orbs, (>= 0 and <= 2) or 41) => BuiltInItemStatProfiles.FirstTierWing,
             ((byte)ItemGroups.Orbs, 49) or ((byte)ItemGroups.Misc1, 30) => BuiltInItemStatProfiles.SecondTierCape,
             ((byte)ItemGroups.Orbs, (>= 3 and <= 6) or 42) => BuiltInItemStatProfiles.SecondTierWing,
-            ((byte)ItemGroups.Orbs, (>= 36 and <= 40) or 43 or 50) => BuiltInItemStatProfiles.ThirdTierWing,
+            ((byte)ItemGroups.Orbs, (>= 36 and <= 40) or 43 or 50 or CustomItemNumbers.WingNumber) => BuiltInItemStatProfiles.ThirdTierWing,
             _ => ItemStatProfile.DefaultName,
         };
     }

@@ -202,11 +202,11 @@ internal class ItemStatProfilesDataTest
             .Select(group => $"{group.Key}: {group.Count()}");
         Assert.That(counts, Is.EqualTo(new[]
         {
-            "armor: 327",
+            "armor: 332",
             "book: 3",
             "default: 254",
             "firstTierWing: 4",
-            "helper: 27",
+            "helper: 28",
             "orb: 12",
             "sceptre: 10",
             "scroll: 36",
@@ -214,7 +214,7 @@ internal class ItemStatProfilesDataTest
             "secondTierWing: 5",
             "shield: 22",
             "smallWing: 6",
-            "thirdTierWing: 7",
+            "thirdTierWing: 8",
             "weapon: 113",
         }));
     }
@@ -267,7 +267,8 @@ internal class ItemStatProfilesDataTest
             ("shield", Create(6, 200, handSlots), BuiltInItemStatProfiles.Shield),
             ("copied helm", Create(7, 200, helmSlot), BuiltInItemStatProfiles.Armor),
             ("second wing", Create(12, 3, wingsSlot), BuiltInItemStatProfiles.SecondTierWing),
-            ("unknown wing", Create(12, 200, wingsSlot), ItemStatProfile.DefaultName),
+            ("unknown wing", Create(12, 150, wingsSlot), ItemStatProfile.DefaultName),
+            ("custom wing", Create(12, 200, wingsSlot), BuiltInItemStatProfiles.ThirdTierWing),
             ("orb", Create(12, 201, null, null, (Stats.TotalEnergy, 100, null)), BuiltInItemStatProfiles.Orb),
             ("jewel", Create(12, 202, null), ItemStatProfile.DefaultName),
             ("scroll", Create(15, 200, null, null, (Stats.Level, 50, null)), BuiltInItemStatProfiles.Scroll),

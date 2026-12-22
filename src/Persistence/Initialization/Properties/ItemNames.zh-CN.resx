@@ -2376,4 +2376,25 @@
   <data name="WornHorseshoe" xml:space="preserve">
     <value>破旧的马蹄铁</value>
   </data>
+  <data name="CelestialDragonHelm" xml:space="preserve">
+    <value>天龙头盔</value>
+  </data>
+  <data name="CelestialDragonArmor" xml:space="preserve">
+    <value>天龙铠甲</value>
+  </data>
+  <data name="CelestialDragonPants" xml:space="preserve">
+    <value>天龙护腿</value>
+  </data>
+  <data name="CelestialDragonGloves" xml:space="preserve">
+    <value>天龙手套</value>
+  </data>
+  <data name="CelestialDragonBoots" xml:space="preserve">
+    <value>天龙战靴</value>
+  </data>
+  <data name="WingOfCelestialDragon" xml:space="preserve">
+    <value>天龙之翼</value>
+  </data>
+  <data name="CelestialSpirit" xml:space="preserve">
+    <value>天灵</value>
+  </data>
 </root>

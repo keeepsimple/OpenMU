@@ -2292,4 +2292,25 @@
   <data name="WornHorseshoe" xml:space="preserve">
     <value>Abgenutztes Hufeisen</value>
   </data>
+  <data name="CelestialDragonHelm" xml:space="preserve">
+    <value>Himmlischer Drachenhelm</value>
+  </data>
+  <data name="CelestialDragonArmor" xml:space="preserve">
+    <value>Himmlische Drachenrüstung</value>
+  </data>
+  <data name="CelestialDragonPants" xml:space="preserve">
+    <value>Himmlische Drachenhose</value>
+  </data>
+  <data name="CelestialDragonGloves" xml:space="preserve">
+    <value>Himmlische Drachenhandschuhe</value>
+  </data>
+  <data name="CelestialDragonBoots" xml:space="preserve">
+    <value>Himmlische Drachenstiefel</value>
+  </data>
+  <data name="WingOfCelestialDragon" xml:space="preserve">
+    <value>Flügel des Himmlischen Drachen</value>
+  </data>
+  <data name="CelestialSpirit" xml:space="preserve">
+    <value>Himmlischer Geist</value>
+  </data>
 </root>

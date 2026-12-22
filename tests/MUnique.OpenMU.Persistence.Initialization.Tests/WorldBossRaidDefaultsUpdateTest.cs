@@ -150,6 +150,24 @@ internal class WorldBossRaidDefaultsUpdateTest
     }
 
     /// <summary>
+    /// Tests that applying batch 2 before the defaults update still ends with all rewards when Kundun had none.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task Batch2ThenDefaultsGivesAllRewardsAsync()
+    {
+        var (context, configuration, plugInConfiguration) = await CreateAsync().ConfigureAwait(false);
+        using var _ = context;
+        Store(plugInConfiguration, CreateOldDefault());
+
+        await new AddCustomItemsAllClassesUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+        await new UpdateWorldBossRaidDefaultsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var rewards = plugInConfiguration.GetConfiguration<WorldBossRaidConfiguration>(new ConfigureNpcTalkPlugInsPlugInBase.IdReferenceHandler())!.Bosses.Single(b => b.BossMonsterNumber == WorldBossRaidConfiguration.KundunMonsterNumber).ItemRewards;
+        Assert.That(rewards.Select(r => (r.ItemGroup, r.ItemNumber)), Is.EquivalentTo(CustomItemNumbers.AllCustomItems));
+    }
+
+    /// <summary>
     /// Tests that rewards are only added for items which exist in the configuration.
     /// </summary>
     /// <returns>The task.</returns>

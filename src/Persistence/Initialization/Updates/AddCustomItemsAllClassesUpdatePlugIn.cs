@@ -47,6 +47,14 @@ public class AddCustomItemsAllClassesUpdatePlugIn : UpdatePlugInBase
         if (WorldBossRaidConfigurationAccess.Get(gameConfiguration) is { } stored
             && stored.Configuration.Bosses.FirstOrDefault(b => b.BossMonsterNumber == WorldBossRaidConfiguration.KundunMonsterNumber) is { } boss)
         {
+            if (boss.ItemRewards.Count == 0)
+            {
+                // Batch 2 ran before the defaults update: give the full default set, so the defaults update doesn't skip the non-empty list.
+                boss.ItemRewards = WorldBossRaidConfigurationAccess.OfExistingItems(gameConfiguration, WorldBossRaidConfiguration.CreateKundunItemRewards());
+                WorldBossRaidConfigurationAccess.Set(stored.PlugInConfiguration, stored.Configuration);
+                return ValueTask.CompletedTask;
+            }
+
             var batch2 = CustomItemNumbers.AllCustomItems
                 .Where(key => !(key.Group is >= 7 and <= 11 && key.Number == CustomItemNumbers.ArmorNumber)
                     && key != (12, CustomItemNumbers.WingNumber)
@@ -54,7 +62,7 @@ public class AddCustomItemsAllClassesUpdatePlugIn : UpdatePlugInBase
                 .ToList();
             if (!boss.ItemRewards.Any(r => batch2.Contains((r.ItemGroup, r.ItemNumber))))
             {
-                boss.ItemRewards = [.. boss.ItemRewards, .. WorldBossRaidConfiguration.CreateItemRewards(batch2)];
+                boss.ItemRewards = [.. boss.ItemRewards, .. WorldBossRaidConfigurationAccess.OfExistingItems(gameConfiguration, WorldBossRaidConfiguration.CreateItemRewards(batch2))];
                 WorldBossRaidConfigurationAccess.Set(stored.PlugInConfiguration, stored.Configuration);
             }
         }

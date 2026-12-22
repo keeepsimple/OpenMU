@@ -194,6 +194,25 @@ internal class WorldBossRaidDefaultsUpdateTest
         Assert.That(rewards, Has.Count.EqualTo(7));
     }
 
+    /// <summary>
+    /// Tests that a configuration stored without reference metadata can be read.
+    /// </summary>
+    [Test]
+    public async Task ConfigurationWithoutReferenceMetadataIsReadAsync()
+    {
+        var (context, configuration, plugInConfiguration) = await CreateAsync().ConfigureAwait(false);
+        using var _ = context;
+        var config = CreateOldDefault();
+        config.Bosses.Single(b => b.BossMonsterNumber == 44).SpawnWeight = 77;
+        plugInConfiguration.SetConfiguration(config, null);
+
+        var result = WorldBossRaidConfigurationAccess.Get(configuration)!.Value.Configuration;
+
+        Assert.That(result.Bosses.Single(b => b.BossMonsterNumber == 44).SpawnWeight, Is.EqualTo(77));
+        Assert.That(result.Timetable, Is.EqualTo(config.Timetable));
+        Assert.That(result.Bosses, Has.Count.EqualTo(5));
+    }
+
     private static WorldBossRaidConfiguration CreateOldDefault()
     {
         var old = WorldBossRaidConfiguration.CreateDefault();

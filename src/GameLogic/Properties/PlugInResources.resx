@@ -2378,6 +2378,9 @@
   <data name="WorldBossDefinition_MinimumLevel_Name" xml:space="preserve">
     <value>Minimum level</value>
   </data>
+  <data name="WorldBossDefinition_SpawnWeight_Name" xml:space="preserve">
+    <value>Spawn weight (lower = rarer)</value>
+  </data>
   <data name="WorldBossChatCommandPlugIn_Name" xml:space="preserve">
     <value>World Boss chat command</value>
   </data>

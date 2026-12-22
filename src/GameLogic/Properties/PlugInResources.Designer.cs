@@ -9136,6 +9136,9 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         /// <summary>Gets the localized WorldBossDefinition_MinimumLevel_Name text.</summary>
         public static string WorldBossDefinition_MinimumLevel_Name => ResourceManager.GetString("WorldBossDefinition_MinimumLevel_Name", resourceCulture)!;
 
+        /// <summary>Gets the localized WorldBossDefinition_SpawnWeight_Name text.</summary>
+        public static string WorldBossDefinition_SpawnWeight_Name => ResourceManager.GetString("WorldBossDefinition_SpawnWeight_Name", resourceCulture)!;
+
         /// <summary>Gets the localized WorldBossChatCommandPlugIn_Name text.</summary>
         public static string WorldBossChatCommandPlugIn_Name => ResourceManager.GetString("WorldBossChatCommandPlugIn_Name", resourceCulture)!;
 

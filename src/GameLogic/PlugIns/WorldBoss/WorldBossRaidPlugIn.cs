@@ -174,6 +174,43 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
         await this.SendStateToPlayerAsync(state, player).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// Picks the boss of the next raid. Equal weights rotate in order starting at <paramref name="nextIndex"/>;
+    /// otherwise the boss is drawn randomly by <see cref="WorldBossDefinition.SpawnWeight"/>, so rare bosses appear less often.
+    /// </summary>
+    /// <param name="bosses">The configured bosses, at least one.</param>
+    /// <param name="nextIndex">The rotation index.</param>
+    /// <param name="roll">A random value in [0, 1).</param>
+    /// <returns>The index of the picked boss.</returns>
+    internal static int PickBossIndex(IList<WorldBossDefinition> bosses, int nextIndex, double roll)
+    {
+        var rotationIndex = ((nextIndex % bosses.Count) + bosses.Count) % bosses.Count;
+        var total = bosses.Sum(b => (long)Math.Max(0, b.SpawnWeight));
+        if (total <= 0 || bosses.All(b => b.SpawnWeight == bosses[0].SpawnWeight))
+        {
+            return rotationIndex;
+        }
+
+        var remaining = roll * total;
+        var lastEnabled = rotationIndex;
+        for (var i = 0; i < bosses.Count; i++)
+        {
+            if (bosses[i].SpawnWeight <= 0)
+            {
+                continue;
+            }
+
+            lastEnabled = i;
+            remaining -= bosses[i].SpawnWeight;
+            if (remaining < 0)
+            {
+                return i;
+            }
+        }
+
+        return lastEnabled;
+    }
+
     /// <inheritdoc />
     protected override WorldBossRaidGameServerState CreateState(IGameContext gameContext)
         => new(gameContext);
@@ -189,7 +226,7 @@ public class WorldBossRaidPlugIn : PeriodicTaskBasePlugIn<WorldBossRaidConfigura
             return ValueTask.CompletedTask;
         }
 
-        var index = ((state.NextBossIndex % bosses.Count) + bosses.Count) % bosses.Count;
+        var index = PickBossIndex(bosses, state.NextBossIndex, Rand.NextDouble());
         state.CurrentBoss = bosses[index];
         state.NextBossIndex = (index + 1) % bosses.Count;
         return ValueTask.CompletedTask;

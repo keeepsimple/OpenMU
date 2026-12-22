@@ -53,4 +53,11 @@ public class WorldBossDefinition
     /// </summary>
     [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossDefinition_MinimumLevel_Name), Order = 106)]
     public int MinimumLevel { get; set; }
+
+    /// <summary>
+    /// Gets or sets the relative chance that this boss is picked for a raid. Lower values make the boss rarer;
+    /// zero or less disables it. When all bosses share the same weight, they simply rotate in order.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.WorldBossDefinition_SpawnWeight_Name), Order = 107)]
+    public int SpawnWeight { get; set; } = 100;
 }

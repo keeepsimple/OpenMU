@@ -30,6 +30,36 @@ using BasicMonsterDefinition = MUnique.OpenMU.Persistence.BasicModel.MonsterDefi
 public class WorldBossRaidPlugInTest
 {
     /// <summary>
+    /// Verifies that bosses are drawn by spawn weight (rare bosses less often), disabled bosses are never drawn,
+    /// and equal weights keep the plain rotation.
+    /// </summary>
+    [Test]
+    public void PickBossIndexUsesSpawnWeights()
+    {
+        var bosses = WorldBossRaidConfiguration.CreateDefault().Bosses; // weights 40, 25, 20, 10, 5
+        var counts = new int[bosses.Count];
+        for (var i = 0; i < 1000; i++)
+        {
+            counts[WorldBossRaidPlugIn.PickBossIndex(bosses, 0, i / 1000.0)]++;
+        }
+
+        Assert.That(counts, Is.EqualTo(new[] { 400, 250, 200, 100, 50 }));
+
+        bosses[0].SpawnWeight = 0;
+        Assert.That(WorldBossRaidPlugIn.PickBossIndex(bosses, 0, 0), Is.EqualTo(1));
+        bosses[4].SpawnWeight = 0;
+        Assert.That(WorldBossRaidPlugIn.PickBossIndex(bosses, 0, 0.999999), Is.EqualTo(3));
+
+        foreach (var boss in bosses)
+        {
+            boss.SpawnWeight = 7;
+        }
+
+        Assert.That(WorldBossRaidPlugIn.PickBossIndex(bosses, 3, 0.99), Is.EqualTo(3));
+        Assert.That(WorldBossRaidPlugIn.PickBossIndex(bosses, -1, 0), Is.EqualTo(4));
+    }
+
+    /// <summary>
     /// Verifies default configuration creation, duration aliasing and clamping of invalid numeric settings.
     /// </summary>
     [Test]
@@ -41,7 +71,7 @@ public class WorldBossRaidPlugInTest
         Assert.That(defaults.PreStartMessageDelay, Is.EqualTo(TimeSpan.FromSeconds(10)));
         Assert.That(defaults.RaidDuration, Is.EqualTo(TimeSpan.FromMinutes(5)));
         Assert.That(defaults.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(5)));
-        Assert.That(defaults.Timetable.Count, Is.EqualTo(6));
+        Assert.That(defaults.Timetable.Count, Is.EqualTo(24));
         Assert.That(defaults.BroadcastRaidHudPackets, Is.True);
 
         defaults.RaidDuration = TimeSpan.FromMinutes(8);

@@ -74,6 +74,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             PosY = 125,
             HealthMultiplier = 8.0f,
             MinimumLevel = 1,
+            SpawnWeight = 40,
         },
         new()
         {
@@ -84,6 +85,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             PosY = 25,
             HealthMultiplier = 10.0f,
             MinimumLevel = 50,
+            SpawnWeight = 25,
         },
         new()
         {
@@ -94,6 +96,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             PosY = 50,
             HealthMultiplier = 12.0f,
             MinimumLevel = 100,
+            SpawnWeight = 20,
         },
         new()
         {
@@ -104,6 +107,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             PosY = 80,
             HealthMultiplier = 10.0f,
             MinimumLevel = 200,
+            SpawnWeight = 10,
         },
         new()
         {
@@ -114,6 +118,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             PosY = 50,
             HealthMultiplier = 10.0f,
             MinimumLevel = 200,
+            SpawnWeight = 5,
         },
     ];
 
@@ -129,7 +134,7 @@ public class WorldBossRaidConfiguration : PeriodicTaskConfiguration
             TaskDuration = TimeSpan.FromMinutes(5),
             StartMessage = "World Boss Raid has started!",
             EndMessage = "World Boss Raid has ended.",
-            Timetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromHours(4), new TimeOnly(0, 0)).ToList(),
+            Timetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromHours(1), new TimeOnly(0, 0)).ToList(),
         };
     }
 

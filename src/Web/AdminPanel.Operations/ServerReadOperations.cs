@@ -154,6 +154,8 @@ public sealed class ServerReadOperations(
                 x = player?.X,
                 y = player?.Y,
                 level = player?.Level,
+                masterLevel = player?.MasterLevel,
+                privileged = player?.Privileged,
                 guildId = player?.GuildId,
             };
         });

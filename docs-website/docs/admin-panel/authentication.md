@@ -232,6 +232,9 @@ have this role implicitly.
 | `GET /api/accounts/{account}/cash-shop` | Cash shop |
 | `POST /api/accounts/{account}/cash-shop/grants` | Cash shop |
 | `GET /api/items/exchange` | Viewer, [key only](#items-for-the-client-editor) |
+| `GET /api/items` | Viewer, [see below](#giving-items-to-online-characters) |
+| `GET /api/players` | Viewer, [see below](#giving-items-to-online-characters) |
+| `POST /api/players/{name}/items` | Operator, key only, [see below](#giving-items-to-online-characters) |
 
 A key can also get the role **Website (selected functions only)**. It can't use
 any of the endpoints above, only the [website API](#the-api-of-a-website), and
@@ -357,6 +360,51 @@ grants, where `appliedAt` is empty for the pending ones.
 
 Like the panel itself, the API is open as long as [no user exists at
 all](#the-first-user).
+
+### Giving items to online characters
+
+A game master tool can give an item to a character who is online, through the
+same audited operation as the MCP tool `players_give_item`. Three requests
+are involved:
+
+* `GET /api/items?search=` (Viewer) finds items by name in any language, or by
+  `group/number`, and returns at most 50 of them with the options which are valid
+  for each. Only combinations from this list are accepted when giving.
+* `GET /api/players?offset=0&limit=100` (Viewer) lists the online accounts with
+  `account`, `serverId`, `character` (empty while the account hasn't selected a
+  character), `map`, `level`, `masterLevel` and `privileged` (a game master).
+* `POST /api/players/{characterName}/items` (Operator, **API key only**; a login
+  cookie gets `401`) gives the item in two steps.
+
+```http
+POST /api/players/Hero/items HTTP/1.1
+X-Api-Key: <the key>
+Content-Type: application/json
+
+{ "item": { "group": 13, "number": 8, "level": 0 } }
+```
+
+The first request is only a preview. It returns `change` and a
+`confirmationToken`, and gives nothing. Repeat the same body with
+`"apply": true` and the token to give the item: the answer is
+`{ "status": "applied", "change": … }`. The token works once, only for the same
+item and character and the same key, and a preview expires after five minutes;
+afterwards, ask for a new preview. The item can be given to a game master only by
+an Administrator key. Every applied request is in the audit history under the
+name of the key.
+
+Errors have the form `{ "error": "…", "kind": "…" }`:
+
+| Status | `kind` | Meaning |
+|---|---|---|
+| `400` | `InvalidInput` | The item, its options or the character name are invalid, or `item` is missing. |
+| `403` | `Forbidden` | The key may not do this, e.g. giving to a game master as Operator. |
+| `409` | | The character is offline, or the token is wrong, used, expired or for another item. |
+| `409` | `Uncertain` | The connection to the game server broke while giving. The item may or may not be in the inventory: **check the inventory before trying again.** |
+| `503` | `Unavailable` | The game server isn't reachable. |
+
+A value which doesn't fit its type, like a level above 255, or a body which isn't
+valid JSON, is refused with a standard `400` problem response without `kind`.
 
 ### The API of a website
 
